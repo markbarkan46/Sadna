@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F8">
+<title>מרחב דיגיטלי · שפ״ח שדרות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Muted, de-saturated pastels (calm for a care service), each with two cut-paper tones.
+   One dark card (people) anchors the set. */
+:root{
+  --canvas:#F5F6F8; --ink:#1F2A3C; --ink-2:#4A5568; --muted:#7A8496; --hair:#E4E7EC; --white:#fff;
+  --wa:#25A55F; --wa-tint:#E3F4EA;
+  --bg:#DCE8F3; --s1:#86B0D6; --s2:#3F6E9E;
+  --display:'Fredoka','Rubik',sans-serif; --ui:'Rubik',Arial,sans-serif;
+  --r-xl:28px; --r-l:22px; --r-m:16px;
+  --soft:0 1px 2px rgba(31,42,60,.05),0 10px 30px -18px rgba(31,42,60,.25);
+  --spring:cubic-bezier(.34,1.5,.64,1);
+  --tabbar:76px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--canvas)}
+body{color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;background:none;border:0;padding:0}
+svg{display:block;flex:none}
+:focus-visible{outline:3px solid #F2B880;outline-offset:2px;border-radius:12px}
+
+.screen{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + var(--tabbar) + 22px)}
+.screen.fit{height:100dvh;min-height:0;overflow:hidden}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.org{display:block;font-size:13.5px;font-weight:500;color:var(--muted);margin-bottom:1px}
+.h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,8.4vw,38px);line-height:1.05;letter-spacing:-.01em}
+.circle-btn{width:46px;height:46px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--ink);box-shadow:var(--soft);transition:transform .2s var(--spring)}
+.circle-btn svg{width:21px;height:21px}
+.circle-btn:active{transform:scale(.9)}
+.circle-btn.on{background:var(--ink);color:#fff}
+
+/* ---------- home grid of illustrated cards ---------- */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;margin-top:16px;max-height:620px}
+.card{position:relative;overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:flex-start;text-align:start;padding:14px 15px;border-radius:var(--r-xl);background:var(--bg);
+  transition:transform .2s var(--spring)}
+.card:active{transform:scale(.97)}
+@media(hover:hover){.card:hover{transform:translateY(-2px)}}
+.card h2{position:relative;z-index:1;margin:0;font-family:var(--display);font-weight:600;font-size:clamp(17px,4.7vw,21px);line-height:1.15;max-width:85%}
+.card .n{position:relative;z-index:1;margin-top:3px;font-size:13px;font-weight:500;color:color-mix(in srgb,var(--s2) 85%,#000)}
+.art{position:absolute;left:-4px;bottom:-4px;width:62%;max-width:126px;overflow:visible;aspect-ratio:1;pointer-events:none}
+.art>*{filter:url(#cut)}
+.art>*{transform-box:fill-box;transform-origin:center;animation:settle .7s var(--spring) backwards;animation-delay:calc(var(--i)*45ms + var(--k,0)*90ms)}
+@keyframes settle{from{transform:scale(.4);opacity:0}}
+.card.dark{background:var(--ink);color:#fff}
+.card.dark .n{color:#C9D3E3}
+.editing .card{animation:jiggle .8s ease-in-out infinite alternate}
+@keyframes jiggle{from{rotate:-.7deg}to{rotate:.7deg}}
+.card .x{position:absolute;top:10px;left:10px;z-index:2;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.85);display:none;place-items:center}
+.card .x svg{width:13px;height:13px}
+.editing .card:not(.dark) .x{display:grid}
+
+/* ---------- floating tab bar ---------- */
+.tabbar[hidden]{display:none}
+.tabbar{position:fixed;z-index:40;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(31,42,60,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 30px -12px rgba(31,42,60,.5)}
+.tabbar button{white-space:nowrap;display:flex;align-items:center;gap:7px;height:50px;padding:0 16px;border-radius:999px;color:#AEB8C8;font-weight:500;font-size:14.5px;transition:background .25s,color .25s,padding .25s}
+.tabbar button svg{width:21px;height:21px}
+.tabbar button span{display:none}
+.tabbar button.on{background:#fff;color:var(--ink);padding:0 18px}
+.tabbar button.on span{display:inline}
+
+/* ---------- category screen ---------- */
+.back{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 6px 0 14px;font-weight:500;color:var(--ink-2)}
+.back svg{width:20px;height:20px}
+.banner{position:relative;overflow:hidden;margin-top:8px;border-radius:var(--r-xl);background:var(--bg);padding:20px 20px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.banner .art{width:150px;max-width:none;left:-14px;bottom:-14px}
+.banner h1{position:relative;margin:0;font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.05;max-width:62%}
+.banner p{position:relative;margin:4px 0 0;font-size:14px;color:color-mix(in srgb,var(--s2) 80%,#000);max-width:62%}
+.banner.dark{background:var(--ink);color:#fff}
+.banner.dark p{color:#C9D3E3}
+.list{flex:1;min-height:0;overflow-y:auto;margin:14px -18px 0;padding:0 18px 6px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.group{margin:10px 4px 0;font-family:var(--display);font-weight:600;font-size:15px;color:var(--muted)}
+.item{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 10px 10px 12px;border-radius:var(--r-l);background:var(--white);box-shadow:var(--soft)}
+.dot{width:40px;height:40px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none;color:var(--s2)}
+.dot svg{width:19px;height:19px}
+.item .txt{flex:1;min-width:0;text-align:start}
+.item h3{margin:0;font-weight:500;font-size:15.5px;line-height:1.3}
+.item small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.send{height:40px;padding:0 14px;border-radius:999px;background:var(--wa-tint);color:#1C7F49;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;flex:none;transition:transform .15s}
+.send svg{width:17px;height:17px}
+.send:active{transform:scale(.93)}
+.send.icon{width:44px;height:44px;padding:0;justify-content:center}
+.ghost-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted);border:1.5px solid var(--hair);flex:none}
+.ghost-ic svg{width:18px;height:18px}
+.add-line{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:var(--r-l);border:2px dashed #CDD3DC;color:var(--ink-2);font-weight:500;margin-top:4px}
+.add-line svg{width:19px;height:19px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.empty b{display:block;color:var(--ink);font-family:var(--display);font-weight:600;font-size:18px}
+
+/* ---------- search screen ---------- */
+.searchbox{display:flex;align-items:center;gap:10px;height:56px;margin-top:14px;padding:0 18px;border-radius:999px;background:var(--white);box-shadow:var(--soft)}
+.searchbox svg{width:21px;height:21px;color:var(--muted)}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;font-size:17px;height:100%}
+.searchbox input:focus{outline:none}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{height:40px;padding:0 15px;border-radius:999px;background:var(--bg);color:color-mix(in srgb,var(--s2) 85%,#000);font-weight:500;font-size:14px}
+.chip.on{background:var(--ink);color:#fff}
+.label{margin:22px 4px 8px;font-family:var(--display);font-weight:600;font-size:15px;color:var(--muted)}
+
+/* ---------- people ---------- */
+.orb{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:18px;color:var(--s2);background:var(--bg)}
+.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -18px 0;padding:0 18px;flex:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .chip{flex:none}
+
+/* ---------- fill (parent's view) ---------- */
+.paper{margin-top:8px;padding:22px 18px 20px;border-radius:var(--r-xl);background:var(--white);box-shadow:var(--soft)}
+.paper h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(25px,7vw,30px);line-height:1.1}
+.paper .lead{margin:8px 0 4px;color:var(--ink-2);font-size:15px}
+.q{margin-top:18px}
+.q label,.q .lab{display:block;font-weight:500;font-size:14.5px;margin:0 4px 6px}
+.q input,.q textarea{width:100%;border:1.5px solid var(--hair);border-radius:var(--r-m);background:#FAFBFC;padding:13px 14px;font-size:16px;transition:border-color .2s,background .2s}
+.q textarea{min-height:120px;resize:vertical;line-height:1.55}
+.q input:focus,.q textarea:focus{outline:none;border-color:var(--s1);background:#fff}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:999px;background:#EEF1F5}
+.seg button{height:42px;border-radius:999px;font-weight:500;font-size:14px;color:var(--ink-2);transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(31,42,60,.12)}
+.sig{position:relative;height:130px;border-radius:var(--r-m);border:1.5px dashed #CDD3DC;background:#FAFBFC;touch-action:none}
+.sig canvas{position:absolute;inset:0;width:100%;height:100%}
+.sig span{position:absolute;right:14px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none}
+.sig button{position:absolute;top:8px;left:8px;height:32px;padding:0 12px;border-radius:999px;background:#fff;font-size:13px;color:var(--ink-2);box-shadow:var(--soft)}
+.cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:58px;margin-top:22px;border-radius:999px;background:var(--wa);color:#fff;font-family:var(--display);font-weight:600;font-size:18px;box-shadow:0 14px 26px -14px rgba(37,165,95,.8);transition:transform .15s}
+.cta svg{width:22px;height:22px}
+.cta:active{transform:scale(.97)}
+.fine{text-align:center;color:var(--muted);font-size:12.5px;margin:10px 0 0}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + var(--tabbar) + 22px);transform:translate(-50%,16px);opacity:0;z-index:50;background:#fff;color:var(--ink);padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(31,42,60,.35);font-weight:500;font-size:14px;transition:opacity .25s,transform .3s var(--spring);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.view{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+
+@media(min-width:700px){
+  .screen{max-width:900px;padding-left:32px;padding-right:32px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:460px;gap:14px}
+  .card{padding:18px}
+  .art{max-width:150px}
+  .list{margin:14px -32px 0;padding:0 32px 6px}
+}
+@media(max-height:640px){.grid{gap:8px;margin-top:12px}.card{padding:11px 12px}.h1{font-size:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.send{text-decoration:none}
+.lockpill{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:#F1F3F6;flex:none}
+.lockpill svg{width:16px;height:16px}
+.item.locked h3{color:var(--ink-2)}
+.item.locked .dot{background:#F1F3F6;color:var(--muted)}
+.kicker{display:inline-block;margin-bottom:8px;padding:4px 12px;border-radius:999px;background:var(--bg);color:color-mix(in srgb,var(--s2) 85%,#000);font-size:13px;font-weight:500}
+.paper .lead{line-height:1.6}
+.paper .lead p{margin:0 0 8px}.paper .lead ul{margin:0 0 8px;padding-inline-start:20px}.paper .lead li{margin-bottom:6px}
+.req{font-style:normal;color:#C2410C;margin-inline-start:3px}
+.q select{width:100%;appearance:none;border:1.5px solid var(--hair);border-radius:var(--r-m);background:#FAFBFC;padding:13px 14px 13px 40px;font:inherit;font-size:16px;color:var(--ink)}
+.q select:focus{outline:none;border-color:var(--s1);background:#fff}
+.sel{position:relative}.sel::after{content:"";position:absolute;left:16px;top:50%;width:8px;height:8px;border:solid var(--muted);border-width:0 0 2px 2px;transform:translateY(-70%) rotate(-45deg);pointer-events:none}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--hair);background:#FAFBFC;font-size:14.5px;color:var(--ink-2);text-align:start}
+.pick svg{width:15px;height:15px;display:none}
+.pick[aria-pressed=true]{background:var(--bg);border-color:var(--s1);color:var(--ink)}
+.pick[aria-pressed=true] svg{display:block;color:var(--s2)}
+.q.bad input,.q.bad textarea,.q.bad select,.q.bad .sig,.q.bad .pick{border-color:#E08A6B}
+.q.bad .lab,.q.bad label{color:#B4532A}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="cut" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 0" result="na"/>
+    <feComposite in="na" in2="SourceGraphic" operator="in" result="grain"/>
+    <feMerge result="tex"><feMergeNode in="SourceGraphic"/><feMergeNode in="grain"/></feMerge>
+    <feDropShadow in="tex" dx="0" dy="1.4" stdDeviation="1.3" flood-color="#1F2A3C" flood-opacity=".22"/>
+  </filter></defs></svg>
+<div id="app"></div>
+<nav class="tabbar" id="tabbar" aria-label="ניווט"></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---- palette: pastel ground + two cut-paper tones ---- */
+const PAL={
+  sky:  {bg:'#DCE8F3',s1:'#86B0D6',s2:'#3F6E9E'},
+  sage: {bg:'#DFEADB',s1:'#9CC096',s2:'#4F7F57'},
+  clay: {bg:'#F4E0D5',s1:'#E8A584',s2:'#B35E3E'},
+  lilac:{bg:'#E7E0F1',s1:'#AE9CD0',s2:'#6A5698'},
+  sand: {bg:'#F3E9CF',s1:'#E2C171',s2:'#9C7726'},
+  teal: {bg:'#D6ECE8',s1:'#7DBFB2',s2:'#2E7A6D'},
+  rose: {bg:'#F3DFE3',s1:'#DE97A4',s2:'#A2505F'},
+  night:{bg:'#1F2A3C',s1:'#F2B880',s2:'#8FB3D9'}
+};
+const vars=p=>{const o=PAL[p];return `--bg:${o.bg};--s1:${o.s1};--s2:${o.s2}`};
+
+/* ---- cut-paper compositions, one per category (viewBox 100×100, anchored bottom-left) ---- */
+const ART={
+  /* כללי — a stack of forms with lines, a clip and a stamp */
+  sheets:`<rect x="10" y="30" width="52" height="66" rx="8" fill="var(--s1)" transform="rotate(-10 36 63)" style="--k:0"/>
+    <rect x="28" y="34" width="54" height="68" rx="8" fill="var(--s2)" style="--k:1"/>
+    <g style="--k:2" fill="var(--bg)" opacity=".85"><rect x="37" y="48" width="30" height="4" rx="2"/><rect x="37" y="57" width="36" height="4" rx="2"/><rect x="37" y="66" width="24" height="4" rx="2"/></g>
+    <circle cx="68" cy="82" r="8" fill="none" stroke="var(--s1)" stroke-width="2.5" style="--k:3"/>
+    <path d="M66 82l2 2 4-4" fill="none" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="--k:3"/>
+    <rect x="46" y="26" width="9" height="20" rx="4.5" fill="none" stroke="var(--s1)" stroke-width="2.6" style="--k:3"/>`,
+  /* טיפול — two circles meeting, the overlap lit, a small arc of dots */
+  bond:`<circle cx="38" cy="64" r="28" fill="var(--s1)" style="--k:0"/>
+    <circle cx="64" cy="60" r="25" fill="var(--s2)" style="--k:1"/>
+    <path d="M51 39.7a25 25 0 0 1 0 45.6a28 28 0 0 1 0-45.6z" fill="var(--bg)" opacity=".55" style="--k:2"/>
+    <g fill="var(--s2)" style="--k:3"><circle cx="20" cy="30" r="2.6"/><circle cx="29" cy="23" r="2.2"/><circle cx="39" cy="20" r="1.8"/></g>
+    <path d="M51 58c-2.2-3.2-7-1.8-7 1.8 0 3.4 7 7.4 7 7.4s7-4 7-7.4c0-3.6-4.8-5-7-1.8z" fill="#fff" opacity=".9" style="--k:3"/>`,
+  /* הבית להורות — an arched house, window, door, sun and a leaf */
+  home:`<rect x="2" y="94" width="96" height="8" rx="4" fill="var(--s1)" opacity=".6" style="--k:0"/>
+    <path d="M10 98V58a30 30 0 0 1 60 0v40z" fill="var(--s2)" style="--k:1"/>
+    <path d="M30 98V78a10 10 0 0 1 20 0v20z" fill="var(--bg)" style="--k:2"/>
+    <circle cx="40" cy="52" r="7" fill="var(--bg)" opacity=".9" style="--k:2"/>
+    <path d="M40 45v14M33 52h14" stroke="var(--s2)" stroke-width="2"/>
+    <circle cx="80" cy="34" r="12" fill="var(--s1)" style="--k:3"/>
+    <path d="M78 98c0-14 6-22 16-24-1 12-7 20-16 24z" fill="var(--s1)" style="--k:3"/>
+    <path d="M79 96c3-8 7-14 13-19" fill="none" stroke="var(--s2)" stroke-width="1.6" stroke-linecap="round" style="--k:3"/>`,
+  /* דיאגנוסטיקה — concentric lens, tick ring and a handle */
+  lens:`<rect x="58" y="66" width="12" height="40" rx="6" fill="var(--s2)" transform="rotate(-40 64 86)" style="--k:0"/>
+    <circle cx="42" cy="56" r="33" fill="var(--s1)" style="--k:1"/>
+    <circle cx="42" cy="56" r="22" fill="var(--bg)" style="--k:2"/>
+    <circle cx="42" cy="56" r="12" fill="var(--s2)" style="--k:3"/>
+    <circle cx="38" cy="52" r="3.5" fill="#fff" opacity=".85" style="--k:3"/>
+    <g fill="var(--bg)" opacity=".9" style="--k:2"><circle cx="42" cy="27.5" r="1.8"/><circle cx="70.5" cy="56" r="1.8"/><circle cx="42" cy="84.5" r="1.8"/><circle cx="13.5" cy="56" r="1.8"/><circle cx="62" cy="36" r="1.4"/><circle cx="22" cy="76" r="1.4"/><circle cx="62" cy="76" r="1.4"/><circle cx="22" cy="36" r="1.4"/></g>`,
+  /* חירום ואובדנות — sunrise after the storm: layered hills, sun, rays, a cloud */
+  sunrise:`<circle cx="50" cy="66" r="16" fill="var(--s2)" style="--k:0"/>
+    <g fill="var(--s2)" style="--k:1"><rect x="48.5" y="30" width="3" height="10" rx="1.5"/><rect x="48.5" y="30" width="3" height="10" rx="1.5" transform="rotate(-40 50 66)"/><rect x="48.5" y="30" width="3" height="10" rx="1.5" transform="rotate(40 50 66)"/><rect x="48.5" y="30" width="3" height="10" rx="1.5" transform="rotate(-78 50 66)"/><rect x="48.5" y="30" width="3" height="10" rx="1.5" transform="rotate(78 50 66)"/></g>
+    <path d="M-6 104c10-26 30-34 56-26 22 7 38 2 56-10v40z" fill="var(--s1)" style="--k:2"/>
+    <path d="M-6 104c20-14 40-14 62-6 18 6 32 4 50-4v10z" fill="var(--s2)" opacity=".85" style="--k:3"/>
+    <g fill="#fff" opacity=".92" style="--k:3"><circle cx="76" cy="26" r="8"/><circle cx="86" cy="28" r="6"/><rect x="68" y="27" width="26" height="8" rx="4"/></g>`,
+  /* הגיל הרך — a sprout in a pot, leaves with veins, seeds */
+  sprout:`<path d="M24 78h40l-5 24H29z" fill="var(--s2)" style="--k:0"/>
+    <rect x="21" y="74" width="46" height="8" rx="4" fill="var(--s2)" style="--k:0"/>
+    <rect x="41" y="40" width="5" height="36" rx="2.5" fill="var(--s2)" style="--k:1"/>
+    <path d="M44 46C44 26 60 14 82 16c0 20-16 32-38 30z" fill="var(--s1)" style="--k:2"/>
+    <path d="M46 44c8-8 18-16 32-24" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" opacity=".9" style="--k:2"/>
+    <path d="M43 60C43 46 30 38 12 40c0 14 13 22 31 20z" fill="var(--s1)" opacity=".85" style="--k:3"/>
+    <path d="M41 58c-6-6-14-11-24-14" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" opacity=".9" style="--k:3"/>
+    <g fill="var(--bg)" opacity=".8" style="--k:3"><circle cx="34" cy="90" r="2"/><circle cx="44" cy="94" r="2"/><circle cx="54" cy="89" r="2"/></g>`,
+  /* חינוך מיוחד — a five-petal bloom with a dotted heart and a leaf */
+  bloom:`<path d="M44 104V66" stroke="var(--s2)" stroke-width="4.5" stroke-linecap="round" style="--k:0"/>
+    <path d="M46 92c4-12 14-18 26-16-3 11-12 17-26 16z" fill="var(--s2)" opacity=".9" style="--k:0"/>
+    <g fill="var(--s1)" style="--k:1"><ellipse cx="44" cy="34" rx="11" ry="15"/><ellipse cx="44" cy="34" rx="11" ry="15" transform="rotate(72 44 52)"/><ellipse cx="44" cy="34" rx="11" ry="15" transform="rotate(144 44 52)"/><ellipse cx="44" cy="34" rx="11" ry="15" transform="rotate(216 44 52)"/><ellipse cx="44" cy="34" rx="11" ry="15" transform="rotate(288 44 52)"/></g>
+    <circle cx="44" cy="52" r="11" fill="var(--s2)" style="--k:2"/>
+    <g fill="var(--bg)" style="--k:3"><circle cx="44" cy="47" r="1.7"/><circle cx="49" cy="51" r="1.7"/><circle cx="47" cy="57" r="1.7"/><circle cx="41" cy="57" r="1.7"/><circle cx="39" cy="51" r="1.7"/><circle cx="44" cy="52" r="1.7"/></g>`,
+  /* מספרי מטפלים — two people and a speech bubble */
+  people:`<circle cx="30" cy="50" r="12" fill="var(--s1)" style="--k:0"/>
+    <path d="M6 104a24 24 0 0 1 48 0z" fill="var(--s1)" style="--k:1"/>
+    <circle cx="64" cy="58" r="10" fill="var(--s2)" style="--k:0"/>
+    <path d="M44 104a20 20 0 0 1 40 0z" fill="var(--s2)" style="--k:1"/>
+    <path d="M56 18h30a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H72l-8 7v-7h-8a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" fill="#fff" opacity=".95" style="--k:2"/>
+    <g fill="var(--s2)" style="--k:3"><circle cx="62" cy="32" r="2.6"/><circle cx="71" cy="32" r="2.6"/><circle cx="80" cy="32" r="2.6"/></g>`
+};
+const art=(k,i=0)=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true" style="--i:${i}">${ART[k]}</svg>`;
+
+const S=(d,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={
+  home:S('<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/>'),
+  search:S('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
+  users:S('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.5 2.7 2 3 4.4"/>'),
+  back:S('<path d="m9 6 6 6-6 6"/>',2.2),
+  edit:S('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',1.9),
+  check:S('<path d="m5 12.5 4.5 4.5L19 7.5"/>',2.6),
+  lock:S('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',1.9),
+  x:S('<path d="M6 6l12 12M18 6 6 18"/>',2.6),
+  plus:S('<path d="M12 5v14M5 12h14"/>',2.2),
+  doc:S('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',1.8),
+  link:S('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',1.8),
+  print:S('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/>',1.8),
+  phone:S('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',1.8),
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>'
+};
+
+/* ---- content: categories, forms and links as they stand in the live app.
+   Passwords were removed from titles. Links to internal working files (Drive, Docs, Sheets,
+   internal tracking) are shown locked: they open only in the full app. ---- */
+const CATS=[
+  {id:'general',name:'כללי',p:'sky',a:'sheets',about:'גאנט, בקשות והסכמות'},
+  {id:'therapy',name:'טיפול',p:'rose',a:'bond',about:'הפניה ושאלוני דיווח'},
+  {id:'parent',name:'הבית להורות',p:'clay',a:'home',about:'הדרכת הורים'},
+  {id:'diag',name:'דיאגנוסטיקה',p:'lilac',a:'lens',about:'וודקוק ומערכת Trellis'},
+  {id:'emerg',name:'אובדנות וחירום',p:'sand',a:'sunrise',about:'הערכת סיכון וכוננות'},
+  {id:'early',name:'הגיל הרך',p:'sage',a:'sprout',about:'גנים, גננות והתפתחות'},
+  {id:'special',name:'חינוך מיוחד',p:'teal',a:'bloom',about:'ועדות ונספחים'}
+];
+/* question tuples: [type, title, required, options]  t=text d=dropdown c=choice s=signature */
+const WAIVER_Q=[['t','שם הילד',1],['t','ת.ז הילד',1],['t','שם הגורם שאיתו ישותף המידע (שם בית הספר וכו׳)',1],['t','שם הורה 1',1],['s','חתימת הורה 1',1],['t','שם הורה 2 (נדרש כאשר ההורים גרושים)',0],['s','חתימת הורה 2 (נדרש כאשר ההורים גרושים)',0]];
+const WAIVER_D=o=>`אנו, החתומים מטה, מצהירים בזאת על הסכמתנו להעברת מידע רפואי, פסיכולוגי ותוצאות אבחונים בנוגע לקטין/ה שפרטיו/ה מופיעים להלן, בין ${o} לבין הגורם/המוסד שיצוין להלן. מובהר ומוסכם בזאת כי לא תהיינה לנו כל טענות ו/או תביעות כלשהן כלפי ${o}, וכן כלפי כל פסיכולוג/ית או מטפל/ת מטעמו, בגין מסירת העובדות, המידע, הממצאים והתוצאות הנ״ל.`;
+const FORMS={
+  general:[
+    {t:'גאנט שנתי ושיבוצים במסגרות',L:1},
+    {t:'בקשת יציאה להשתלמות',L:1},
+    {d:'טפסים להורים'},
+    {t:'אישור להתערבות פסיכולוגית',desc:'אנו הורי הילד/ה הנ"ל נותנים בזה את הסכמתנו לעריכת התערבות פסיכולוגית על ידי השירות הפסיכולוגי חינוכי שדרות. אנו מבינים שבאחריותנו ליידע את השירות הפסיכולוגי על שינוי בעמדתנו ביחס להתערבות הפסיכולוגית.',
+      qs:[['t','שם הילד',1],['t','ת.ז הילד',1],['t','שם המסגרת',1],['d','סוג ההתערבות',1,['תצפית','אבחון','הערכה','טיפול']],['t','שם הורה 1',1],['s','חתימת הורה 1',1],['t','שם הורה 2 (נדרש כאשר ההורים גרושים)',0],['s','חתימת הורה 2 (נדרש כאשר ההורים גרושים)',0]]},
+    {t:'ויתור סודיות',desc:WAIVER_D('השירות הפסיכולוגי החינוכי בשדרות'),qs:WAIVER_Q}
+  ],
+  therapy:[
+    {t:'לו״ז חדרי טיפול',L:1},
+    {t:'רשימת המתנה',L:1},
+    {d:'הפניה לטיפול'},
+    {t:'שאלון הורים להפניה לטיפול',u:'https://docs.google.com/forms/d/e/1FAIpQLSenTR4GVD1UOVY-ZzwwD01Us5xwXQjc7WY_194W99GQ6GeiVA/viewform'},
+    {t:'שאלון פסיכולוגים להפניה לטיפול',u:'https://docs.google.com/forms/d/e/1FAIpQLSfWng4kAQH71KGfUUpyVjLwsH4MWmzfL-JhF4CBbvulT71Lng/viewform'},
+    {d:'שאלוני דיווח תחילת/סיום טיפול'},
+    {t:'שאלון דיווח עצמי תחילת/סיום טיפול',u:'https://forms.cloud.microsoft/r/W2nbNd3E38'},
+    {t:'שאלון דיווח הורי תחילת/סיום טיפול',u:'https://forms.cloud.microsoft/r/kdfBSY2umr'},
+    {t:'דיווח מטפל/ת תחילת/סיום טיפול',u:'https://forms.cloud.microsoft/r/Z4bYQXM3M7'},
+    {t:'שאלון הורים לפנייה לטיפול שפ"ח שדרות (טיוטה, לא למילוי)',desc:'שלום רב, במסגרת פנייתכם לקבלת טיפול פסיכולוגי עבור בנכם/ בתכם נבקשכם למלא את השאלון הבא ולענות על השאלות המופיעות בו. במידה והנכם מתקשים במילוי השאלון ניתן להיעזר ביועצת/ פסיכולוגית ביה"ס. השאלון מנוסח בלשון זכר מטעמי נוחות, אך פונה לכלל המגדרים. השירות הפסיכולוגי-חינוכי, שדרות. פסיכולוגית הגן/ בית הספר ו/או היועצת יהיו אתכם בקשר להמשך התהליך.',
+      qs:[['t','שם מלא של הילד המופנה לטיפול',1],['t','מספר תעודת זהות של הילד המופנה לטיפול',1],['t','תאריך הלידה של הילד המופנה',1],['d','לאיזו קופת חולים משתייך הילד המופנה?',1,['כללית','מכבי','לאומית','מאוחדת']],['t','שם האם:',1],['t','טלפון של האם:',1],['t','שם האב:',1],['t','טלפון של האב:',1],['d','סטטוס הורים',1,['נשואים','גרושים','הורה יחיד- אלמן/ה','הורה יחיד- ההורה השני לא בתמונה']],['c','במידה והנך הורה יחיד/ה יש להגיע לפגישת האינטייק הראשונה עם אישור על היותך אפוטרופוס יחיד/ אישור מיוחד לקבלת החלטות בריאותיות/ חינוכיות',0,['מאשר/ת']],['d','מין הילד המופנה',1,['זכר','נקבה','אחר']],['t','המסגרת החינוכית בה לומד הילד (בית ספר+ כיתה/ שם הגן)',1],['t','סיבת הפנייה לטיפול פסיכולוגי, הבעיה שבגללה אתם פונים לעזרה',1],['t',"היסטוריה- אנא ציינו פרטים רלוונטיים בהיסטוריה ההתפתחותית והרגשית של הילד המופנה (עיכובים התפתחותיים, קשיים רגשיים בעבר וכו')",1],['t',"היסטוריה רפואית- אנא ציינו פרטים רלוונטיים בהיסטוריה הרפואית של הילד המופנה (מחלות, תאונות, אשפוזים וכו')",1],['t',"האם התרחשו לאורך השנים אירועים או שינויים משמעותיים בחייו של הילד המופנה או במשפחה? (אבטלה, פרידת הורים, מחלה או תאונה במשפחה, מוות של הורה, מוות של דמות קרובה במשפחה המורחבת וכו')",1],['t','אנא כתבו בקצרה על אחים ו/או אחיות של הילד המופנה (שמות, גילאים, באיזה מסגרת נמצאים, האם מתמודדים עם קשיים רגשיים/ התפתחותיים או מחלה פיזית) לפי סדר הילודה (לא כולל הילד המופנה)',1],['d','האם הילד המופנה נמצא כעת בטיפול פסיכולוגי/ רגשי פרטני? נבהיר כי לא ניתן "כפל טיפולים" ולכן לא ניתן להתחיל טיפול בשפ"ח כל עוד הילד נמצא במסגרת אחרת',1,['לא','כן, ביחידה הקלינית','כן, במרכז אמונה','כן, במרכז חוסן','כן, באופן פרטי']],['t','האם הילד טופל בעבר בטיפול פסיכולוגי/ רגשי? אם כן אנא פרטו: היכן התקיים הטיפול, כמה זמן נמשך, בגין מה פניתם',1],['c','קשר נוכחי עם גורמים רפואיים/ טיפוליים שונים',1,['פסיכיאטר','נוירולוג','התפתחות הילד','קלינאית תקשורת','מרפאה בעיסוק']]]}
+  ],
+  parent:[
+    {d:'טפסים להורים'},
+    {t:'טופס הרשמה להדרכת הורים',u:'https://docs.google.com/forms/d/e/1FAIpQLSc2BeU3LFXvnM4wYIEXYNsflduAWTwchbTX7kr1YHNZEMuGEA/viewform'},
+    {t:'ויתור סודיות',desc:WAIVER_D('׳בית להורות׳'),qs:WAIVER_Q},
+    {t:'טופס הסכמה ונהלים להורים',desc:`הורים יקרים, אנו שמחים להתחיל עמכם את תהליך הדרכת ההורים. אנו מאמינים בכוחם של הורים להיות סוכני שינוי משמעותיים עבור ילדיהם ולהוביל אותם אל עבר תהליכי צמיחה והתפתחות מיטביים. לצורך תחילת התהליך חשובה הסכמתכם ואישורכם לנהלים הבאים:
+• הזכאות לתהליך הדרכת ההורים הינה עבור סדרה של 6 מפגשים שבועיים ביום ובשעה קבועים (במקרים מסוימים תישקל הארכה של מספר המפגשים).
+• ההדרכה תתקיים באופן פרונטלי, במבנה השירות הפסיכולוגי-חינוכי שדרות.
+• ביטולים: יש להודיע על ביטול פגישה לפחות 24 שעות לפני מועדה. המפגש המבוטל ירד ממכסת המפגשים הכוללת. במקרה של 2 ביטולים ברצף- תישקל המשך זכאותכם.
+• ה'בית להורות' רשאי לעדכן את יועץ/ת בית הספר, הגן או המעון של בנכם/בתכם בכך שהתחלתם תהליך של הדרכות הורים, מספר המפגשים שהתקיימו והאם מטרת ההדרכה הושגה. מוסכם כי לא תהייה לכם שום טענות ו/או תביעות כלשהן כלפי הבית להורות ו/או מי מטעמו בגין מסירת הפרטים הנ"ל.
+**שימו לב - יעילותה של הדרכה קצרת מועד וממוקדת מחייבת רציפות והתמדה.**`,
+      qs:[['t','שם הורה 1',1],['t','ת.ז',1],['t','טלפון',1],['t','מייל',0],['s','חתימת ההורה 1',1],['t','שם הורה 2',1],['t','ת.ז',1],['t','טלפון',1],['t','מייל',0],['s','חתימת ההורה 2 (נדרש כאשר ההורים גרושים)',0]]},
+    {t:'משוב סיכום הדרכת הורים',u:'https://docs.google.com/forms/d/e/1FAIpQLSeluX9SXzAxT_1LUHDNAfDmIP5lNhf2CgZYWZvuQ2UjQiwI1w/viewform'},
+    {d:'טפסים למטפלים'},
+    {t:'הליך העבודה',L:1},
+    {t:'קובץ שיבוץ הדרכות הורים',L:1},
+    {t:'לו״ז חדרי טיפול',L:1},
+    {t:'טופס סיכום הדרכה',L:1}
+  ],
+  diag:[
+    {t:'טפסי הפניה לאבחון',L:1},
+    {t:'מעקב אבחונים',L:1},
+    {d:'וודקוק'},
+    {t:'כלי לחישוב ציונים',u:'https://apps4.education.gov.il/johnson'},
+    {t:'קבצי שמע',L:1},
+    {d:'מערכת Trellis'},
+    {t:'קישור למערכת',u:'https://www.trellis-hi.com'},
+    {t:'טופס בקשה לשימוש במערכת',u:'https://forms.gle/59RQoCCzbT9qmgXB8'}
+  ],
+  emerg:[
+    {d:'אובדנות'},
+    {t:'כלי להערכת סיכון',u:'https://suicide-risk-assessment.pages.dev/'},
+    {t:'מעקב הערכות סיכון',L:1},
+    {t:'טופס הפניה מבי״ס להערכת סיכון',desc:'לאחר מילוי הטופס יש להעביר לפסיכולוג/ית ביה"ס/הגן לשם בחינת הצורך בהערכת סיכון והמשך ההתערבות. תודה על שיתוף הפעולה.',
+      qs:[['t','שם התלמיד',1],['t','ת.ז',1],['t','בי״ס וכיתה',1],['t','שם ההורים',1],['t','טלפון הורים',1],['d','מצב משפחתי',1,['נשואים','גרושים','אחר']],['t','שם המפנה/יועצת',1],['t','תיאור האירוע האובדני (מתי התרחש, מה אירע, האם היה טריגר, כיצד נודע לבית הספר)',1],['t','בבירור עם התלמיד בנוגע לאמירותיו/התנהגותו וכוונותיו עלה כי',1],['t','תאר/י את ההתערבות מאז האירוע ולפני ההפניה להערכה',1],['t','האם היו אירועים קודמים? אם כן, פרט/י (תדירות, מה היה באירועים)',0],['t','נא לפרט רקע משפחתי במידה ורלוונטי (האם היו אירועים משפחתיים משמעותיים, קונפליקטים במשפחה, אירועים טראומטיים, מצב בריאותי, מצב סוציו-אקונומי)',0],['t','תפקוד לימודי, התנהגותי, חברתי ורגשי טרם האירוע (ולאחריו, במידה והיה שינוי)',0],['t','האם ישנם גורמים טיפוליים עימם נמצא/ת התלמיד/ה בקשר בעבר וכיום? אם כן, פרט/י',0],['t','האם ישנן הערכות קודמות? אם כן, נא לפרט',0],['t','האם ידוע על אבחנה קודמת בתחום הנפש/התנהגות? (למשל: דיכאון, חרדה, פוסט טראומה)',0]]},
+    {d:'חירום'},
+    {t:'אפליקציית חירום',u:'https://herum-app.base44.app'},
+    {t:'שיבוץ שעות כוננות',L:1}
+  ],
+  early:[
+    {t:'טופס מיפוי גן',L:1},
+    {t:'דו״ח חינוכי לגננת',L:1},
+    {t:'מכתב להורי הגן לתחילת השנה',L:1},
+    {t:'טופס אנמנזה לפגישה עם הורים',L:1},
+    {t:'THIS - סולם ההתפתחות הישראלי',u:'https://www.heb.linkcaring.com/articles/a480b4f1-21e6-42e0-9272-9225b5d5989f'}
+  ],
+  special:[
+    {t:'קודים וגורמים שאבחנתם קבילה',L:1},
+    {t:'כלי עזר לועדות',u:'https://view.genially.com/61c9886e2375540d4f32bba0'},
+    {t:'נספח 8',L:1},
+    {t:'נספח 6.12',L:1}
+  ]
+};
+/* professions as in the live app; people are placeholders, not real contacts */
+const PROFS=[['פסיכולוגים ילדים','sky'],['פסיכולוגים מבוגרים','lilac'],['קלינאיות תקשורת','clay'],['פסיכיאטרים','rose'],['מרפאות בעיסוק','sage']];
+const PEOPLE=[
+  {n:'שם לדוגמה א׳',p:'פסיכולוגים ילדים',x:'מספר לדוגמה'},{n:'שם לדוגמה ב׳',p:'פסיכולוגים מבוגרים',x:'מספר לדוגמה'},
+  {n:'שם לדוגמה ג׳',p:'קלינאיות תקשורת',x:'מספר לדוגמה'},{n:'שם לדוגמה ד׳',p:'פסיכיאטרים',x:'מספר לדוגמה'},
+  {n:'שם לדוגמה ה׳',p:'מרפאות בעיסוק',x:'מספר לדוגמה'}
+];
+const FREQUENT=[['general','ויתור סודיות'],['general','אישור להתערבות פסיכולוגית'],['therapy','שאלון הורים להפניה לטיפול']];
+
+/* ---- state ---- */
+const st={tab:'home',view:'home',cat:null,form:null,q:'',editing:false,filter:null};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const catOf=id=>CATS.find(c=>c.id===id);
+const real=id=>FORMS[id].filter(f=>!f.d);
+const findForm=(c,t)=>FORMS[c].find(f=>f.t===t);
+const count=n=>n===0?'עדיין ריק':n===1?'טופס אחד':`${n} טפסים`;
+const profP=p=>(PROFS.find(x=>x[0]===p)||[0,'sky'])[1];
+const LOCK_MSG='קובץ עבודה פנימי. נפתח רק באפליקציה המלאה';
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)}
+function go(view,x={}){Object.assign(st,{view},x);if(['home','search','people'].includes(view))st.tab=view;render();window.scrollTo(0,0)}
+const kindOf=f=>f.qs?'form':f.L?'lock':'link';
+const sub=f=>{const k=kindOf(f);return k==='form'?`טופס דיגיטלי · ${f.qs.length} שאלות`:k==='lock'?'קובץ פנימי':'קישור חיצוני'};
+const waHref=f=>'https://wa.me/?text='+encodeURIComponent(`${f.t}\n${f.u}`);
+
+function item(f,cid,showCat){
+  const c=catOf(cid),k=kindOf(f);
+  const send=k==='link'?`<a class="send" href="${waHref(f)}" target="_blank" rel="noopener">${IC.wa}שליחה</a>`
+    :k==='form'?`<button class="send" data-open="${cid}|${esc(f.t)}">${IC.wa}שליחה</button>`
+    :`<span class="lockpill" aria-label="נעול">${IC.lock}</span>`;
+  return `<div class="item ${k==='lock'?'locked':''}" style="${vars(c.p)}">
+    <span class="dot">${k==='form'?IC.doc:k==='link'?IC.link:IC.lock}</span>
+    <button class="txt" data-open="${cid}|${esc(f.t)}"><h3>${esc(f.t)}</h3><small>${showCat?c.name+' · ':''}${sub(f)}</small></button>
+    ${send}
+  </div>`;
+}
+
+/* ---- screens ---- */
+function home(){
+  const cards=CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="${vars(c.p)}">
+      <h2>${c.name}</h2><span class="n">${count(real(c.id).length)}</span>${art(c.a,i)}
+      <span class="x" aria-hidden="true">${IC.x}</span></button>`).join('');
+  return `<div class="screen fit">
+    <header class="top"><div><span class="org">שפ״ח שדרות</span><h1 class="h1">מרחב דיגיטלי</h1></div>
+      <button class="circle-btn ${st.editing?'on':''}" id="edit" aria-label="סידור">${st.editing?IC.check:IC.edit}</button></header>
+    <div class="grid ${st.editing?'editing':''}">${cards}
+      <button class="card dark" data-go="people" style="${vars('night')}"><h2>מספרי מטפלים</h2><span class="n">${PEOPLE.length} אנשי מקצוע</span>${art('people',7)}</button>
+    </div></div>`;
+}
+function catView(){
+  const c=catOf(st.cat),fs=FORMS[c.id],n=real(c.id).length;
+  const rows=fs.length?fs.map(f=>f.d?`<div class="group">${esc(f.d)}</div>`:item(f,c.id,false)).join(''):`<div class="empty"><b>עדיין אין כאן טפסים</b>אפשר ליצור טופס או לצרף קישור</div>`;
+  return `<div class="screen fit">
+    <header class="top"><button class="back" data-go="home">${IC.back}חזרה</button><button class="circle-btn" aria-label="עריכה" data-t="שינוי שם, חוצצים וסדר">${IC.edit}</button></header>
+    <section class="banner" style="${vars(c.p)}"><h1>${c.name}</h1><p>${count(n)}, ${c.about}</p>${art(c.a)}</section>
+    <div class="list">${rows}<button class="add-line" data-t="כאן נפתח בונה הטפסים">${IC.plus}טופס חדש</button></div>
+  </div>`;
+}
+function searchView(){
+  return `<div class="screen fit">
+    <header class="top"><div><span class="org">שפ״ח שדרות</span><h1 class="h1">חיפוש</h1></div></header>
+    <label class="searchbox">${IC.search}<input id="q" type="search" enterkeyhint="search" placeholder="שם טופס או תחום" value="${esc(st.q)}" autocomplete="off"></label>
+    <div class="list" id="res" style="margin-top:6px"></div>
+  </div>`;
+}
+function results(){
+  const q=st.q.trim();
+  if(!q) return `<div class="label">נשלחים הכי הרבה</div>${FREQUENT.map(([c,t])=>item(FORMS[c].find(f=>f.t===t),c,true)).join('')}
+    <div class="label">לפי תחום</div><div class="chips" style="margin-top:0">${CATS.map(c=>`<button class="chip" style="${vars(c.p)}" data-cat="${c.id}">${c.name}</button>`).join('')}</div>`;
+  const hits=[];CATS.forEach(c=>FORMS[c.id].forEach(f=>{if(f.t&&(f.t.includes(q)||c.name.includes(q)))hits.push(item(f,c.id,true))}));
+  return hits.length?`<div class="label">${hits.length===1?'טופס אחד':hits.length+' טפסים'}</div>${hits.join('')}`:`<div class="empty"><b>לא מצאנו טופס כזה</b>נסו מילה אחרת או שם של תחום</div>`;
+}
+function peopleView(){
+  return `<div class="screen fit">
+    <header class="top"><div><span class="org">שפ״ח שדרות</span><h1 class="h1">מספרי מטפלים</h1></div>
+      <button class="circle-btn" aria-label="איש קשר חדש" data-t="כאן נפתח טופס איש קשר">${IC.plus}</button></header>
+    <div class="hscroll"><button class="chip ${st.filter?'':'on'}" data-filter="">כולם</button>${PROFS.map(([p,k])=>`<button class="chip ${st.filter===p?'on':''}" style="${vars(k)}" data-filter="${p}">${p}</button>`).join('')}</div>
+    <div class="list" id="ppl"></div>
+  </div>`;
+}
+function ppl(){
+  const v=PEOPLE.filter(p=>!st.filter||p.p===st.filter);
+  return v.map(p=>`<div class="item" style="${vars(profP(p.p))}"><span class="orb">${esc(p.n.replace('ד״ר ','')[0])}</span>
+    <div class="txt"><h3>${esc(p.n)}</h3><small>${esc(p.p)}, ${esc(p.x)}</small></div>
+    <button class="ghost-ic" aria-label="שמירה באנשי הקשר" data-t="נשמר באנשי הקשר">${IC.phone}</button>
+    <button class="send icon" aria-label="שליחה בוואטסאפ" data-t="נפתח וואטסאפ עם כרטיס איש הקשר">${IC.wa}</button></div>`).join('')||`<div class="empty"><b>אין עדיין אנשי מקצוע בתחום הזה</b></div>`;
+}
+function richText(s){
+  return s.split('\n').map(l=>{
+    l=esc(l.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    return l.startsWith('•')?`<li>${l.slice(1).trim()}</li>`:`<p>${l}</p>`;
+  }).join('').replace(/(<li>.*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
+}
+function field([type,title,req,opts],i){
+  const id='f'+i,lab=`${esc(title)}${req?'<i class="req" aria-label="חובה">*</i>':''}`;
+  if(type==='s') return `<div class="q" data-req="${req?1:0}" data-kind="s"><span class="lab">${lab}</span><div class="sig"><canvas></canvas><span>חותמים כאן באצבע</span><button type="button" class="wipe">ניקוי</button></div></div>`;
+  if(type==='d') return `<div class="q" data-req="${req?1:0}"><label for="${id}">${lab}</label><div class="sel"><select id="${id}"><option value="">בחירה</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div></div>`;
+  if(type==='c') return `<div class="q" data-req="${req?1:0}" data-kind="c"><span class="lab">${lab}</span><div class="picks">${opts.map(o=>`<button type="button" class="pick" aria-pressed="false">${IC.check}${esc(o)}</button>`).join('')}</div></div>`;
+  const long=title.length>44;
+  return `<div class="q" data-req="${req?1:0}"><label for="${id}">${lab}</label>${long?`<textarea id="${id}" placeholder="אפשר לכתוב בחופשיות"></textarea>`:`<input id="${id}" autocomplete="off">`}</div>`;
+}
+function fillView(){
+  const [cid,t]=st.form,f=findForm(cid,t),c=catOf(cid);
+  return `<div class="screen">
+    <header class="top"><button class="back" data-cat="${cid}">${IC.back}${c.name}</button></header>
+    <article class="paper" style="${vars(c.p)}">
+      <span class="kicker">${c.name}</span>
+      <h1>${esc(t)}</h1>
+      ${f.desc?`<div class="lead">${richText(f.desc)}</div>`:''}
+      <form id="fill" novalidate>${f.qs.map(field).join('')}
+      <button class="cta" type="submit">${IC.wa}יצירת PDF ושליחה</button></form>
+      <p class="fine">גרסת הדגמה: שום פרט לא נשמר ולא נשלח מכאן</p>
+    </article></div>`;
+}
+function bindSigs(){
+  document.querySelectorAll('.sig').forEach(box=>{
+    const cv=box.querySelector('canvas'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
+    cv.width=r.width*dpr;cv.height=r.height*dpr;
+    const g=cv.getContext('2d');g.scale(dpr,dpr);g.lineWidth=2.5;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1F2A3C';
+    let on=false;const pt=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
+    cv.onpointerdown=e=>{on=true;box.dataset.signed=1;box.classList.remove('bad');cv.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...pt(e))};
+    cv.onpointermove=e=>{if(on){g.lineTo(...pt(e));g.stroke()}};
+    cv.onpointerup=cv.onpointercancel=()=>on=false;
+    box.querySelector('.wipe').onclick=()=>{g.clearRect(0,0,cv.width,cv.height);delete box.dataset.signed};
+  });
+  const fm=document.getElementById('fill');if(!fm)return;
+  fm.addEventListener('input',e=>e.target.closest('.q')?.classList.remove('bad'));
+  fm.onsubmit=e=>{
+    e.preventDefault();let first=null;
+    fm.querySelectorAll('.q[data-req="1"]').forEach(q=>{
+      const k=q.dataset.kind,ok=k==='s'?!!q.querySelector('.sig').dataset.signed:k==='c'?!!q.querySelector('[aria-pressed=true]'):!!q.querySelector('input,textarea,select').value.trim();
+      q.classList.toggle('bad',!ok);if(!ok&&!first)first=q;
+    });
+    if(first){first.scrollIntoView({behavior:'smooth',block:'center'});toast('יש עוד שדות חובה למלא');return}
+    toast('באפליקציה המלאה כאן נוצר PDF ונפתח וואטסאפ');
+  };
+}
+function tabbar(){
+  const T=[['home','בית',IC.home],['search','חיפוש',IC.search],['people','אנשי מקצוע',IC.users]];
+  document.getElementById('tabbar').innerHTML=T.map(([k,l,i])=>`<button class="${st.tab===k?'on':''}" data-go="${k}" aria-label="${l}">${i}<span>${l}</span></button>`).join('');
+}
+
+function render(){
+  const v=st.view;
+  app.innerHTML=`<div class="view">${v==='home'?home():v==='cat'?catView():v==='search'?searchView():v==='people'?peopleView():fillView()}</div>`;
+  tabbar();document.getElementById('tabbar').hidden=(v==='fill');
+  if(v==='search'){const R=document.getElementById('res'),q=document.getElementById('q');R.innerHTML=results();q.oninput=()=>{st.q=q.value;R.innerHTML=results()};}
+  if(v==='people') document.getElementById('ppl').innerHTML=ppl();
+  if(v==='fill') bindSigs();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.go){if(st.editing&&st.view==='home'&&d.go==='people')return;go(d.go)}
+  else if(d.cat){if(st.editing&&st.view==='home'){toast('גוררים כרטיס כדי לשנות סדר');return}go('cat',{cat:d.cat})}
+  else if(d.open){const [c,ti]=d.open.split('|');const f=findForm(c,ti),k=kindOf(f);if(k==='lock'){toast(LOCK_MSG);return}if(k==='link'){window.open(f.u,'_blank','noopener');return}go('fill',{form:[c,ti]})}
+  else if(t.classList.contains('pick')){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');t.closest('.q').classList.remove('bad')}
+  else if(t.id==='edit'){st.editing=!st.editing;render()}
+  else if(d.filter!==undefined){st.filter=d.filter||null;render()}
+  else if('one' in d){t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+  else if(d.t) toast(d.t);
+});
+render();
+</script>
+</body>
+</html>
