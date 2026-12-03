@@ -45,15 +45,22 @@ svg{display:block;flex:none}
 /* ---------- home grid of illustrated cards ---------- */
 .grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;margin-top:16px;max-height:620px}
 .card{position:relative;overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:flex-start;text-align:start;padding:14px 15px;border-radius:var(--r-xl);background:var(--bg);
-  transition:transform .2s var(--spring)}
+  transition:transform .25s ease}
 .card:active{transform:scale(.97)}
 @media(hover:hover){.card:hover{transform:translateY(-2px)}}
 .card h2{position:relative;z-index:1;margin:0;font-family:var(--display);font-weight:600;font-size:clamp(17px,4.7vw,21px);line-height:1.15;max-width:85%}
 .card .n{position:relative;z-index:1;margin-top:3px;font-size:13px;font-weight:500;color:color-mix(in srgb,var(--s2) 85%,#000)}
-.art{position:absolute;left:-4px;bottom:-4px;width:62%;max-width:126px;overflow:visible;aspect-ratio:1;pointer-events:none}
-.art>*{filter:url(#cut)}
-.art>*{transform-box:fill-box;transform-origin:center;animation:settle .7s var(--spring) backwards;animation-delay:calc(var(--i)*45ms + var(--k,0)*90ms)}
-@keyframes settle{from{transform:scale(.4);opacity:0}}
+.art{position:absolute;left:2px;bottom:2px;width:62%;max-width:130px;overflow:visible;aspect-ratio:1;pointer-events:none}
+.blobwrap{transform-box:view-box;transform-origin:50% 50%;transform:translate(6px,8px) scale(.82)}
+.blob{fill:var(--s1);opacity:.42;transform-box:fill-box;transform-origin:center;animation:bloom 1s cubic-bezier(.2,.8,.2,1) backwards,breathe 7s ease-in-out 1s infinite alternate;animation-delay:calc(var(--i)*70ms),calc(1s + var(--i)*300ms)}
+.ln{fill:none;stroke:color-mix(in srgb,var(--s2) 78%,#1F2A3C);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .75s cubic-bezier(.55,0,.35,1) forwards;animation-delay:calc(250ms + var(--i)*90ms + var(--j,0)*170ms)}
+.card.dark .ln,.banner.dark .ln{stroke:#E9EEF6}
+.card.dark .blob{fill:#8FB3D9;opacity:.24}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes bloom{from{opacity:0;transform:scale(.3)}}
+@keyframes breathe{0%{transform:scale(1) rotate(0)}50%{transform:scale(1.07,.97) rotate(8deg)}100%{transform:scale(.97,1.05) rotate(-6deg)}}
+.card{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
 .card.dark{background:var(--ink);color:#fff}
 .card.dark .n{color:#C9D3E3}
 .editing .card{animation:jiggle .8s ease-in-out infinite alternate}
@@ -75,7 +82,7 @@ svg{display:block;flex:none}
 .back{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 6px 0 14px;font-weight:500;color:var(--ink-2)}
 .back svg{width:20px;height:20px}
 .banner{position:relative;overflow:hidden;margin-top:8px;border-radius:var(--r-xl);background:var(--bg);padding:20px 20px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
-.banner .art{width:150px;max-width:none;left:-14px;bottom:-14px}
+.banner .art{width:138px;max-width:none;left:8px;bottom:6px}
 .banner h1{position:relative;margin:0;font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.05;max-width:62%}
 .banner p{position:relative;margin:4px 0 0;font-size:14px;color:color-mix(in srgb,var(--s2) 80%,#000);max-width:62%}
 .banner.dark{background:var(--ink);color:#fff}
@@ -150,7 +157,7 @@ svg{display:block;flex:none}
   .list{margin:14px -32px 0;padding:0 32px 6px}
 }
 @media(max-height:640px){.grid{gap:8px;margin-top:12px}.card{padding:11px 12px}.h1{font-size:28px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln{stroke-dashoffset:0}}
 .send{text-decoration:none}
 .lockpill{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:#F1F3F6;flex:none}
 .lockpill svg{width:16px;height:16px}
@@ -173,20 +180,12 @@ svg{display:block;flex:none}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <filter id="cut" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="7" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 0" result="na"/>
-    <feComposite in="na" in2="SourceGraphic" operator="in" result="grain"/>
-    <feMerge result="tex"><feMergeNode in="SourceGraphic"/><feMergeNode in="grain"/></feMerge>
-    <feDropShadow in="tex" dx="0" dy="1.4" stdDeviation="1.3" flood-color="#1F2A3C" flood-opacity=".22"/>
-  </filter></defs></svg>
 <div id="app"></div>
 <nav class="tabbar" id="tabbar" aria-label="ניווט"></nav>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ---- palette: pastel ground + two cut-paper tones ---- */
+/* ---- palette: pastel ground, blob tone, line tone ---- */
 const PAL={
   sky:  {bg:'#DCE8F3',s1:'#86B0D6',s2:'#3F6E9E'},
   sage: {bg:'#DFEADB',s1:'#9CC096',s2:'#4F7F57'},
@@ -201,66 +200,16 @@ const vars=p=>{const o=PAL[p];return `--bg:${o.bg};--s1:${o.s1};--s2:${o.s2}`};
 
 /* ---- cut-paper compositions, one per category (viewBox 100×100, anchored bottom-left) ---- */
 const ART={
-  /* כללי — a stack of forms with lines, a clip and a stamp */
-  sheets:`<rect x="10" y="30" width="52" height="66" rx="8" fill="var(--s1)" transform="rotate(-10 36 63)" style="--k:0"/>
-    <rect x="28" y="34" width="54" height="68" rx="8" fill="var(--s2)" style="--k:1"/>
-    <g style="--k:2" fill="var(--bg)" opacity=".85"><rect x="37" y="48" width="30" height="4" rx="2"/><rect x="37" y="57" width="36" height="4" rx="2"/><rect x="37" y="66" width="24" height="4" rx="2"/></g>
-    <circle cx="68" cy="82" r="8" fill="none" stroke="var(--s1)" stroke-width="2.5" style="--k:3"/>
-    <path d="M66 82l2 2 4-4" fill="none" stroke="var(--s1)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="--k:3"/>
-    <rect x="46" y="26" width="9" height="20" rx="4.5" fill="none" stroke="var(--s1)" stroke-width="2.6" style="--k:3"/>`,
-  /* טיפול — two circles meeting, the overlap lit, a small arc of dots */
-  bond:`<circle cx="38" cy="64" r="28" fill="var(--s1)" style="--k:0"/>
-    <circle cx="64" cy="60" r="25" fill="var(--s2)" style="--k:1"/>
-    <path d="M51 39.7a25 25 0 0 1 0 45.6a28 28 0 0 1 0-45.6z" fill="var(--bg)" opacity=".55" style="--k:2"/>
-    <g fill="var(--s2)" style="--k:3"><circle cx="20" cy="30" r="2.6"/><circle cx="29" cy="23" r="2.2"/><circle cx="39" cy="20" r="1.8"/></g>
-    <path d="M51 58c-2.2-3.2-7-1.8-7 1.8 0 3.4 7 7.4 7 7.4s7-4 7-7.4c0-3.6-4.8-5-7-1.8z" fill="#fff" opacity=".9" style="--k:3"/>`,
-  /* הבית להורות — an arched house, window, door, sun and a leaf */
-  home:`<rect x="2" y="94" width="96" height="8" rx="4" fill="var(--s1)" opacity=".6" style="--k:0"/>
-    <path d="M10 98V58a30 30 0 0 1 60 0v40z" fill="var(--s2)" style="--k:1"/>
-    <path d="M30 98V78a10 10 0 0 1 20 0v20z" fill="var(--bg)" style="--k:2"/>
-    <circle cx="40" cy="52" r="7" fill="var(--bg)" opacity=".9" style="--k:2"/>
-    <path d="M40 45v14M33 52h14" stroke="var(--s2)" stroke-width="2"/>
-    <circle cx="80" cy="34" r="12" fill="var(--s1)" style="--k:3"/>
-    <path d="M78 98c0-14 6-22 16-24-1 12-7 20-16 24z" fill="var(--s1)" style="--k:3"/>
-    <path d="M79 96c3-8 7-14 13-19" fill="none" stroke="var(--s2)" stroke-width="1.6" stroke-linecap="round" style="--k:3"/>`,
-  /* דיאגנוסטיקה — concentric lens, tick ring and a handle */
-  lens:`<rect x="58" y="66" width="12" height="40" rx="6" fill="var(--s2)" transform="rotate(-40 64 86)" style="--k:0"/>
-    <circle cx="42" cy="56" r="33" fill="var(--s1)" style="--k:1"/>
-    <circle cx="42" cy="56" r="22" fill="var(--bg)" style="--k:2"/>
-    <circle cx="42" cy="56" r="12" fill="var(--s2)" style="--k:3"/>
-    <circle cx="38" cy="52" r="3.5" fill="#fff" opacity=".85" style="--k:3"/>
-    <g fill="var(--bg)" opacity=".9" style="--k:2"><circle cx="42" cy="27.5" r="1.8"/><circle cx="70.5" cy="56" r="1.8"/><circle cx="42" cy="84.5" r="1.8"/><circle cx="13.5" cy="56" r="1.8"/><circle cx="62" cy="36" r="1.4"/><circle cx="22" cy="76" r="1.4"/><circle cx="62" cy="76" r="1.4"/><circle cx="22" cy="36" r="1.4"/></g>`,
-  /* חירום ואובדנות — sunrise after the storm: layered hills, sun, rays, a cloud */
-  sunrise:`<circle cx="50" cy="66" r="16" fill="var(--s2)" style="--k:0"/>
-    <g fill="var(--s2)" style="--k:1"><rect x="48.5" y="30" width="3" height="10" rx="1.5"/><rect x="48.5" y="30" width="3" height="10" rx="1.5" transform="rotate(-40 50 66)"/><rect x="48.5" y="30" width="3" height="10" rx="1.5" transform="rotate(40 50 66)"/><rect x="48.5" y="30" width="3" height="10" rx="1.5" transform="rotate(-78 50 66)"/><rect x="48.5" y="30" width="3" height="10" rx="1.5" transform="rotate(78 50 66)"/></g>
-    <path d="M-6 104c10-26 30-34 56-26 22 7 38 2 56-10v40z" fill="var(--s1)" style="--k:2"/>
-    <path d="M-6 104c20-14 40-14 62-6 18 6 32 4 50-4v10z" fill="var(--s2)" opacity=".85" style="--k:3"/>
-    <g fill="#fff" opacity=".92" style="--k:3"><circle cx="76" cy="26" r="8"/><circle cx="86" cy="28" r="6"/><rect x="68" y="27" width="26" height="8" rx="4"/></g>`,
-  /* הגיל הרך — a sprout in a pot, leaves with veins, seeds */
-  sprout:`<path d="M24 78h40l-5 24H29z" fill="var(--s2)" style="--k:0"/>
-    <rect x="21" y="74" width="46" height="8" rx="4" fill="var(--s2)" style="--k:0"/>
-    <rect x="41" y="40" width="5" height="36" rx="2.5" fill="var(--s2)" style="--k:1"/>
-    <path d="M44 46C44 26 60 14 82 16c0 20-16 32-38 30z" fill="var(--s1)" style="--k:2"/>
-    <path d="M46 44c8-8 18-16 32-24" fill="none" stroke="var(--bg)" stroke-width="1.8" stroke-linecap="round" opacity=".9" style="--k:2"/>
-    <path d="M43 60C43 46 30 38 12 40c0 14 13 22 31 20z" fill="var(--s1)" opacity=".85" style="--k:3"/>
-    <path d="M41 58c-6-6-14-11-24-14" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" opacity=".9" style="--k:3"/>
-    <g fill="var(--bg)" opacity=".8" style="--k:3"><circle cx="34" cy="90" r="2"/><circle cx="44" cy="94" r="2"/><circle cx="54" cy="89" r="2"/></g>`,
-  /* חינוך מיוחד — a five-petal bloom with a dotted heart and a leaf */
-  bloom:`<path d="M44 104V66" stroke="var(--s2)" stroke-width="4.5" stroke-linecap="round" style="--k:0"/>
-    <path d="M46 92c4-12 14-18 26-16-3 11-12 17-26 16z" fill="var(--s2)" opacity=".9" style="--k:0"/>
-    <g fill="var(--s1)" style="--k:1"><ellipse cx="44" cy="34" rx="11" ry="15"/><ellipse cx="44" cy="34" rx="11" ry="15" transform="rotate(72 44 52)"/><ellipse cx="44" cy="34" rx="11" ry="15" transform="rotate(144 44 52)"/><ellipse cx="44" cy="34" rx="11" ry="15" transform="rotate(216 44 52)"/><ellipse cx="44" cy="34" rx="11" ry="15" transform="rotate(288 44 52)"/></g>
-    <circle cx="44" cy="52" r="11" fill="var(--s2)" style="--k:2"/>
-    <g fill="var(--bg)" style="--k:3"><circle cx="44" cy="47" r="1.7"/><circle cx="49" cy="51" r="1.7"/><circle cx="47" cy="57" r="1.7"/><circle cx="41" cy="57" r="1.7"/><circle cx="39" cy="51" r="1.7"/><circle cx="44" cy="52" r="1.7"/></g>`,
-  /* מספרי מטפלים — two people and a speech bubble */
-  people:`<circle cx="30" cy="50" r="12" fill="var(--s1)" style="--k:0"/>
-    <path d="M6 104a24 24 0 0 1 48 0z" fill="var(--s1)" style="--k:1"/>
-    <circle cx="64" cy="58" r="10" fill="var(--s2)" style="--k:0"/>
-    <path d="M44 104a20 20 0 0 1 40 0z" fill="var(--s2)" style="--k:1"/>
-    <path d="M56 18h30a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H72l-8 7v-7h-8a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" fill="#fff" opacity=".95" style="--k:2"/>
-    <g fill="var(--s2)" style="--k:3"><circle cx="62" cy="32" r="2.6"/><circle cx="71" cy="32" r="2.6"/><circle cx="80" cy="32" r="2.6"/></g>`
+  sheets:`<path class="ln" pathLength="1" style="--j:0" d="M30 30 H70 A4 4 0 0 1 74 34 V86 A4 4 0 0 1 70 90 H30 A4 4 0 0 1 26 86 V34 A4 4 0 0 1 30 30 Z"/><path class="ln" pathLength="1" style="--j:1" d="M42 30 V26 A4 4 0 0 1 46 22 H54 A4 4 0 0 1 58 26 V30"/><path class="ln" pathLength="1" style="--j:2" d="M36 46 H58"/><path class="ln" pathLength="1" style="--j:3" d="M36 56 H64"/><path class="ln" pathLength="1" style="--j:4" d="M36 66 H50"/><path class="ln" pathLength="1" style="--j:5" d="M54 74 L59 79 L69 68"/>`,
+  bond:`<path class="ln" pathLength="1" style="--j:0" d="M14 16 C25 17 34 22 36 31 C37 35 37 37 39 39 L45 47 L39 49 C41 52 40 54 38 55 C40 57 39 60 37 61 C38 65 35 68 29 69 L27 88"/><path class="ln" pathLength="1" style="--j:1" d="M86 16 C 75 17 66 22 64 31 C 63 35 63 37 61 39 L 55 47 L 61 49 C 59 52 60 54 62 55 C 60 57 61 60 63 61 C 62 65 65 68 71 69 L 73 88"/>`,
+  home:`<path class="ln" pathLength="1" style="--j:0" d="M10 86 H90"/><path class="ln" pathLength="1" style="--j:1" d="M20 86 V50 L50 24 L80 50 V86"/><path class="ln" pathLength="1" style="--j:2" d="M66 37 V27 H73 V43"/><path class="ln" pathLength="1" style="--j:3" d="M50 74 C40 66 37 60 41 55 C45 51 50 54 50 58 C50 54 55 51 59 55 C63 60 60 66 50 74 Z"/>`,
+  lens:`<path class="ln" pathLength="1" style="--j:0" d="M44 22 A22 22 0 1 1 43.9 22 Z"/><path class="ln" pathLength="1" style="--j:1" d="M60 60 L80 80"/><path class="ln" pathLength="1" style="--j:2" d="M28 46 H35 L39 37 L45 54 L49 41 L52 46 H60"/>`,
+  sunrise:`<path class="ln" pathLength="1" style="--j:0" d="M10 74 H90"/><path class="ln" pathLength="1" style="--j:1" d="M30 74 A20 20 0 0 1 70 74"/><path class="ln" pathLength="1" style="--j:2" d="M50 47 V39"/><path class="ln" pathLength="1" style="--j:3" d="M31 55 L26 50"/><path class="ln" pathLength="1" style="--j:4" d="M69 55 L74 50"/><path class="ln" pathLength="1" style="--j:5" d="M22 66 H15"/><path class="ln" pathLength="1" style="--j:6" d="M78 66 H85"/><path class="ln" pathLength="1" style="--j:7" d="M26 82 H44"/><path class="ln" pathLength="1" style="--j:8" d="M52 82 H76"/><path class="ln" pathLength="1" style="--j:9" d="M36 89 H64"/>`,
+  sprout:`<path class="ln" pathLength="1" style="--j:0" d="M18 86 H82"/><path class="ln" pathLength="1" style="--j:1" d="M50 86 C50 74 50 64 50 52"/><path class="ln" pathLength="1" style="--j:2" d="M50 68 C40 68 30 62 28 51 C39 51 47 57 50 68"/><path class="ln" pathLength="1" style="--j:3" d="M50 56 C52 44 62 36 75 35 C75 47 65 55 50 56"/>`,
+  bloom:`<path class="ln" pathLength="1" style="--j:0" d="M50 54 C40 54 35 46 36 32 L44 39 L50 28 L56 39 L64 32 C65 46 60 54 50 54 Z"/><path class="ln" pathLength="1" style="--j:1" d="M50 54 V88"/><path class="ln" pathLength="1" style="--j:2" d="M50 78 C56 70 64 68 70 69 C66 78 58 81 50 78"/><path class="ln" pathLength="1" style="--j:3" d="M50 70 C44 63 37 62 32 63 C35 71 42 73 50 70"/>`,
+  people:`<path class="ln" pathLength="1" style="--j:0" d="M20 30 H56 A8 8 0 0 1 64 38 V52 A8 8 0 0 1 56 60 H34 L26 68 V60 H20 A8 8 0 0 1 12 52 V38 A8 8 0 0 1 20 30 Z"/><path class="ln" pathLength="1" style="--j:1" d="M28 45 H28.1"/><path class="ln" pathLength="1" style="--j:2" d="M38 45 H38.1"/><path class="ln" pathLength="1" style="--j:3" d="M48 45 H48.1"/><path class="ln" pathLength="1" style="--j:4" d="M68 64 H80 A8 8 0 0 1 88 72 V80 A8 8 0 0 1 80 88 H78 V95 L71 88 H54 A8 8 0 0 1 46 80 V72 A8 8 0 0 1 54 64 Z"/>`
 };
-const art=(k,i=0)=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true" style="--i:${i}">${ART[k]}</svg>`;
-
+const art=(k,i=0)=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true" style="--i:${i}"><g class="blobwrap"><path class="blob" d="M54 10 C76 12 92 30 88 54 C84 76 64 92 42 88 C20 84 8 64 14 42 C19 24 34 9 54 10 Z"/></g>${ART[k]}</svg>`;
 const S=(d,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={
   home:S('<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/>'),
@@ -407,14 +356,14 @@ function item(f,cid,showCat){
 
 /* ---- screens ---- */
 function home(){
-  const cards=CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="${vars(c.p)}">
+  const cards=CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="${vars(c.p)};--i:${i}">
       <h2>${c.name}</h2><span class="n">${count(real(c.id).length)}</span>${art(c.a,i)}
       <span class="x" aria-hidden="true">${IC.x}</span></button>`).join('');
   return `<div class="screen fit">
     <header class="top"><div><span class="org">שפ״ח שדרות</span><h1 class="h1">מרחב דיגיטלי</h1></div>
       <button class="circle-btn ${st.editing?'on':''}" id="edit" aria-label="סידור">${st.editing?IC.check:IC.edit}</button></header>
     <div class="grid ${st.editing?'editing':''}">${cards}
-      <button class="card dark" data-go="people" style="${vars('night')}"><h2>מספרי מטפלים</h2><span class="n">${PEOPLE.length} אנשי מקצוע</span>${art('people',7)}</button>
+      <button class="card dark" data-go="people" style="${vars('night')};--i:7"><h2>מספרי מטפלים</h2><span class="n">${PEOPLE.length} אנשי מקצוע</span>${art('people',7)}</button>
     </div></div>`;
 }
 function catView(){
