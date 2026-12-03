@@ -7,183 +7,242 @@
 <title>מרחב דיגיטלי · שפ״ח שדרות</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Muted, de-saturated pastels (calm for a care service), each with two cut-paper tones.
-   One dark card (people) anchors the set. */
 :root{
   --canvas:#F5F6F8; --ink:#1F2A3C; --ink-2:#4A5568; --muted:#7A8496; --hair:#E4E7EC; --white:#fff;
-  --wa:#25A55F; --wa-tint:#E3F4EA;
+  --wa:#25A55F; --wa-tint:#E3F4EA; --danger:#C2410C;
   --bg:#DCE8F3; --s1:#86B0D6; --s2:#3F6E9E;
   --display:'Fredoka','Rubik',sans-serif; --ui:'Rubik',Arial,sans-serif;
   --r-xl:28px; --r-l:22px; --r-m:16px;
   --soft:0 1px 2px rgba(31,42,60,.05),0 10px 30px -18px rgba(31,42,60,.25);
-  --spring:cubic-bezier(.34,1.5,.64,1);
-  --tabbar:76px;
+  --pop:0 2px 6px rgba(31,42,60,.06),0 18px 40px -12px rgba(31,42,60,.28);
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--canvas)}
 body{color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit}
 svg{display:block;flex:none}
 :focus-visible{outline:3px solid #F2B880;outline-offset:2px;border-radius:12px}
+[hidden]{display:none!important}
 
 .screen{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
-  padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + var(--tabbar) + 22px)}
+  padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 20px)}
 .screen.fit{height:100dvh;min-height:0;overflow:hidden}
 
 /* ---------- header ---------- */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
 .org{display:block;font-size:13.5px;font-weight:500;color:var(--muted);margin-bottom:1px}
 .h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,8.4vw,38px);line-height:1.05;letter-spacing:-.01em}
-.circle-btn{width:46px;height:46px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--ink);box-shadow:var(--soft);transition:transform .2s var(--spring)}
-.circle-btn svg{width:21px;height:21px}
+.circle-btn{width:44px;height:44px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--ink);box-shadow:var(--soft);transition:transform .2s var(--ease)}
+.circle-btn svg{width:20px;height:20px}
 .circle-btn:active{transform:scale(.9)}
-.circle-btn.on{background:var(--ink);color:#fff}
 
-/* ---------- home grid of illustrated cards ---------- */
-.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;margin-top:16px;max-height:620px}
+/* ---------- search (home) ---------- */
+.searchbox{flex:none;display:flex;align-items:center;gap:10px;height:48px;margin-top:14px;padding:0 16px;border-radius:999px;background:var(--white);box-shadow:var(--soft)}
+.searchbox svg{width:19px;height:19px;color:var(--muted)}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;height:100%}
+.searchbox input:focus{outline:none}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.searchbox .clear{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:#F1F3F6}
+.searchbox .clear svg{width:13px;height:13px}
+
+/* ---------- home grid ---------- */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px;margin-top:14px;max-height:640px}
 .card{position:relative;overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:flex-start;text-align:start;padding:14px 15px;border-radius:var(--r-xl);background:var(--bg);
-  transition:transform .25s ease}
+  transition:transform .25s ease;animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--i)*60ms)}
 .card:active{transform:scale(.97)}
 @media(hover:hover){.card:hover{transform:translateY(-2px)}}
-.card h2{position:relative;z-index:1;margin:0;font-family:var(--display);font-weight:600;font-size:clamp(17px,4.7vw,21px);line-height:1.15;max-width:85%}
+.card h2{position:relative;z-index:1;margin:0;font-family:var(--display);font-weight:600;font-size:clamp(17px,4.7vw,21px);line-height:1.15;max-width:88%}
 .card .n{position:relative;z-index:1;margin-top:3px;font-size:13px;font-weight:500;color:color-mix(in srgb,var(--s2) 85%,#000)}
+.card.dark{background:var(--ink);color:#fff}
+.card.dark .n{color:#C9D3E3}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+
+/* ---------- line art over a breathing blob ---------- */
 .art{position:absolute;left:2px;bottom:2px;width:62%;max-width:130px;overflow:visible;aspect-ratio:1;pointer-events:none}
 .blobwrap{transform-box:view-box;transform-origin:50% 50%;transform:translate(6px,8px) scale(.82)}
-.blob{fill:var(--s1);opacity:.42;transform-box:fill-box;transform-origin:center;animation:bloom 1s cubic-bezier(.2,.8,.2,1) backwards,breathe 7s ease-in-out 1s infinite alternate;animation-delay:calc(var(--i)*70ms),calc(1s + var(--i)*300ms)}
-.ln{fill:none;stroke:color-mix(in srgb,var(--s2) 78%,#1F2A3C);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .75s cubic-bezier(.55,0,.35,1) forwards;animation-delay:calc(250ms + var(--i)*90ms + var(--j,0)*170ms)}
-.card.dark .ln,.banner.dark .ln{stroke:#E9EEF6}
+.blob{fill:var(--s1);opacity:.42;transform-box:fill-box;transform-origin:center;animation:bloom 1s var(--ease) backwards,breathe 7s ease-in-out 1s infinite alternate;animation-delay:calc(var(--i)*70ms),calc(1s + var(--i)*300ms)}
+.ln{fill:none;stroke:color-mix(in srgb,var(--s2) 78%,#1F2A3C);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .75s cubic-bezier(.55,0,.35,1) forwards;animation-delay:calc(250ms + var(--i)*90ms + var(--j,0)*150ms)}
+.card.dark .ln{stroke:#E9EEF6}
 .card.dark .blob{fill:#8FB3D9;opacity:.24}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes bloom{from{opacity:0;transform:scale(.3)}}
 @keyframes breathe{0%{transform:scale(1) rotate(0)}50%{transform:scale(1.07,.97) rotate(8deg)}100%{transform:scale(.97,1.05) rotate(-6deg)}}
-.card{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*60ms)}
-@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
-.card.dark{background:var(--ink);color:#fff}
-.card.dark .n{color:#C9D3E3}
-.editing .card{animation:jiggle .8s ease-in-out infinite alternate}
-@keyframes jiggle{from{rotate:-.7deg}to{rotate:.7deg}}
-.card .x{position:absolute;top:10px;left:10px;z-index:2;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.85);display:none;place-items:center}
-.card .x svg{width:13px;height:13px}
-.editing .card:not(.dark) .x{display:grid}
 
-/* ---------- floating tab bar ---------- */
-.tabbar[hidden]{display:none}
-.tabbar{position:fixed;z-index:40;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(31,42,60,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 30px -12px rgba(31,42,60,.5)}
-.tabbar button{white-space:nowrap;display:flex;align-items:center;gap:7px;height:50px;padding:0 16px;border-radius:999px;color:#AEB8C8;font-weight:500;font-size:14.5px;transition:background .25s,color .25s,padding .25s}
-.tabbar button svg{width:21px;height:21px}
-.tabbar button span{display:none}
-.tabbar button.on{background:#fff;color:var(--ink);padding:0 18px}
-.tabbar button.on span{display:inline}
-
-/* ---------- category screen ---------- */
-.back{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 6px 0 14px;font-weight:500;color:var(--ink-2)}
+/* ---------- category: slim header strip ---------- */
+.back{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 4px 0 12px;font-weight:500;color:var(--ink-2)}
 .back svg{width:20px;height:20px}
-.banner{position:relative;overflow:hidden;margin-top:8px;border-radius:var(--r-xl);background:var(--bg);padding:20px 20px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
-.banner .art{width:138px;max-width:none;left:8px;bottom:6px}
-.banner h1{position:relative;margin:0;font-family:var(--display);font-weight:700;font-size:clamp(28px,8vw,34px);line-height:1.05;max-width:62%}
-.banner p{position:relative;margin:4px 0 0;font-size:14px;color:color-mix(in srgb,var(--s2) 80%,#000);max-width:62%}
-.banner.dark{background:var(--ink);color:#fff}
-.banner.dark p{color:#C9D3E3}
-.list{flex:1;min-height:0;overflow-y:auto;margin:14px -18px 0;padding:0 18px 6px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
-.group{margin:10px 4px 0;font-family:var(--display);font-weight:600;font-size:15px;color:var(--muted)}
-.item{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 10px 10px 12px;border-radius:var(--r-l);background:var(--white);box-shadow:var(--soft)}
+.strip{position:relative;flex:none;display:flex;align-items:center;gap:12px;margin-top:6px;min-height:84px;padding:12px 16px 12px 10px;border-radius:var(--r-l);background:var(--bg);overflow:hidden}
+.strip .tx{flex:1;min-width:0}
+.strip h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(23px,6.6vw,27px);line-height:1.1}
+.strip p{margin:2px 0 0;font-size:13.5px;color:color-mix(in srgb,var(--s2) 80%,#000)}
+.strip .art{position:relative;left:auto;bottom:auto;width:66px;max-width:none;flex:none}
+.strip .ln{stroke-width:2.8}
+
+/* ---------- lists ---------- */
+.list{flex:1;min-height:0;overflow-y:auto;margin:12px -18px 0;padding:2px 18px 16px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.group{display:flex;align-items:center;justify-content:space-between;margin:10px 4px 0;font-family:var(--display);font-weight:600;font-size:15px;color:var(--muted)}
+.group .kebab{width:32px;height:32px}
+.item{position:relative;display:flex;align-items:center;gap:10px;min-height:66px;padding:10px 6px 10px 12px;border-radius:var(--r-l);background:var(--white);box-shadow:var(--soft);animation:rise .45s var(--ease) backwards;animation-delay:calc(var(--i,0)*35ms)}
 .dot{width:40px;height:40px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none;color:var(--s2)}
 .dot svg{width:19px;height:19px}
 .item .txt{flex:1;min-width:0;text-align:start}
 .item h3{margin:0;font-weight:500;font-size:15.5px;line-height:1.3}
 .item small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.send{height:40px;padding:0 14px;border-radius:999px;background:var(--wa-tint);color:#1C7F49;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;flex:none;transition:transform .15s}
-.send svg{width:17px;height:17px}
-.send:active{transform:scale(.93)}
-.send.icon{width:44px;height:44px;padding:0;justify-content:center}
-.ghost-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted);border:1.5px solid var(--hair);flex:none}
-.ghost-ic svg{width:18px;height:18px}
-.add-line{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:var(--r-l);border:2px dashed #CDD3DC;color:var(--ink-2);font-weight:500;margin-top:4px}
+.send{height:40px;width:44px;border-radius:999px;background:var(--wa-tint);color:#1C7F49;display:inline-grid;place-items:center;flex:none;transition:transform .15s;text-decoration:none}
+.send svg{width:19px;height:19px}
+.send:active{transform:scale(.92)}
+.kebab{width:36px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--muted);flex:none}
+.kebab svg{width:20px;height:20px}
+.kebab[aria-expanded=true]{background:#F1F3F6;color:var(--ink)}
+.add-line{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:var(--r-l);border:2px dashed #CDD3DC;color:var(--ink-2);font-weight:500;margin-top:4px}
 .add-line svg{width:19px;height:19px}
 .empty{text-align:center;color:var(--muted);padding:26px 10px}
 .empty b{display:block;color:var(--ink);font-family:var(--display);font-weight:600;font-size:18px}
+.label{margin:14px 4px 2px;font-family:var(--display);font-weight:600;font-size:15px;color:var(--muted)}
 
-/* ---------- search screen ---------- */
-.searchbox{display:flex;align-items:center;gap:10px;height:56px;margin-top:14px;padding:0 18px;border-radius:999px;background:var(--white);box-shadow:var(--soft)}
-.searchbox svg{width:21px;height:21px;color:var(--muted)}
-.searchbox input{flex:1;min-width:0;border:0;background:transparent;font-size:17px;height:100%}
-.searchbox input:focus{outline:none}
-.searchbox input::-webkit-search-cancel-button{display:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{height:40px;padding:0 15px;border-radius:999px;background:var(--bg);color:color-mix(in srgb,var(--s2) 85%,#000);font-weight:500;font-size:14px}
-.chip.on{background:var(--ink);color:#fff}
-.label{margin:22px 4px 8px;font-family:var(--display);font-weight:600;font-size:15px;color:var(--muted)}
+/* ---------- popover menu ---------- */
+.menu{position:fixed;z-index:60;min-width:196px;padding:6px;border-radius:18px;background:#fff;box-shadow:var(--pop);transform-origin:var(--ox,left) var(--oy,top);animation:menuIn .22s var(--ease)}
+.menu button,.menu a{display:flex;align-items:center;gap:10px;width:100%;height:44px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none;text-align:start}
+.menu button:hover,.menu a:hover,.menu button:focus-visible{background:#F4F6F9}
+.menu svg{width:18px;height:18px;color:var(--muted)}
+.menu .sep{height:1px;margin:4px 8px;background:var(--hair)}
+.menu .danger,.menu .danger svg{color:var(--danger)}
+@keyframes menuIn{from{opacity:0;transform:scale(.88)}}
+
+/* ---------- bottom sheet ---------- */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(31,42,60,.32);animation:fadeIn .2s ease}
+.sheet{position:fixed;z-index:71;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;padding:10px 18px calc(env(safe-area-inset-bottom) + 18px);border-radius:26px 26px 0 0;background:#fff;box-shadow:var(--pop);animation:sheetIn .32s var(--ease);max-height:88dvh;overflow:auto}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:#DDE1E7;margin:0 auto 12px}
+.sheet h2{margin:0 0 4px;font-family:var(--display);font-weight:600;font-size:21px}
+.sheet .sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 12px;border-radius:18px;text-align:start;background:#F6F8FA;margin-top:8px}
+.opt .dot{width:42px;height:42px}
+.opt b{display:block;font-weight:500;font-size:15.5px}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.field{margin-top:12px}
+.field label{display:block;font-weight:500;font-size:14px;margin:0 4px 6px}
+.field input{width:100%;height:50px;border:1.5px solid var(--hair);border-radius:var(--r-m);background:#FAFBFC;padding:0 14px;font-size:16px}
+.field input:focus{outline:none;border-color:var(--s1);background:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:16px}
+.btn svg{width:19px;height:19px}
+.btn.wa{background:var(--wa)}
+.btn.ghost{background:#F1F3F6;color:var(--ink);margin-top:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row2 .btn{margin-top:8px}
+@keyframes sheetIn{from{transform:translateY(100%)}}
+@keyframes fadeIn{from{opacity:0}}
 
 /* ---------- people ---------- */
 .orb{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:18px;color:var(--s2);background:var(--bg)}
-.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -18px 0;padding:0 18px;flex:none}
+.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -18px 0;padding:0 18px;flex:none}
 .hscroll::-webkit-scrollbar{display:none}
-.hscroll .chip{flex:none}
+.chip{flex:none;height:38px;padding:0 15px;border-radius:999px;background:var(--bg);color:color-mix(in srgb,var(--s2) 85%,#000);font-weight:500;font-size:14px}
+.chip.on{background:var(--ink);color:#fff}
+.ghost-ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--muted);border:1.5px solid var(--hair);flex:none;text-decoration:none}
+.ghost-ic svg{width:18px;height:18px}
 
-/* ---------- fill (parent's view) ---------- */
+/* ---------- fill ---------- */
 .paper{margin-top:8px;padding:22px 18px 20px;border-radius:var(--r-xl);background:var(--white);box-shadow:var(--soft)}
 .paper h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(25px,7vw,30px);line-height:1.1}
-.paper .lead{margin:8px 0 4px;color:var(--ink-2);font-size:15px}
+.kicker{display:inline-block;margin-bottom:8px;padding:4px 12px;border-radius:999px;background:var(--bg);color:color-mix(in srgb,var(--s2) 85%,#000);font-size:13px;font-weight:500}
+.lead{margin:10px 0 4px;color:var(--ink-2);font-size:15px;line-height:1.6}
+.lead p{margin:0 0 8px}.lead ul{margin:0 0 8px;padding-inline-start:20px}.lead li{margin-bottom:6px}
 .q{margin-top:18px}
 .q label,.q .lab{display:block;font-weight:500;font-size:14.5px;margin:0 4px 6px}
-.q input,.q textarea{width:100%;border:1.5px solid var(--hair);border-radius:var(--r-m);background:#FAFBFC;padding:13px 14px;font-size:16px;transition:border-color .2s,background .2s}
-.q textarea{min-height:120px;resize:vertical;line-height:1.55}
-.q input:focus,.q textarea:focus{outline:none;border-color:var(--s1);background:#fff}
-.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:999px;background:#EEF1F5}
-.seg button{height:42px;border-radius:999px;font-weight:500;font-size:14px;color:var(--ink-2);transition:background .25s,color .25s}
-.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(31,42,60,.12)}
-.sig{position:relative;height:130px;border-radius:var(--r-m);border:1.5px dashed #CDD3DC;background:#FAFBFC;touch-action:none}
-.sig canvas{position:absolute;inset:0;width:100%;height:100%}
-.sig span{position:absolute;right:14px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none}
-.sig button{position:absolute;top:8px;left:8px;height:32px;padding:0 12px;border-radius:999px;background:#fff;font-size:13px;color:var(--ink-2);box-shadow:var(--soft)}
-.cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:58px;margin-top:22px;border-radius:999px;background:var(--wa);color:#fff;font-family:var(--display);font-weight:600;font-size:18px;box-shadow:0 14px 26px -14px rgba(37,165,95,.8);transition:transform .15s}
-.cta svg{width:22px;height:22px}
-.cta:active{transform:scale(.97)}
-.fine{text-align:center;color:var(--muted);font-size:12.5px;margin:10px 0 0}
-
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + var(--tabbar) + 22px);transform:translate(-50%,16px);opacity:0;z-index:50;background:#fff;color:var(--ink);padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(31,42,60,.35);font-weight:500;font-size:14px;transition:opacity .25s,transform .3s var(--spring);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.view{animation:fade .25s ease-out}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}}
-
-@media(min-width:700px){
-  .screen{max-width:900px;padding-left:32px;padding-right:32px}
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:460px;gap:14px}
-  .card{padding:18px}
-  .art{max-width:150px}
-  .list{margin:14px -32px 0;padding:0 32px 6px}
-}
-@media(max-height:640px){.grid{gap:8px;margin-top:12px}.card{padding:11px 12px}.h1{font-size:28px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln{stroke-dashoffset:0}}
-.send{text-decoration:none}
-.lockpill{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:#F1F3F6;flex:none}
-.lockpill svg{width:16px;height:16px}
-.item.locked h3{color:var(--ink-2)}
-.item.locked .dot{background:#F1F3F6;color:var(--muted)}
-.kicker{display:inline-block;margin-bottom:8px;padding:4px 12px;border-radius:999px;background:var(--bg);color:color-mix(in srgb,var(--s2) 85%,#000);font-size:13px;font-weight:500}
-.paper .lead{line-height:1.6}
-.paper .lead p{margin:0 0 8px}.paper .lead ul{margin:0 0 8px;padding-inline-start:20px}.paper .lead li{margin-bottom:6px}
-.req{font-style:normal;color:#C2410C;margin-inline-start:3px}
-.q select{width:100%;appearance:none;border:1.5px solid var(--hair);border-radius:var(--r-m);background:#FAFBFC;padding:13px 14px 13px 40px;font:inherit;font-size:16px;color:var(--ink)}
-.q select:focus{outline:none;border-color:var(--s1);background:#fff}
+.req{font-style:normal;color:var(--danger);margin-inline-start:3px}
+.q input,.q textarea,.q select{width:100%;border:1.5px solid var(--hair);border-radius:var(--r-m);background:#FAFBFC;padding:13px 14px;font-size:16px;transition:border-color .2s,background .2s}
+.q textarea{min-height:112px;resize:vertical;line-height:1.55}
+.q select{appearance:none;padding-left:40px;color:var(--ink)}
+.q input:focus,.q textarea:focus,.q select:focus{outline:none;border-color:var(--s1);background:#fff}
 .sel{position:relative}.sel::after{content:"";position:absolute;left:16px;top:50%;width:8px;height:8px;border:solid var(--muted);border-width:0 0 2px 2px;transform:translateY(-70%) rotate(-45deg);pointer-events:none}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
 .pick{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--hair);background:#FAFBFC;font-size:14.5px;color:var(--ink-2);text-align:start}
 .pick svg{width:15px;height:15px;display:none}
 .pick[aria-pressed=true]{background:var(--bg);border-color:var(--s1);color:var(--ink)}
 .pick[aria-pressed=true] svg{display:block;color:var(--s2)}
+.sig{position:relative;height:130px;border-radius:var(--r-m);border:1.5px dashed #CDD3DC;background:#FAFBFC;touch-action:none}
+.sig canvas{position:absolute;inset:0;width:100%;height:100%}
+.sig span{position:absolute;right:14px;bottom:10px;font-size:13px;color:var(--muted);pointer-events:none}
+.sig .wipe{position:absolute;top:8px;left:8px;height:32px;padding:0 12px;border-radius:999px;background:#fff;font-size:13px;color:var(--ink-2);box-shadow:var(--soft)}
 .q.bad input,.q.bad textarea,.q.bad select,.q.bad .sig,.q.bad .pick{border-color:#E08A6B}
 .q.bad .lab,.q.bad label{color:#B4532A}
+.cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:58px;margin-top:24px;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--display);font-weight:600;font-size:18px;box-shadow:0 14px 26px -14px rgba(31,42,60,.7);transition:transform .15s}
+.cta svg{width:21px;height:21px}
+.cta:active{transform:scale(.97)}
+.cta[disabled]{opacity:.6}
+.fine{text-align:center;color:var(--muted);font-size:12.5px;margin:10px 0 0}
+
+/* ---------- builder ---------- */
+.save-pill{height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px}
+.b-head{margin-top:8px;padding:18px 18px 14px;border-radius:var(--r-xl);background:#fff;box-shadow:var(--soft)}
+.b-title{width:100%;border:0;border-bottom:2px solid var(--hair);background:transparent;padding:4px 2px 10px;font-family:var(--display);font-weight:700;font-size:24px;line-height:1.2}
+.b-title:focus{outline:none;border-color:var(--s1)}
+.b-desc{width:100%;min-height:74px;margin-top:12px;border:0;background:#F6F8FA;border-radius:var(--r-m);padding:12px 14px;font-size:15px;line-height:1.55;resize:vertical}
+.b-desc:focus{outline:2px solid var(--s1)}
+.b-hint{margin:6px 4px 0;font-size:12.5px;color:var(--muted)}
+.qcard{position:relative;margin-top:10px;padding:12px 14px 14px;border-radius:var(--r-l);background:#fff;box-shadow:var(--soft);animation:rise .35s var(--ease)}
+.qbar{display:flex;align-items:center;gap:8px}
+.qnum{width:30px;height:30px;border-radius:10px;background:var(--bg);color:var(--s2);display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.types{display:flex;gap:2px;padding:3px;border-radius:999px;background:#F1F3F6;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.types button{flex:1;min-width:0;height:32px;padding:0 6px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12.5px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.types button svg{width:15px;height:15px}
+.types button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(31,42,60,.14)}
+.qtitle{width:100%;margin-top:12px;border:0;border-bottom:1.5px solid var(--hair);background:transparent;padding:6px 2px 8px;font-size:16.5px;font-weight:500}
+.qtitle:focus{outline:none;border-color:var(--s1)}
+.qfoot{display:flex;align-items:center;gap:6px;margin-top:12px}
+.switch{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 4px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.switch i{position:relative;width:38px;height:22px;border-radius:99px;background:#D7DCE3;transition:background .2s}
+.switch i::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
+.switch[aria-checked=true] i{background:var(--s2)}
+.switch[aria-checked=true] i::after{transform:translateX(-16px)}
+.qfoot .sp{flex:1}
+.icbtn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--muted)}
+.icbtn svg{width:17px;height:17px}
+.icbtn:disabled{opacity:.3}
+.icbtn.del{color:var(--danger)}
+.opts{margin-top:10px;padding-inline-start:4px}
+.optrow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.optrow .mk{width:16px;height:16px;border:2px solid #C5CCD6;border-radius:50%;flex:none}
+.optrow .mk.sq{border-radius:5px}
+.optrow input{flex:1;min-width:0;height:40px;border:1.5px solid var(--hair);border-radius:12px;background:#FAFBFC;padding:0 12px;font-size:15px}
+.optrow input:focus{outline:none;border-color:var(--s1);background:#fff}
+.addopt{display:inline-flex;align-items:center;gap:6px;height:36px;margin-top:6px;padding:0 10px;border-radius:10px;color:var(--s2);font-weight:500;font-size:14px}
+.addopt svg{width:16px;height:16px}
+.signote{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);color:color-mix(in srgb,var(--s2) 80%,#000);font-size:13.5px}
+.dock{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:20;margin-top:14px;padding:8px;border-radius:24px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--pop)}
+.dock span{display:block;margin:2px 8px 6px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.dock .row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dock button{height:52px;border-radius:16px;background:#F4F6F9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.dock button svg{width:19px;height:19px;color:var(--s2)}
+.b-empty{margin-top:10px;padding:26px 16px;border-radius:var(--r-l);border:2px dashed #D5DAE1;text-align:center;color:var(--muted);font-size:14.5px}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translate(-50%,16px);opacity:0;z-index:80;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(31,42,60,.45);font-weight:500;font-size:14px;transition:opacity .25s,transform .3s var(--ease);pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:#F2B880;font-weight:600}
+.view{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+
+@media(min-width:700px){
+  .screen{max-width:900px;padding-left:32px;padding-right:32px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:470px;gap:14px}
+  .card{padding:18px}
+  .art{max-width:150px}
+  .list{margin:12px -32px 0;padding:2px 32px 16px}
+  .searchbox{max-width:420px}
+}
+@media(max-height:640px){.grid{gap:8px;margin-top:10px}.card{padding:11px 12px}.h1{font-size:28px}.searchbox{height:44px;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ln{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<nav class="tabbar" id="tabbar" aria-label="ניווט"></nav>
 <div class="toast" id="toast" role="status"></div>
-
+<canvas id="pdfc" hidden></canvas>
 <script>
 /* ---- palette: pastel ground, blob tone, line tone ---- */
 const PAL={
@@ -198,63 +257,85 @@ const PAL={
 };
 const vars=p=>{const o=PAL[p];return `--bg:${o.bg};--s1:${o.s1};--s2:${o.s2}`};
 
-/* ---- cut-paper compositions, one per category (viewBox 100×100, anchored bottom-left) ---- */
+/* ---- line drawings: each stroke is drawn in turn, like a pen ---- */
+const L=(...ds)=>ds.map((d,j)=>`<path class="ln" pathLength="1" style="--j:${j}" d="${d}"/>`).join('');
+const FACE='M14 16 C25 17 34 22 36 31 C37 35 37 37 39 39 L45 47 L39 49 C41 52 40 54 38 55 C40 57 39 60 37 61 C38 65 35 68 29 69 L27 88';
+const FACE_R='M86 16 C75 17 66 22 64 31 C63 35 63 37 61 39 L55 47 L61 49 C59 52 60 54 62 55 C60 57 61 60 63 61 C62 65 65 68 71 69 L73 88';
 const ART={
-  sheets:`<path class="ln" pathLength="1" style="--j:0" d="M30 30 H70 A4 4 0 0 1 74 34 V86 A4 4 0 0 1 70 90 H30 A4 4 0 0 1 26 86 V34 A4 4 0 0 1 30 30 Z"/><path class="ln" pathLength="1" style="--j:1" d="M42 30 V26 A4 4 0 0 1 46 22 H54 A4 4 0 0 1 58 26 V30"/><path class="ln" pathLength="1" style="--j:2" d="M36 46 H58"/><path class="ln" pathLength="1" style="--j:3" d="M36 56 H64"/><path class="ln" pathLength="1" style="--j:4" d="M36 66 H50"/><path class="ln" pathLength="1" style="--j:5" d="M54 74 L59 79 L69 68"/>`,
-  bond:`<path class="ln" pathLength="1" style="--j:0" d="M14 16 C25 17 34 22 36 31 C37 35 37 37 39 39 L45 47 L39 49 C41 52 40 54 38 55 C40 57 39 60 37 61 C38 65 35 68 29 69 L27 88"/><path class="ln" pathLength="1" style="--j:1" d="M86 16 C 75 17 66 22 64 31 C 63 35 63 37 61 39 L 55 47 L 61 49 C 59 52 60 54 62 55 C 60 57 61 60 63 61 C 62 65 65 68 71 69 L 73 88"/>`,
-  home:`<path class="ln" pathLength="1" style="--j:0" d="M10 86 H90"/><path class="ln" pathLength="1" style="--j:1" d="M20 86 V50 L50 24 L80 50 V86"/><path class="ln" pathLength="1" style="--j:2" d="M66 37 V27 H73 V43"/><path class="ln" pathLength="1" style="--j:3" d="M50 74 C40 66 37 60 41 55 C45 51 50 54 50 58 C50 54 55 51 59 55 C63 60 60 66 50 74 Z"/>`,
-  lens:`<path class="ln" pathLength="1" style="--j:0" d="M44 22 A22 22 0 1 1 43.9 22 Z"/><path class="ln" pathLength="1" style="--j:1" d="M60 60 L80 80"/><path class="ln" pathLength="1" style="--j:2" d="M28 46 H35 L39 37 L45 54 L49 41 L52 46 H60"/>`,
-  sunrise:`<path class="ln" pathLength="1" style="--j:0" d="M10 74 H90"/><path class="ln" pathLength="1" style="--j:1" d="M30 74 A20 20 0 0 1 70 74"/><path class="ln" pathLength="1" style="--j:2" d="M50 47 V39"/><path class="ln" pathLength="1" style="--j:3" d="M31 55 L26 50"/><path class="ln" pathLength="1" style="--j:4" d="M69 55 L74 50"/><path class="ln" pathLength="1" style="--j:5" d="M22 66 H15"/><path class="ln" pathLength="1" style="--j:6" d="M78 66 H85"/><path class="ln" pathLength="1" style="--j:7" d="M26 82 H44"/><path class="ln" pathLength="1" style="--j:8" d="M52 82 H76"/><path class="ln" pathLength="1" style="--j:9" d="M36 89 H64"/>`,
-  sprout:`<path class="ln" pathLength="1" style="--j:0" d="M18 86 H82"/><path class="ln" pathLength="1" style="--j:1" d="M50 86 C50 74 50 64 50 52"/><path class="ln" pathLength="1" style="--j:2" d="M50 68 C40 68 30 62 28 51 C39 51 47 57 50 68"/><path class="ln" pathLength="1" style="--j:3" d="M50 56 C52 44 62 36 75 35 C75 47 65 55 50 56"/>`,
-  bloom:`<path class="ln" pathLength="1" style="--j:0" d="M50 54 C40 54 35 46 36 32 L44 39 L50 28 L56 39 L64 32 C65 46 60 54 50 54 Z"/><path class="ln" pathLength="1" style="--j:1" d="M50 54 V88"/><path class="ln" pathLength="1" style="--j:2" d="M50 78 C56 70 64 68 70 69 C66 78 58 81 50 78"/><path class="ln" pathLength="1" style="--j:3" d="M50 70 C44 63 37 62 32 63 C35 71 42 73 50 70"/>`,
-  people:`<path class="ln" pathLength="1" style="--j:0" d="M20 30 H56 A8 8 0 0 1 64 38 V52 A8 8 0 0 1 56 60 H34 L26 68 V60 H20 A8 8 0 0 1 12 52 V38 A8 8 0 0 1 20 30 Z"/><path class="ln" pathLength="1" style="--j:1" d="M28 45 H28.1"/><path class="ln" pathLength="1" style="--j:2" d="M38 45 H38.1"/><path class="ln" pathLength="1" style="--j:3" d="M48 45 H48.1"/><path class="ln" pathLength="1" style="--j:4" d="M68 64 H80 A8 8 0 0 1 88 72 V80 A8 8 0 0 1 80 88 H78 V95 L71 88 H54 A8 8 0 0 1 46 80 V72 A8 8 0 0 1 54 64 Z"/>`
+  /* כללי: clipboard with a tick */
+  sheets:L('M30 30 H70 A4 4 0 0 1 74 34 V86 A4 4 0 0 1 70 90 H30 A4 4 0 0 1 26 86 V34 A4 4 0 0 1 30 30 Z','M42 30 V26 A4 4 0 0 1 46 22 H54 A4 4 0 0 1 58 26 V30','M36 46 H58','M36 56 H64','M36 66 H50','M54 74 L59 79 L69 68'),
+  /* טיפול: two faces, the vase between them */
+  bond:L(FACE,FACE_R),
+  /* הבית להורות: a house with a heart */
+  home:L('M10 86 H90','M20 86 V50 L50 24 L80 50 V86','M66 37 V27 H73 V43','M50 74 C40 66 37 60 41 55 C45 51 50 54 50 58 C50 54 55 51 59 55 C63 60 60 66 50 74 Z'),
+  /* דיאגנוסטיקה: magnifier over a pulse */
+  lens:L('M44 22 A22 22 0 1 1 43.9 22 Z','M60 60 L80 80','M28 46 H35 L39 37 L45 54 L49 41 L52 46 H60'),
+  /* אובדנות וחירום: a lifebuoy on the water */
+  buoy:L('M25 50 A25 25 0 1 0 75 50 A25 25 0 1 0 25 50','M39 50 A11 11 0 1 0 61 50 A11 11 0 1 0 39 50','M59.1 56.2 L70.7 64 M56.2 59.1 L64 70.7','M43.8 59.1 L36 70.7 M40.9 56.2 L29.3 64','M40.9 43.8 L29.3 36 M43.8 40.9 L36 29.3','M56.2 40.9 L64 29.3 M59.1 43.8 L70.7 36','M10 88 C16 84 22 84 28 88 C34 92 40 92 46 88 C52 84 58 84 64 88 C70 92 76 92 82 88 C85 86 88 86 90 87'),
+  /* הגיל הרך: a teddy bear */
+  teddy:L('M33 40 A17 17 0 1 0 67 40 A17 17 0 1 0 33 40','M34.6 32.9 A7 7 0 1 1 42.9 24.6','M57.1 24.6 A7 7 0 1 1 65.4 32.9','M43 46 A7 5 0 1 0 57 46 A7 5 0 1 0 43 46','M48.5 44.6 H51.5','M44 37 H44.1 M56 37 H56.1','M39 54 C31 61 31 80 37 87 H63 C69 80 69 61 61 54','M37 63 C31 65 29 71 33 74','M63 63 C69 65 71 71 67 74'),
+  /* חינוך מיוחד: different blocks that build together */
+  blocks:L('M12 86 H88','M22 86 V62 H46 V86','M22 62 L34 42 L46 62','M53 75 A11 11 0 1 0 75 75 A11 11 0 1 0 53 75','M64 60 C60 55 55 55 55 50 C55 46 60 45 64 49 C68 45 73 46 73 50 C73 55 68 55 64 60 Z'),
+  /* מספרי מטפלים: two speech bubbles */
+  people:L('M20 30 H56 A8 8 0 0 1 64 38 V52 A8 8 0 0 1 56 60 H34 L26 68 V60 H20 A8 8 0 0 1 12 52 V38 A8 8 0 0 1 20 30 Z','M28 45 H28.1 M38 45 H38.1 M48 45 H48.1','M68 64 H80 A8 8 0 0 1 88 72 V80 A8 8 0 0 1 80 88 H78 V95 L71 88 H54 A8 8 0 0 1 46 80 V72 A8 8 0 0 1 54 64 Z')
 };
-const art=(k,i=0)=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true" style="--i:${i}"><g class="blobwrap"><path class="blob" d="M54 10 C76 12 92 30 88 54 C84 76 64 92 42 88 C20 84 8 64 14 42 C19 24 34 9 54 10 Z"/></g>${ART[k]}</svg>`;
+const BLOB='<path class="blob" d="M54 10 C76 12 92 30 88 54 C84 76 64 92 42 88 C20 84 8 64 14 42 C19 24 34 9 54 10 Z"/>';
+const art=(k,i=0)=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true" style="--i:${i}"><g class="blobwrap">${BLOB}</g>${ART[k]}</svg>`;
+
 const S=(d,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={
-  home:S('<path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/>'),
   search:S('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
-  users:S('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.6c1.6.5 2.7 2 3 4.4"/>'),
   back:S('<path d="m9 6 6 6-6 6"/>',2.2),
-  edit:S('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',1.9),
   check:S('<path d="m5 12.5 4.5 4.5L19 7.5"/>',2.6),
-  lock:S('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',1.9),
   x:S('<path d="M6 6l12 12M18 6 6 18"/>',2.6),
   plus:S('<path d="M12 5v14M5 12h14"/>',2.2),
   doc:S('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',1.8),
   link:S('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',1.8),
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg>',
+  edit:S('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',1.8),
+  trash:S('<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',1.8),
+  copy:S('<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',1.8),
+  open:S('<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',1.8),
+  pen:S('<path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',1.8),
   print:S('<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/>',1.8),
+  pdf:S('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/>',1.8),
+  download:S('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',1.9),
+  eye:S('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',1.8),
+  up:S('<path d="m6 15 6-6 6 6"/>',2.1),
+  down:S('<path d="m6 9 6 6 6-6"/>',2.1),
+  text:S('<path d="M5 7h14M5 12h14M5 17h9"/>',1.9),
+  choice:S('<circle cx="7" cy="8" r="2.4"/><circle cx="7" cy="16" r="2.4"/><path d="M12 8h7M12 16h7"/>',1.8),
+  list:S('<rect x="4" y="5" width="16" height="6" rx="2"/><path d="m10 16 2 2 2-2"/>',1.8),
+  sign:S('<path d="M3 17c3-1 4-9 6-9s-1 9 2 9 3-4 5-4 1 4 5 4"/><path d="M3 21h18"/>',1.7),
+  heading:S('<path d="M5 6v12M13 6v12M5 12h8M17 10l2-1.5V18"/>',1.8),
   phone:S('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>',1.8),
   wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>'
 };
-
-/* ---- content: categories, forms and links as they stand in the live app.
-   Passwords were removed from titles. Links to internal working files (Drive, Docs, Sheets,
-   internal tracking) are shown locked: they open only in the full app. ---- */
+/* ---- content: categories, forms and links as they stand in the live app (passwords left out of titles) ---- */
 const CATS=[
   {id:'general',name:'כללי',p:'sky',a:'sheets',about:'גאנט, בקשות והסכמות'},
   {id:'therapy',name:'טיפול',p:'rose',a:'bond',about:'הפניה ושאלוני דיווח'},
   {id:'parent',name:'הבית להורות',p:'clay',a:'home',about:'הדרכת הורים'},
   {id:'diag',name:'דיאגנוסטיקה',p:'lilac',a:'lens',about:'וודקוק ומערכת Trellis'},
-  {id:'emerg',name:'אובדנות וחירום',p:'sand',a:'sunrise',about:'הערכת סיכון וכוננות'},
-  {id:'early',name:'הגיל הרך',p:'sage',a:'sprout',about:'גנים, גננות והתפתחות'},
-  {id:'special',name:'חינוך מיוחד',p:'teal',a:'bloom',about:'ועדות ונספחים'}
+  {id:'emerg',name:'אובדנות וחירום',p:'sand',a:'buoy',about:'הערכת סיכון וכוננות'},
+  {id:'early',name:'הגיל הרך',p:'sage',a:'teddy',about:'גנים, גננות והתפתחות'},
+  {id:'special',name:'חינוך מיוחד',p:'teal',a:'blocks',about:'ועדות ונספחים'}
 ];
 /* question tuples: [type, title, required, options]  t=text d=dropdown c=choice s=signature */
 const WAIVER_Q=[['t','שם הילד',1],['t','ת.ז הילד',1],['t','שם הגורם שאיתו ישותף המידע (שם בית הספר וכו׳)',1],['t','שם הורה 1',1],['s','חתימת הורה 1',1],['t','שם הורה 2 (נדרש כאשר ההורים גרושים)',0],['s','חתימת הורה 2 (נדרש כאשר ההורים גרושים)',0]];
 const WAIVER_D=o=>`אנו, החתומים מטה, מצהירים בזאת על הסכמתנו להעברת מידע רפואי, פסיכולוגי ותוצאות אבחונים בנוגע לקטין/ה שפרטיו/ה מופיעים להלן, בין ${o} לבין הגורם/המוסד שיצוין להלן. מובהר ומוסכם בזאת כי לא תהיינה לנו כל טענות ו/או תביעות כלשהן כלפי ${o}, וכן כלפי כל פסיכולוג/ית או מטפל/ת מטעמו, בגין מסירת העובדות, המידע, הממצאים והתוצאות הנ״ל.`;
-const FORMS={
+const SEED={
   general:[
-    {t:'גאנט שנתי ושיבוצים במסגרות',L:1},
-    {t:'בקשת יציאה להשתלמות',L:1},
+    {t:'גאנט שנתי ושיבוצים במסגרות',u:'https://docs.google.com/document/d/16fWXK5ueCt46kq1RBwwpWxQtkfuqbp793K8hHegv-78/edit?tab=t.0'},
+    {t:'בקשת יציאה להשתלמות',u:'https://drive.google.com/file/d/1FdfKhqYJtq2l9sleGDC0Nvc5G9rN9EhX/view?usp=sharing'},
     {d:'טפסים להורים'},
-    {t:'אישור להתערבות פסיכולוגית',desc:'אנו הורי הילד/ה הנ"ל נותנים בזה את הסכמתנו לעריכת התערבות פסיכולוגית על ידי השירות הפסיכולוגי חינוכי שדרות. אנו מבינים שבאחריותנו ליידע את השירות הפסיכולוגי על שינוי בעמדתנו ביחס להתערבות הפסיכולוגית.',
+    {t:'אישור להתערבות פסיכולוגית',short:'https://spoo.me/a7sraF',desc:'אנו הורי הילד/ה הנ"ל נותנים בזה את הסכמתנו לעריכת התערבות פסיכולוגית על ידי השירות הפסיכולוגי חינוכי שדרות. אנו מבינים שבאחריותנו ליידע את השירות הפסיכולוגי על שינוי בעמדתנו ביחס להתערבות הפסיכולוגית.',
       qs:[['t','שם הילד',1],['t','ת.ז הילד',1],['t','שם המסגרת',1],['d','סוג ההתערבות',1,['תצפית','אבחון','הערכה','טיפול']],['t','שם הורה 1',1],['s','חתימת הורה 1',1],['t','שם הורה 2 (נדרש כאשר ההורים גרושים)',0],['s','חתימת הורה 2 (נדרש כאשר ההורים גרושים)',0]]},
-    {t:'ויתור סודיות',desc:WAIVER_D('השירות הפסיכולוגי החינוכי בשדרות'),qs:WAIVER_Q}
+    {t:'ויתור סודיות',short:'https://spoo.me/MAndz5',desc:WAIVER_D('השירות הפסיכולוגי החינוכי בשדרות'),qs:WAIVER_Q}
   ],
   therapy:[
-    {t:'לו״ז חדרי טיפול',L:1},
-    {t:'רשימת המתנה',L:1},
+    {t:'לו״ז חדרי טיפול',u:'https://docs.google.com/spreadsheets/d/1aiokoLBR3IgO9DWhXjIexK_aI87vHmciCVKM81ybkh8/edit?gid=1607110309#gid=1607110309'},
+    {t:'רשימת המתנה',u:'https://docs.google.com/spreadsheets/d/1R5QylslmJRa_L4Ei8DS7M73FNcMiEZBEGNkgd6bQIkc/edit?gid=0#gid=0'},
     {d:'הפניה לטיפול'},
     {t:'שאלון הורים להפניה לטיפול',u:'https://docs.google.com/forms/d/e/1FAIpQLSenTR4GVD1UOVY-ZzwwD01Us5xwXQjc7WY_194W99GQ6GeiVA/viewform'},
     {t:'שאלון פסיכולוגים להפניה לטיפול',u:'https://docs.google.com/forms/d/e/1FAIpQLSfWng4kAQH71KGfUUpyVjLwsH4MWmzfL-JhF4CBbvulT71Lng/viewform'},
@@ -269,7 +350,7 @@ const FORMS={
     {d:'טפסים להורים'},
     {t:'טופס הרשמה להדרכת הורים',u:'https://docs.google.com/forms/d/e/1FAIpQLSc2BeU3LFXvnM4wYIEXYNsflduAWTwchbTX7kr1YHNZEMuGEA/viewform'},
     {t:'ויתור סודיות',desc:WAIVER_D('׳בית להורות׳'),qs:WAIVER_Q},
-    {t:'טופס הסכמה ונהלים להורים',desc:`הורים יקרים, אנו שמחים להתחיל עמכם את תהליך הדרכת ההורים. אנו מאמינים בכוחם של הורים להיות סוכני שינוי משמעותיים עבור ילדיהם ולהוביל אותם אל עבר תהליכי צמיחה והתפתחות מיטביים. לצורך תחילת התהליך חשובה הסכמתכם ואישורכם לנהלים הבאים:
+    {t:'טופס הסכמה ונהלים להורים',short:'https://spoo.me/aGehiL',desc:`הורים יקרים, אנו שמחים להתחיל עמכם את תהליך הדרכת ההורים. אנו מאמינים בכוחם של הורים להיות סוכני שינוי משמעותיים עבור ילדיהם ולהוביל אותם אל עבר תהליכי צמיחה והתפתחות מיטביים. לצורך תחילת התהליך חשובה הסכמתכם ואישורכם לנהלים הבאים:
 • הזכאות לתהליך הדרכת ההורים הינה עבור סדרה של 6 מפגשים שבועיים ביום ובשעה קבועים (במקרים מסוימים תישקל הארכה של מספר המפגשים).
 • ההדרכה תתקיים באופן פרונטלי, במבנה השירות הפסיכולוגי-חינוכי שדרות.
 • ביטולים: יש להודיע על ביטול פגישה לפחות 24 שעות לפני מועדה. המפגש המבוטל ירד ממכסת המפגשים הכוללת. במקרה של 2 ביטולים ברצף- תישקל המשך זכאותכם.
@@ -278,17 +359,17 @@ const FORMS={
       qs:[['t','שם הורה 1',1],['t','ת.ז',1],['t','טלפון',1],['t','מייל',0],['s','חתימת ההורה 1',1],['t','שם הורה 2',1],['t','ת.ז',1],['t','טלפון',1],['t','מייל',0],['s','חתימת ההורה 2 (נדרש כאשר ההורים גרושים)',0]]},
     {t:'משוב סיכום הדרכת הורים',u:'https://docs.google.com/forms/d/e/1FAIpQLSeluX9SXzAxT_1LUHDNAfDmIP5lNhf2CgZYWZvuQ2UjQiwI1w/viewform'},
     {d:'טפסים למטפלים'},
-    {t:'הליך העבודה',L:1},
-    {t:'קובץ שיבוץ הדרכות הורים',L:1},
-    {t:'לו״ז חדרי טיפול',L:1},
-    {t:'טופס סיכום הדרכה',L:1}
+    {t:'הליך העבודה',u:'https://docs.google.com/document/d/1KRFf0ug7z4nFN260YMkX8bdoOgV2NrDN/edit?usp=drivesdk&ouid=103634539892016356506&rtpof=true&sd=true'},
+    {t:'קובץ שיבוץ הדרכות הורים',u:'https://docs.google.com/spreadsheets/d/10_1JQvwUnNjp7AyfVXQ0_m9tzEyS1iLJha03pJQEQYo/edit?gid=0#gid=0'},
+    {t:'לו״ז חדרי טיפול',u:'https://docs.google.com/spreadsheets/d/1aiokoLBR3IgO9DWhXjIexK_aI87vHmciCVKM81ybkh8/edit?gid=1607110309#gid=1607110309'},
+    {t:'טופס סיכום הדרכה',u:'https://docs.google.com/document/d/1rJmv3xO0a2LIjEZ-_V01-lvdtai7_jpW/edit?usp=drivesdk&ouid=103634539892016356506&rtpof=true&sd=true'}
   ],
   diag:[
-    {t:'טפסי הפניה לאבחון',L:1},
-    {t:'מעקב אבחונים',L:1},
+    {t:'טפסי הפניה לאבחון',u:'https://drive.google.com/drive/folders/1XbW8yOwM2SRNIPCO6-PLV1rEojVDTFOP?usp=share_link'},
+    {t:'מעקב אבחונים',u:'https://docs.google.com/spreadsheets/d/1IxVLIiNvwD1drGHLGiuL83AU6DCD1v3E8PETfAL4BI4/edit?gid=0#gid=0'},
     {d:'וודקוק'},
     {t:'כלי לחישוב ציונים',u:'https://apps4.education.gov.il/johnson'},
-    {t:'קבצי שמע',L:1},
+    {t:'קבצי שמע',u:'https://drive.google.com/drive/folders/1UFglhWglc0y0jHHiXHYnBIobU0e_rdkS?usp=sharing'},
     {d:'מערכת Trellis'},
     {t:'קישור למערכת',u:'https://www.trellis-hi.com'},
     {t:'טופס בקשה לשימוש במערכת',u:'https://forms.gle/59RQoCCzbT9qmgXB8'}
@@ -296,25 +377,25 @@ const FORMS={
   emerg:[
     {d:'אובדנות'},
     {t:'כלי להערכת סיכון',u:'https://suicide-risk-assessment.pages.dev/'},
-    {t:'מעקב הערכות סיכון',L:1},
+    {t:'מעקב הערכות סיכון',u:'https://docs.google.com/forms/d/e/1FAIpQLSe01VDiQ6qN1O-M13LFVtwAXYm-RbNJ771eTVNjDBdQVIMxjg/viewform'},
     {t:'טופס הפניה מבי״ס להערכת סיכון',desc:'לאחר מילוי הטופס יש להעביר לפסיכולוג/ית ביה"ס/הגן לשם בחינת הצורך בהערכת סיכון והמשך ההתערבות. תודה על שיתוף הפעולה.',
       qs:[['t','שם התלמיד',1],['t','ת.ז',1],['t','בי״ס וכיתה',1],['t','שם ההורים',1],['t','טלפון הורים',1],['d','מצב משפחתי',1,['נשואים','גרושים','אחר']],['t','שם המפנה/יועצת',1],['t','תיאור האירוע האובדני (מתי התרחש, מה אירע, האם היה טריגר, כיצד נודע לבית הספר)',1],['t','בבירור עם התלמיד בנוגע לאמירותיו/התנהגותו וכוונותיו עלה כי',1],['t','תאר/י את ההתערבות מאז האירוע ולפני ההפניה להערכה',1],['t','האם היו אירועים קודמים? אם כן, פרט/י (תדירות, מה היה באירועים)',0],['t','נא לפרט רקע משפחתי במידה ורלוונטי (האם היו אירועים משפחתיים משמעותיים, קונפליקטים במשפחה, אירועים טראומטיים, מצב בריאותי, מצב סוציו-אקונומי)',0],['t','תפקוד לימודי, התנהגותי, חברתי ורגשי טרם האירוע (ולאחריו, במידה והיה שינוי)',0],['t','האם ישנם גורמים טיפוליים עימם נמצא/ת התלמיד/ה בקשר בעבר וכיום? אם כן, פרט/י',0],['t','האם ישנן הערכות קודמות? אם כן, נא לפרט',0],['t','האם ידוע על אבחנה קודמת בתחום הנפש/התנהגות? (למשל: דיכאון, חרדה, פוסט טראומה)',0]]},
     {d:'חירום'},
     {t:'אפליקציית חירום',u:'https://herum-app.base44.app'},
-    {t:'שיבוץ שעות כוננות',L:1}
+    {t:'שיבוץ שעות כוננות',u:'https://docs.google.com/spreadsheets/d/1alquuSig99dKYA4WeiPyzqG44xjwv_UKjDn1iV8a0J0/edit?usp=sharing'}
   ],
   early:[
-    {t:'טופס מיפוי גן',L:1},
-    {t:'דו״ח חינוכי לגננת',L:1},
-    {t:'מכתב להורי הגן לתחילת השנה',L:1},
-    {t:'טופס אנמנזה לפגישה עם הורים',L:1},
+    {t:'טופס מיפוי גן',u:'https://drive.google.com/file/d/11A0wQtG7f6kXO7g6SE1LW7ya2soM5gab/view?usp=drivesdk'},
+    {t:'דו״ח חינוכי לגננת',u:'https://docs.google.com/document/d/1soCVDwgvAGiJ_vyvPDBr-KCyDWPWrMaf/edit?usp=sharing&ouid=103634539892016356506&rtpof=true&sd=true'},
+    {t:'מכתב להורי הגן לתחילת השנה',u:'https://docs.google.com/document/d/1vwnLuWHNLTvuKPeGvphAGAuQH9zCQ4N6/edit'},
+    {t:'טופס אנמנזה לפגישה עם הורים',u:'https://docs.google.com/document/d/16m1ry9ZdX7pPyyuoBbS7ZL5Al0226p7a/edit'},
     {t:'THIS - סולם ההתפתחות הישראלי',u:'https://www.heb.linkcaring.com/articles/a480b4f1-21e6-42e0-9272-9225b5d5989f'}
   ],
   special:[
-    {t:'קודים וגורמים שאבחנתם קבילה',L:1},
+    {t:'קודים וגורמים שאבחנתם קבילה',u:'https://drive.google.com/file/d/1OGkQEd-uH9zA0T2qdnJX-xZ6Gf6MLLkf/view?usp=sharing'},
     {t:'כלי עזר לועדות',u:'https://view.genially.com/61c9886e2375540d4f32bba0'},
-    {t:'נספח 8',L:1},
-    {t:'נספח 6.12',L:1}
+    {t:'נספח 8',u:'https://docs.google.com/document/d/1yAzyedYdAhetony47QmKXDH6d39Wbhpu/edit?usp=drivesdk&ouid=103634539892016356506&rtpof=true&sd=true'},
+    {t:'נספח 6.12',u:'https://drive.google.com/file/d/1BURnrtUebgzTVYRSuc7ZlB_8bN0_q3Ry/view?usp=sharing'}
   ]
 };
 /* professions as in the live app; people are placeholders, not real contacts */
@@ -326,159 +407,415 @@ const PEOPLE=[
 ];
 const FREQUENT=[['general','ויתור סודיות'],['general','אישור להתערבות פסיכולוגית'],['therapy','שאלון הורים להפניה לטיפול']];
 
-/* ---- state ---- */
-const st={tab:'home',view:'home',cat:null,form:null,q:'',editing:false,filter:null};
+
+/* ---- store: edits, deletions and new forms are kept on this device ---- */
+const KEY='shapach.forms.v1';
+let uidN=0;const nid=()=>'n'+Date.now().toString(36)+(uidN++);
+const clone=o=>JSON.parse(JSON.stringify(o));
+function seed(){const o={};for(const k in SEED)o[k]=SEED[k].map((f,i)=>({id:`${k}-${i}`,...clone(f)}));return o}
+let FORMS=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&CATS.every(c=>Array.isArray(s[c.id])))return s}catch(e){}return seed()})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(FORMS))}catch(e){}};
+
+/* ---- helpers ---- */
+const st={view:'home',cat:null,id:null,q:'',filter:null,draft:null,dirty:false};
 const app=document.getElementById('app');
-const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const catOf=id=>CATS.find(c=>c.id===id);
 const real=id=>FORMS[id].filter(f=>!f.d);
-const findForm=(c,t)=>FORMS[c].find(f=>f.t===t);
-const count=n=>n===0?'עדיין ריק':n===1?'טופס אחד':`${n} טפסים`;
+const count=n=>n===0?'עדיין ריק':n===1?'פריט אחד':`${n} פריטים`;
 const profP=p=>(PROFS.find(x=>x[0]===p)||[0,'sky'])[1];
-const LOCK_MSG='קובץ עבודה פנימי. נפתח רק באפליקציה המלאה';
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)}
-function go(view,x={}){Object.assign(st,{view},x);if(['home','search','people'].includes(view))st.tab=view;render();window.scrollTo(0,0)}
-const kindOf=f=>f.qs?'form':f.L?'lock':'link';
-const sub=f=>{const k=kindOf(f);return k==='form'?`טופס דיגיטלי · ${f.qs.length} שאלות`:k==='lock'?'קובץ פנימי':'קישור חיצוני'};
-const waHref=f=>'https://wa.me/?text='+encodeURIComponent(`${f.t}\n${f.u}`);
+function locate(id){for(const c of CATS){const i=FORMS[c.id].findIndex(f=>f.id===id);if(i>-1)return{cat:c.id,i,f:FORMS[c.id][i]}}return null}
+const kindOf=f=>f.d!=null?'div':f.qs?'form':'link';
+const base=()=>location.href.split('#')[0];
+const shareUrl=f=>f.qs?(f.short||`${base()}#f=${f.id}`):f.u;
+const waHref=f=>'https://wa.me/?text='+encodeURIComponent(`${f.t}\n${shareUrl(f)}`);
+function hostLabel(u){
+  try{const x=new URL(u),h=x.hostname.replace(/^www\./,'');
+    if(h==='docs.google.com')return /spreadsheets/.test(x.pathname)?'Google Sheets':/forms/.test(x.pathname)?'Google Forms':'Google Docs';
+    if(h==='forms.gle')return 'Google Forms';if(h==='drive.google.com')return 'Google Drive';
+    if(h.includes('forms.cloud.microsoft'))return 'Microsoft Forms';return h}catch(e){return 'קישור'}
+}
+const sub=f=>f.qs?`טופס דיגיטלי · ${f.qs.length} שאלות`:`קישור · ${hostLabel(f.u)}`;
 
-function item(f,cid,showCat){
+let toastT;
+function toast(m,action){
+  const t=document.getElementById('toast');t.innerHTML=`<span>${esc(m)}</span>`;
+  if(action){const b=document.createElement('button');b.textContent=action.label;b.onclick=()=>{action.run();t.classList.remove('on')};t.append(b)}
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),action?5000:2400);
+}
+function go(view,x={}){closeMenu();closeSheet();Object.assign(st,{view},x);render();window.scrollTo(0,0)}
+
+/* ---- rows ---- */
+function item(f,cid,showCat,i=0){
   const c=catOf(cid),k=kindOf(f);
-  const send=k==='link'?`<a class="send" href="${waHref(f)}" target="_blank" rel="noopener">${IC.wa}שליחה</a>`
-    :k==='form'?`<button class="send" data-open="${cid}|${esc(f.t)}">${IC.wa}שליחה</button>`
-    :`<span class="lockpill" aria-label="נעול">${IC.lock}</span>`;
-  return `<div class="item ${k==='lock'?'locked':''}" style="${vars(c.p)}">
-    <span class="dot">${k==='form'?IC.doc:k==='link'?IC.link:IC.lock}</span>
-    <button class="txt" data-open="${cid}|${esc(f.t)}"><h3>${esc(f.t)}</h3><small>${showCat?c.name+' · ':''}${sub(f)}</small></button>
-    ${send}
+  return `<div class="item" style="${vars(c.p)};--i:${i}">
+    <span class="dot">${k==='form'?IC.doc:IC.link}</span>
+    <button class="txt" data-open="${f.id}"><h3>${esc(f.t)}</h3><small>${showCat?esc(c.name)+' · ':''}${esc(sub(f))}</small></button>
+    <a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ">${IC.wa}</a>
+    <button class="kebab" data-menu="${f.id}" aria-label="אפשרויות" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button>
   </div>`;
 }
+const group=f=>`<div class="group"><span>${esc(f.d)}</span><button class="kebab" data-menu="${f.id}" aria-label="אפשרויות לכותרת" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button></div>`;
 
 /* ---- screens ---- */
 function home(){
+  const has=!!st.q.trim();
   const cards=CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="${vars(c.p)};--i:${i}">
-      <h2>${c.name}</h2><span class="n">${count(real(c.id).length)}</span>${art(c.a,i)}
-      <span class="x" aria-hidden="true">${IC.x}</span></button>`).join('');
+      <h2>${c.name}</h2><span class="n">${count(real(c.id).length)}</span>${art(c.a,i)}</button>`).join('');
   return `<div class="screen fit">
-    <header class="top"><div><span class="org">שפ״ח שדרות</span><h1 class="h1">מרחב דיגיטלי</h1></div>
-      <button class="circle-btn ${st.editing?'on':''}" id="edit" aria-label="סידור">${st.editing?IC.check:IC.edit}</button></header>
-    <div class="grid ${st.editing?'editing':''}">${cards}
+    <header class="top"><div><span class="org">שפ״ח שדרות</span><h1 class="h1">מרחב דיגיטלי</h1></div></header>
+    <label class="searchbox">${IC.search}<input id="q" type="search" enterkeyhint="search" placeholder="חיפוש טופס או קישור" value="${esc(st.q)}" autocomplete="off" aria-label="חיפוש"><button class="clear" id="qclear" type="button" aria-label="ניקוי החיפוש" ${has?'':'hidden'}>${IC.x}</button></label>
+    <div class="grid" id="grid" ${has?'hidden':''}>${cards}
       <button class="card dark" data-go="people" style="${vars('night')};--i:7"><h2>מספרי מטפלים</h2><span class="n">${PEOPLE.length} אנשי מקצוע</span>${art('people',7)}</button>
-    </div></div>`;
-}
-function catView(){
-  const c=catOf(st.cat),fs=FORMS[c.id],n=real(c.id).length;
-  const rows=fs.length?fs.map(f=>f.d?`<div class="group">${esc(f.d)}</div>`:item(f,c.id,false)).join(''):`<div class="empty"><b>עדיין אין כאן טפסים</b>אפשר ליצור טופס או לצרף קישור</div>`;
-  return `<div class="screen fit">
-    <header class="top"><button class="back" data-go="home">${IC.back}חזרה</button><button class="circle-btn" aria-label="עריכה" data-t="שינוי שם, חוצצים וסדר">${IC.edit}</button></header>
-    <section class="banner" style="${vars(c.p)}"><h1>${c.name}</h1><p>${count(n)}, ${c.about}</p>${art(c.a)}</section>
-    <div class="list">${rows}<button class="add-line" data-t="כאן נפתח בונה הטפסים">${IC.plus}טופס חדש</button></div>
-  </div>`;
-}
-function searchView(){
-  return `<div class="screen fit">
-    <header class="top"><div><span class="org">שפ״ח שדרות</span><h1 class="h1">חיפוש</h1></div></header>
-    <label class="searchbox">${IC.search}<input id="q" type="search" enterkeyhint="search" placeholder="שם טופס או תחום" value="${esc(st.q)}" autocomplete="off"></label>
-    <div class="list" id="res" style="margin-top:6px"></div>
-  </div>`;
+    </div>
+    <div class="list" id="res" ${has?'':'hidden'}></div></div>`;
 }
 function results(){
-  const q=st.q.trim();
-  if(!q) return `<div class="label">נשלחים הכי הרבה</div>${FREQUENT.map(([c,t])=>item(FORMS[c].find(f=>f.t===t),c,true)).join('')}
-    <div class="label">לפי תחום</div><div class="chips" style="margin-top:0">${CATS.map(c=>`<button class="chip" style="${vars(c.p)}" data-cat="${c.id}">${c.name}</button>`).join('')}</div>`;
-  const hits=[];CATS.forEach(c=>FORMS[c.id].forEach(f=>{if(f.t&&(f.t.includes(q)||c.name.includes(q)))hits.push(item(f,c.id,true))}));
-  return hits.length?`<div class="label">${hits.length===1?'טופס אחד':hits.length+' טפסים'}</div>${hits.join('')}`:`<div class="empty"><b>לא מצאנו טופס כזה</b>נסו מילה אחרת או שם של תחום</div>`;
+  const q=st.q.trim();const hits=[];
+  CATS.forEach(c=>FORMS[c.id].forEach(f=>{if(f.t&&(f.t.includes(q)||c.name.includes(q)))hits.push(item(f,c.id,true,hits.length))}));
+  return hits.length?`<div class="label">${hits.length===1?'נמצא פריט אחד':`נמצאו ${hits.length} פריטים`}</div>${hits.join('')}`:`<div class="empty"><b>לא מצאנו</b>נסו מילה אחרת או שם של תחום</div>`;
+}
+function catView(){
+  const c=catOf(st.cat),fs=FORMS[c.id];let n=0;
+  const rows=fs.length?fs.map(f=>f.d!=null?group(f):item(f,c.id,false,n++)).join(''):`<div class="empty"><b>עדיין אין כאן כלום</b>אפשר להוסיף טופס או קישור</div>`;
+  return `<div class="screen fit">
+    <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button></header>
+    <section class="strip" style="${vars(c.p)}"><div class="tx"><h1>${c.name}</h1><p>${count(real(c.id).length)} · ${c.about}</p></div>${art(c.a)}</section>
+    <div class="list" id="catlist">${rows}<button class="add-line" data-add="${c.id}">${IC.plus}הוספה</button></div>
+  </div>`;
 }
 function peopleView(){
   return `<div class="screen fit">
-    <header class="top"><div><span class="org">שפ״ח שדרות</span><h1 class="h1">מספרי מטפלים</h1></div>
-      <button class="circle-btn" aria-label="איש קשר חדש" data-t="כאן נפתח טופס איש קשר">${IC.plus}</button></header>
+    <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button></header>
+    <section class="strip" style="${vars('night')};color:#fff"><div class="tx"><h1>מספרי מטפלים</h1><p style="color:#C9D3E3">שמות ומספרים לדוגמה בלבד</p></div></section>
     <div class="hscroll"><button class="chip ${st.filter?'':'on'}" data-filter="">כולם</button>${PROFS.map(([p,k])=>`<button class="chip ${st.filter===p?'on':''}" style="${vars(k)}" data-filter="${p}">${p}</button>`).join('')}</div>
-    <div class="list" id="ppl"></div>
+    <div class="list">${PEOPLE.filter(p=>!st.filter||p.p===st.filter).map((p,i)=>`<div class="item" style="${vars(profP(p.p))};--i:${i}"><span class="orb">${esc(p.n[0])}</span>
+      <div class="txt"><h3>${esc(p.n)}</h3><small>${esc(p.p)}</small></div>
+      <button class="ghost-ic" aria-label="חיוג" data-t="מספר לדוגמה, אין חיוג">${IC.phone}</button>
+      <button class="send" aria-label="שליחה בוואטסאפ" data-t="מספר לדוגמה, אין שליחה">${IC.wa}</button></div>`).join('')||`<div class="empty"><b>אין עדיין אנשי מקצוע בתחום הזה</b></div>`}</div>
   </div>`;
 }
-function ppl(){
-  const v=PEOPLE.filter(p=>!st.filter||p.p===st.filter);
-  return v.map(p=>`<div class="item" style="${vars(profP(p.p))}"><span class="orb">${esc(p.n.replace('ד״ר ','')[0])}</span>
-    <div class="txt"><h3>${esc(p.n)}</h3><small>${esc(p.p)}, ${esc(p.x)}</small></div>
-    <button class="ghost-ic" aria-label="שמירה באנשי הקשר" data-t="נשמר באנשי הקשר">${IC.phone}</button>
-    <button class="send icon" aria-label="שליחה בוואטסאפ" data-t="נפתח וואטסאפ עם כרטיס איש הקשר">${IC.wa}</button></div>`).join('')||`<div class="empty"><b>אין עדיין אנשי מקצוע בתחום הזה</b></div>`;
-}
+
+/* ---- fill ---- */
 function richText(s){
-  return s.split('\n').map(l=>{
-    l=esc(l.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-    return l.startsWith('•')?`<li>${l.slice(1).trim()}</li>`:`<p>${l}</p>`;
-  }).join('').replace(/(<li>.*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
+  return s.split('\n').map(l=>{l=esc(l.trim()).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');return !l?'':l.startsWith('•')?`<li>${l.slice(1).trim()}</li>`:`<p>${l}</p>`}).join('').replace(/(<li>.*?<\/li>)+/g,m=>`<ul>${m}</ul>`);
 }
-function field([type,title,req,opts],i){
+function field([type,title,req,opts=[]],i){
   const id='f'+i,lab=`${esc(title)}${req?'<i class="req" aria-label="חובה">*</i>':''}`;
-  if(type==='s') return `<div class="q" data-req="${req?1:0}" data-kind="s"><span class="lab">${lab}</span><div class="sig"><canvas></canvas><span>חותמים כאן באצבע</span><button type="button" class="wipe">ניקוי</button></div></div>`;
-  if(type==='d') return `<div class="q" data-req="${req?1:0}"><label for="${id}">${lab}</label><div class="sel"><select id="${id}"><option value="">בחירה</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div></div>`;
-  if(type==='c') return `<div class="q" data-req="${req?1:0}" data-kind="c"><span class="lab">${lab}</span><div class="picks">${opts.map(o=>`<button type="button" class="pick" aria-pressed="false">${IC.check}${esc(o)}</button>`).join('')}</div></div>`;
-  const long=title.length>44;
-  return `<div class="q" data-req="${req?1:0}"><label for="${id}">${lab}</label>${long?`<textarea id="${id}" placeholder="אפשר לכתוב בחופשיות"></textarea>`:`<input id="${id}" autocomplete="off">`}</div>`;
+  if(type==='s')return `<div class="q" data-req="${req?1:0}" data-kind="s"><span class="lab">${lab}</span><div class="sig"><canvas></canvas><span>חותמים כאן באצבע</span><button type="button" class="wipe">ניקוי</button></div></div>`;
+  if(type==='d')return `<div class="q" data-req="${req?1:0}" data-kind="d"><label for="${id}">${lab}</label><div class="sel"><select id="${id}"><option value="">בחירה</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div></div>`;
+  if(type==='c')return `<div class="q" data-req="${req?1:0}" data-kind="c"><span class="lab">${lab}</span><div class="picks">${opts.map(o=>`<button type="button" class="pick" aria-pressed="false">${IC.check}${esc(o)}</button>`).join('')}</div></div>`;
+  return `<div class="q" data-req="${req?1:0}" data-kind="t"><label for="${id}">${lab}</label>${title.length>44?`<textarea id="${id}" placeholder="אפשר לכתוב בחופשיות"></textarea>`:`<input id="${id}" autocomplete="off">`}</div>`;
 }
 function fillView(){
-  const [cid,t]=st.form,f=findForm(cid,t),c=catOf(cid);
+  const L=locate(st.id);if(!L)return home();const f=L.f,c=catOf(L.cat);
   return `<div class="screen">
-    <header class="top"><button class="back" data-cat="${cid}">${IC.back}${c.name}</button></header>
+    <header class="top"><button class="back" data-cat="${c.id}">${IC.back}${c.name}</button></header>
     <article class="paper" style="${vars(c.p)}">
-      <span class="kicker">${c.name}</span>
-      <h1>${esc(t)}</h1>
+      <span class="kicker">${c.name}</span><h1>${esc(f.t)}</h1>
       ${f.desc?`<div class="lead">${richText(f.desc)}</div>`:''}
       <form id="fill" novalidate>${f.qs.map(field).join('')}
-      <button class="cta" type="submit">${IC.wa}יצירת PDF ושליחה</button></form>
-      <p class="fine">גרסת הדגמה: שום פרט לא נשמר ולא נשלח מכאן</p>
+      <button class="cta" type="submit">${IC.pdf}יצירת PDF</button></form>
+      <p class="fine">המסמך נוצר במכשיר עצמו ונשלח רק למי שבוחרים</p>
     </article></div>`;
 }
-function bindSigs(){
+function bindFill(){
   document.querySelectorAll('.sig').forEach(box=>{
     const cv=box.querySelector('canvas'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
     cv.width=r.width*dpr;cv.height=r.height*dpr;
     const g=cv.getContext('2d');g.scale(dpr,dpr);g.lineWidth=2.5;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#1F2A3C';
-    let on=false;const pt=e=>{const b=cv.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]};
-    cv.onpointerdown=e=>{on=true;box.dataset.signed=1;box.classList.remove('bad');cv.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...pt(e))};
+    let on=false;const pt=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+    cv.onpointerdown=e=>{on=true;box.dataset.signed=1;box.closest('.q').classList.remove('bad');cv.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...pt(e))};
     cv.onpointermove=e=>{if(on){g.lineTo(...pt(e));g.stroke()}};
     cv.onpointerup=cv.onpointercancel=()=>on=false;
     box.querySelector('.wipe').onclick=()=>{g.clearRect(0,0,cv.width,cv.height);delete box.dataset.signed};
   });
-  const fm=document.getElementById('fill');if(!fm)return;
+  const fm=document.getElementById('fill');
   fm.addEventListener('input',e=>e.target.closest('.q')?.classList.remove('bad'));
-  fm.onsubmit=e=>{
+  fm.onsubmit=async e=>{
     e.preventDefault();let first=null;
-    fm.querySelectorAll('.q[data-req="1"]').forEach(q=>{
-      const k=q.dataset.kind,ok=k==='s'?!!q.querySelector('.sig').dataset.signed:k==='c'?!!q.querySelector('[aria-pressed=true]'):!!q.querySelector('input,textarea,select').value.trim();
-      q.classList.toggle('bad',!ok);if(!ok&&!first)first=q;
-    });
+    const qs=[...fm.querySelectorAll('.q')];
+    qs.forEach(q=>{if(q.dataset.req!=='1')return;const k=q.dataset.kind;
+      const ok=k==='s'?!!q.querySelector('.sig').dataset.signed:k==='c'?!!q.querySelector('[aria-pressed=true]'):!!q.querySelector('input,textarea,select').value.trim();
+      q.classList.toggle('bad',!ok);if(!ok&&!first)first=q});
     if(first){first.scrollIntoView({behavior:'smooth',block:'center'});toast('יש עוד שדות חובה למלא');return}
-    toast('באפליקציה המלאה כאן נוצר PDF ונפתח וואטסאפ');
+    const f=locate(st.id).f;
+    const answers=f.qs.map((q,i)=>{const el=qs[i],k=q[0];
+      if(k==='s'){const b=el.querySelector('.sig');return b.dataset.signed?b.querySelector('canvas').toDataURL('image/png'):''}
+      if(k==='c')return [...el.querySelectorAll('.pick[aria-pressed=true]')].map(b=>b.textContent.trim()).join(', ');
+      return el.querySelector('input,textarea,select').value.trim()});
+    const btn=fm.querySelector('.cta');btn.disabled=true;btn.lastChild.textContent='יוצרים מסמך…';
+    try{const blob=await makePdf(f,answers);docSheet(blob,f,false)}
+    catch(err){toast('לא הצלחנו ליצור את המסמך. בדקו חיבור לאינטרנט')}
+    finally{btn.disabled=false;btn.lastChild.textContent='יצירת PDF'}
   };
 }
-function tabbar(){
-  const T=[['home','בית',IC.home],['search','חיפוש',IC.search],['people','אנשי מקצוע',IC.users]];
-  document.getElementById('tabbar').innerHTML=T.map(([k,l,i])=>`<button class="${st.tab===k?'on':''}" data-go="${k}" aria-label="${l}">${i}<span>${l}</span></button>`).join('');
+
+/* ---- builder ---- */
+const QTYPES=[['t','פתוחה','text'],['c','בחירה','choice'],['d','רשימה','list'],['s','חתימה','sign']];
+function builderView(){
+  const d=st.draft,c=catOf(st.cat);
+  return `<div class="screen" style="${vars(c.p)}">
+    <header class="top"><button class="back" id="bback">${IC.back}${c.name}</button><button class="save-pill" id="bsave">שמירה</button></header>
+    <section class="b-head">
+      <input class="b-title" id="bt" placeholder="שם הטופס" value="${esc(d.t)}" aria-label="שם הטופס">
+      <textarea class="b-desc" id="bd" placeholder="פתיח לממלאים (לא חובה)" aria-label="פתיח">${esc(d.desc||'')}</textarea>
+      <p class="b-hint">הדגשה: **מילה** · שורה שמתחילה ב-• תהפוך לרשימה</p>
+    </section>
+    <div id="qs">${qcards()}</div>
+    <div class="dock"><span>הוספת שאלה</span><div class="row">${QTYPES.map(([k,l,ic])=>`<button data-addq="${k}">${IC[ic]}${l}</button>`).join('')}</div></div>
+  </div>`;
+}
+function qcards(){
+  const qs=st.draft.qs;
+  if(!qs.length)return `<div class="b-empty">עדיין אין שאלות. בוחרים סוג שאלה בסרגל למטה</div>`;
+  return qs.map((q,i)=>{
+    const opts=(q[0]==='c'||q[0]==='d')?`<div class="opts">${(q[3]||[]).map((o,j)=>`<div class="optrow"><span class="mk ${q[0]==='c'?'sq':''}"></span><input data-qo="${j}" value="${esc(o)}" placeholder="אפשרות ${j+1}"><button class="icbtn" data-qorm="${j}" aria-label="הסרת אפשרות" ${(q[3]||[]).length>1?'':'hidden'}>${IC.x}</button></div>`).join('')}<button class="addopt" data-qoadd>${IC.plus}אפשרות</button></div>`
+      :q[0]==='s'?`<div class="signote">במילוי יופיע משטח לחתימה באצבע</div>`:'';
+    return `<div class="qcard" data-qi="${i}">
+      <div class="qbar"><span class="qnum">${i+1}</span><div class="types" role="group" aria-label="סוג השאלה">${QTYPES.map(([k,l,ic])=>`<button data-qt="${k}" aria-pressed="${q[0]===k}">${IC[ic]}<span>${l}</span></button>`).join('')}</div></div>
+      <input class="qtitle" data-qf value="${esc(q[1])}" placeholder="${q[0]==='s'?'למשל: חתימת הורה':'ניסוח השאלה'}" aria-label="ניסוח השאלה">
+      ${opts}
+      <div class="qfoot"><button class="switch" role="switch" aria-checked="${!!q[2]}" data-qreq><i></i>חובה</button><span class="sp"></span>
+        <button class="icbtn" data-qmove="-1" aria-label="הזזה למעלה" ${i?'':'disabled'}>${IC.up}</button>
+        <button class="icbtn" data-qmove="1" aria-label="הזזה למטה" ${i<qs.length-1?'':'disabled'}>${IC.down}</button>
+        <button class="icbtn del" data-qdel aria-label="מחיקת שאלה">${IC.trash}</button></div>
+    </div>`}).join('');
+}
+function bindBuilder(){
+  const d=st.draft,box=document.getElementById('qs'),redraw=()=>{box.innerHTML=qcards()};
+  document.getElementById('bt').oninput=e=>{d.t=e.target.value;st.dirty=true};
+  document.getElementById('bd').oninput=e=>{d.desc=e.target.value;st.dirty=true};
+  box.addEventListener('input',e=>{const c=e.target.closest('.qcard');if(!c)return;const q=d.qs[+c.dataset.qi];st.dirty=true;
+    if('qf' in e.target.dataset)q[1]=e.target.value;else if('qo' in e.target.dataset)q[3][+e.target.dataset.qo]=e.target.value});
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.qcard');const i=+c.dataset.qi,q=d.qs[i],ds=b.dataset;st.dirty=true;
+    if(ds.qt){q[0]=ds.qt;if((q[0]==='c'||q[0]==='d')&&!(q[3]&&q[3].length))q[3]=['',''];redraw()}
+    else if('qreq' in ds){q[2]=q[2]?0:1;b.setAttribute('aria-checked',!!q[2])}
+    else if(ds.qmove){const j=i+ +ds.qmove;[d.qs[i],d.qs[j]]=[d.qs[j],d.qs[i]];redraw();box.children[j]?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+    else if('qdel' in ds){const gone=d.qs.splice(i,1)[0];redraw();toast('השאלה נמחקה',{label:'ביטול',run:()=>{d.qs.splice(i,0,gone);redraw()}})}
+    else if('qoadd' in ds){q[3]=[...(q[3]||[]),''];redraw();box.children[i].querySelectorAll('[data-qo]')[q[3].length-1]?.focus()}
+    else if(ds.qorm!=null){q[3].splice(+ds.qorm,1);redraw()}
+  });
+  document.querySelectorAll('[data-addq]').forEach(b=>b.onclick=()=>{const k=b.dataset.addq;d.qs.push([k,'',0,(k==='c'||k==='d')?['','']:[]]);st.dirty=true;redraw();
+    const last=box.lastElementChild;last.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>last.querySelector('.qtitle').focus({preventScroll:true}),250)});
+  document.getElementById('bback').onclick=()=>{if(st.dirty&&!confirm('לצאת בלי לשמור את השינויים?'))return;go('cat',{cat:st.cat})};
+  document.getElementById('bsave').onclick=()=>{
+    if(!d.t.trim()){toast('חסר שם לטופס');document.getElementById('bt').focus();return}
+    const bad=d.qs.findIndex(q=>!q[1].trim());if(bad>-1){toast(`לשאלה ${bad+1} חסר ניסוח`);box.children[bad].querySelector('.qtitle').focus();return}
+    const qs=d.qs.map(q=>{const o=(q[3]||[]).map(x=>x.trim()).filter(Boolean);return(q[0]==='c'||q[0]==='d')?[q[0],q[1].trim(),q[2],o.length?o:['כן','לא']]:[q[0],q[1].trim(),q[2]]});
+    if(st.id){const f=locate(st.id).f;Object.assign(f,{t:d.t.trim(),desc:d.desc.trim(),qs});if(f.short&&st.dirty)delete f.short}
+    else FORMS[st.cat].push({id:nid(),t:d.t.trim(),desc:d.desc.trim(),qs});
+    save();st.dirty=false;go('cat',{cat:st.cat});toast('הטופס נשמר');
+  };
 }
 
+/* ---- popover menu (three dots) ---- */
+let menuEl=null,menuBtn=null;
+function closeMenu(){if(menuEl){menuEl.remove();menuEl=null}if(menuBtn){menuBtn.setAttribute('aria-expanded','false');menuBtn=null}}
+function openMenu(btn,id){
+  if(menuBtn===btn){closeMenu();return}closeMenu();
+  const L=locate(id);if(!L)return;const f=L.f,k=kindOf(f);
+  const A=(act,label,ic,cls='')=>`<button role="menuitem" data-act="${act}" class="${cls}">${IC[ic]}${label}</button>`;
+  const html=k==='form'?A('fill','מילוי כאן','pen')+A('blank','טופס ריק להדפסה','print')+A('copy','העתקת קישור','copy')+'<div class="sep"></div>'+A('edit','עריכת הטופס','edit')+A('del','מחיקה','trash','danger')
+    :k==='link'?A('open','פתיחה','open')+A('copy','העתקת קישור','copy')+'<div class="sep"></div>'+A('edit','עריכה','edit')+A('del','מחיקה','trash','danger')
+    :A('edit','שינוי שם','edit')+A('del','מחיקת הכותרת','trash','danger');
+  const m=document.createElement('div');m.className='menu';m.setAttribute('role','menu');m.innerHTML=html;document.body.append(m);
+  const r=btn.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;
+  let left=Math.min(Math.max(8,r.left),innerWidth-mw-8),top=r.bottom+6,oy='top';
+  if(top+mh>innerHeight-8){top=r.top-mh-6;oy='bottom'}
+  Object.assign(m.style,{left:left+'px',top:Math.max(8,top)+'px'});m.style.setProperty('--oy',oy);m.style.setProperty('--ox',(r.left+r.width/2-left)+'px');
+  menuEl=m;menuBtn=btn;btn.setAttribute('aria-expanded','true');m.querySelector('button').focus({preventScroll:true});
+  m.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;closeMenu();act(b.dataset.act,id)};
+}
+async function act(a,id){
+  const L=locate(id);if(!L)return;const f=L.f;
+  if(a==='fill')go('fill',{id});
+  else if(a==='open')window.open(f.u,'_blank','noopener');
+  else if(a==='copy'){try{await navigator.clipboard.writeText(shareUrl(f));toast('הקישור הועתק')}catch(e){toast('לא הצלחנו להעתיק')}}
+  else if(a==='blank'){toast('יוצרים מסמך…');try{docSheet(await makePdf(f,null,{blank:true}),f,true)}catch(e){toast('לא הצלחנו ליצור את המסמך')}}
+  else if(a==='edit'){const k=kindOf(f);if(k==='form')go('builder',{id,cat:L.cat,draft:{t:f.t,desc:f.desc||'',qs:clone(f.qs)},dirty:false});else if(k==='link')linkSheet(L.cat,f);else divSheet(L.cat,f)}
+  else if(a==='del'){FORMS[L.cat].splice(L.i,1);save();render();
+    toast(kindOf(f)==='div'?'הכותרת נמחקה':'נמחק',{label:'ביטול',run:()=>{FORMS[L.cat].splice(L.i,0,f);save();render()}})}
+}
+
+/* ---- bottom sheets ---- */
+function closeSheet(){document.querySelectorAll('.scrim,.sheet').forEach(e=>e.remove())}
+function sheet(html,style=''){
+  closeSheet();const sc=document.createElement('div');sc.className='scrim';sc.onclick=closeSheet;
+  const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');if(style)sh.setAttribute('style',style);
+  sh.innerHTML='<div class="grab"></div>'+html;document.getElementById('toast').classList.remove('on');document.body.append(sc,sh);return sh;
+}
+function addSheet(cid){
+  const c=catOf(cid);
+  const sh=sheet(`<h2>הוספה ל${c.name}</h2><p class="sub">מה מוסיפים?</p>
+    <button class="opt" data-k="form"><span class="dot">${IC.doc}</span><span><b>טופס דיגיטלי</b><small>שאלות, חתימה ו-PDF בסוף</small></span></button>
+    <button class="opt" data-k="link"><span class="dot">${IC.link}</span><span><b>קישור</b><small>מסמך, גיליון או טופס חיצוני</small></span></button>
+    <button class="opt" data-k="div"><span class="dot">${IC.heading}</span><span><b>כותרת ביניים</b><small>מחלקת את הרשימה לקבוצות</small></span></button>`,vars(c.p));
+  sh.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
+    if(k==='form')go('builder',{id:null,cat:cid,draft:{t:'',desc:'',qs:[]},dirty:false});else if(k==='link')linkSheet(cid);else divSheet(cid)};
+}
+function linkSheet(cid,f){
+  const c=catOf(cid);
+  const sh=sheet(`<h2>${f?'עריכת קישור':'קישור חדש'}</h2>
+    <div class="field"><label for="lt">שם שיופיע ברשימה</label><input id="lt" value="${esc(f?.t||'')}" autocomplete="off"></div>
+    <div class="field"><label for="lu">כתובת</label><input id="lu" type="url" inputmode="url" dir="ltr" value="${esc(f?.u||'')}" placeholder="https://" autocomplete="off"></div>
+    <button class="btn" id="lsave">${IC.check}שמירה</button>`,vars(c.p));
+  sh.querySelector('#lt').focus();
+  sh.querySelector('#lsave').onclick=()=>{
+    const t=sh.querySelector('#lt').value.trim();let u=sh.querySelector('#lu').value.trim();
+    if(!t||!u){toast('צריך שם וכתובת');return}if(!/^https?:\/\//i.test(u))u='https://'+u;
+    try{new URL(u)}catch(e){toast('הכתובת לא תקינה');return}
+    if(f)Object.assign(f,{t,u});else FORMS[cid].push({id:nid(),t,u});save();closeSheet();render();toast('נשמר');
+  };
+}
+function divSheet(cid,f){
+  const c=catOf(cid);
+  const sh=sheet(`<h2>${f?'שינוי שם הכותרת':'כותרת ביניים חדשה'}</h2>
+    <div class="field"><label for="dt">שם הכותרת</label><input id="dt" value="${esc(f?.d||'')}" autocomplete="off"></div>
+    <button class="btn" id="dsave">${IC.check}שמירה</button>`,vars(c.p));
+  sh.querySelector('#dt').focus();
+  sh.querySelector('#dsave').onclick=()=>{const t=sh.querySelector('#dt').value.trim();if(!t){toast('חסר שם');return}
+    if(f)f.d=t;else FORMS[cid].push({id:nid(),d:t});save();closeSheet();render();toast('נשמר')};
+}
+const fileName=(f,blank)=>`${f.t.replace(/[\\/:*?"<>|]/g,'').slice(0,60)}${blank?' - להדפסה':''}.pdf`;
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},1500)}
+function docSheet(blob,f,blank){
+  const name=fileName(f,blank),file=new File([blob],name,{type:'application/pdf'});
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  const sh=sheet(`<h2>המסמך מוכן</h2><p class="sub">${esc(name)}</p>
+    <button class="btn wa" id="dshare">${IC.wa}${canShare?'שליחה בוואטסאפ':'הורדה ושליחה בוואטסאפ'}</button>
+    <div class="row2"><button class="btn ghost" id="ddl">${IC.download}הורדה</button><button class="btn ghost" id="dview">${IC.eye}תצוגה</button></div>`);
+  sh.querySelector('#dshare').onclick=async()=>{
+    if(canShare){try{await navigator.share({files:[file],title:f.t})}catch(e){}return}
+    download(blob,name);toast('הקובץ ירד. מצרפים אותו לשיחה בוואטסאפ');window.open('https://wa.me/?text='+encodeURIComponent(f.t),'_blank','noopener')};
+  sh.querySelector('#ddl').onclick=()=>download(blob,name);
+  sh.querySelector('#dview').onclick=()=>window.open(URL.createObjectURL(blob),'_blank');
+}
+
+/* ---- PDF: minimal A4 document, logo in the top-left corner like the original app ---- */
+const LOGO_URL='https://media.base44.com/images/public/6ab4d7b96754ad1e552e88c8/fccb08d70_.png',LOGO_SRC={x:103,y:71,w:1344,h:622};
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(i);i.src=src});
+let logoP=null,jspP=null;
+function loadLogo(){
+  if(!logoP)logoP=fetch(LOGO_URL).then(r=>r.ok?r.blob():Promise.reject()).then(b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(b)}))
+    .then(loadImg).then(i=>i.naturalWidth?i:null).catch(()=>null);
+  return logoP;
+}
+function loadJsPDF(){
+  if(window.jspdf)return Promise.resolve(window.jspdf.jsPDF);
+  if(!jspP)jspP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js';
+    s.onload=()=>res(window.jspdf.jsPDF);s.onerror=()=>{jspP=null;s.remove();rej(new Error('jspdf'))};document.head.append(s)});
+  return jspP;
+}
+async function makePdf(f,answers,{blank=false}={}){
+  await document.fonts.load('600 16px Rubik');await document.fonts.load('400 16px Rubik');
+  const [JsPDF,logo]=await Promise.all([loadJsPDF(),loadLogo()]);
+  const W=794,H=1123,M=62,K=2.2,CW=W-M*2,TOP=52,BOTTOM=H-74,R=W-M;
+  const cv=document.getElementById('pdfc');cv.width=Math.round(W*K);cv.height=Math.round(H*K);
+  const g=cv.getContext('2d');
+  const FONT=(w,s)=>`${w} ${s}px Rubik, Arial, sans-serif`;
+  const wrap=(t,font,max)=>{g.font=font;const out=[];String(t??'').split('\n').forEach(p=>{const ws=p.trim().split(/\s+/).filter(Boolean);if(!ws.length)return;let cur='';
+    for(const w of ws){const x=cur?cur+' '+w:w;if(g.measureText(x).width>max&&cur){out.push(cur);cur=w}else cur=x}out.push(cur)});return out};
+  const rtlText=(t,x,y,font,color)=>{g.font=font;g.fillStyle=color;g.direction='rtl';g.textAlign='right';g.textBaseline='alphabetic';g.fillText(t,x,y)};
+  const date=new Date().toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'});
+
+  /* blocks: {h, keep (stay with next), draw(y)} */
+  const B=[];
+  const desc=(f.desc||'').replace(/\*\*/g,'');
+  wrap(desc,FONT(400,12.5),CW).forEach((l,i,a)=>B.push({h:20+(i===a.length-1?10:0),draw:y=>rtlText(l,R,y+14,FONT(400,12.5),'#4A5568')}));
+  (f.qs||[]).forEach((q,qi)=>{
+    const [type,title,,opts=[]]=q,v=answers?answers[qi]:'';
+    const tl=wrap(title,FONT(600,13.5),CW-24);
+    tl.forEach((l,i)=>B.push({h:21,keep:true,gap:i===0?14:0,draw:y=>{if(!i)rtlText(String(qi+1),R,y+15,FONT(600,12.5),'#9AA3AF');rtlText(l,R-24,y+15,FONT(600,13.5),'#1F2A3C')}}));
+    if(type==='s'){
+      B.push({h:70,draw:async y=>{
+        if(!blank&&v){const im=await loadImg(v);const s=Math.min(200/im.width,56/im.height);g.drawImage(im,R-24-im.width*s,y+4,im.width*s,im.height*s)}
+        g.strokeStyle='#9AA3AF';g.lineWidth=.8;g.beginPath();g.moveTo(R-264,y+64);g.lineTo(R-24,y+64);g.stroke()}});
+    }else if(blank&&(type==='c'||type==='d')){
+      opts.forEach(o=>B.push({h:22,draw:y=>{g.strokeStyle='#8A94A3';g.lineWidth=1;g.beginPath();
+        if(type==='c')g.rect(R-35,y+6,10,10);else g.arc(R-30,y+11,5,0,Math.PI*2);g.stroke();rtlText(o,R-42,y+15,FONT(400,12.5),'#374151')}}));
+    }else if(blank){
+      const n=title.length>44?3:1;for(let i=0;i<n;i++)B.push({h:28,draw:y=>{g.strokeStyle='#D3D8DF';g.lineWidth=.8;g.beginPath();g.moveTo(M,y+24);g.lineTo(R-24,y+24);g.stroke()}});
+    }else{
+      const al=v?wrap(v,FONT(400,13),CW-24):[];
+      if(!al.length)B.push({h:21,draw:y=>rtlText('—',R-24,y+15,FONT(400,13),'#A0A8B4')});
+      al.forEach(l=>B.push({h:21,draw:y=>rtlText(l,R-24,y+15,FONT(400,13),'#374151')}));
+    }
+  });
+
+  /* header (page 1) */
+  const lh=46,lw=logo?Math.round(lh*LOGO_SRC.w/LOGO_SRC.h):110;
+  const titleL=wrap(f.t,FONT(700,21),CW-lw-28);
+  const headH=Math.max(lh,titleL.length*28)+14+18;
+
+  /* paginate */
+  const pages=[[]];let y=TOP+headH+16;const contTop=TOP+34;
+  for(let i=0;i<B.length;i++){
+    const b=B[i];y+=b.gap||0;
+    let need=b.h;if(b.keep){let j=i;while(B[j]&&B[j].keep){j++}need=B.slice(i,j+1).reduce((s,x)=>s+x.h,0)}
+    if(y+need>BOTTOM&&pages[pages.length-1].length){pages.push([]);y=contTop}
+    pages[pages.length-1].push({b,y});y+=b.h;
+  }
+
+  const pdf=new JsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+  for(let p=0;p<pages.length;p++){
+    g.setTransform(K,0,0,K,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+    if(p===0){
+      if(logo)g.drawImage(logo,LOGO_SRC.x,LOGO_SRC.y,LOGO_SRC.w,LOGO_SRC.h,M,TOP,lw,lh);
+      else{g.direction='rtl';g.textAlign='left';g.fillStyle='#1F2A3C';g.font=FONT(700,15);g.fillText('שפ״ח שדרות',M,TOP+20);g.font=FONT(400,10.5);g.fillStyle='#6B7280';g.fillText('השירות הפסיכולוגי-חינוכי',M,TOP+37)}
+      const th=titleL.length*28,tt=TOP+Math.max(0,(lh-th)/2);
+      titleL.forEach((l,i)=>rtlText(l,R,tt+21+i*28,FONT(700,21),'#1F2A3C'));
+      const hy=TOP+Math.max(lh,th)+14;
+      rtlText(blank?'טופס למילוי ידני':`תאריך: ${date}`,R,hy+4,FONT(400,11.5),'#6B7280');
+      g.strokeStyle='#1F2A3C';g.lineWidth=1;g.beginPath();g.moveTo(M,hy+16);g.lineTo(R,hy+16);g.stroke();
+    }else{
+      rtlText(f.t,R,TOP+12,FONT(600,12),'#6B7280');
+      g.strokeStyle='#D3D8DF';g.lineWidth=.8;g.beginPath();g.moveTo(M,TOP+22);g.lineTo(R,TOP+22);g.stroke();
+    }
+    for(const {b,y} of pages[p])await b.draw(y);
+    g.direction='ltr';g.textAlign='left';g.font=FONT(400,10.5);g.fillStyle='#9AA3AF';g.fillText(`${p+1} / ${pages.length}`,M,H-38);
+    rtlText('שפ״ח שדרות · מרחב דיגיטלי',R,H-38,FONT(400,10.5),'#9AA3AF');
+    if(p)pdf.addPage();
+    pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297,undefined,'FAST');
+  }
+  return pdf.output('blob');
+}
+
+/* ---- render & events ---- */
 function render(){
-  const v=st.view;
-  app.innerHTML=`<div class="view">${v==='home'?home():v==='cat'?catView():v==='search'?searchView():v==='people'?peopleView():fillView()}</div>`;
-  tabbar();document.getElementById('tabbar').hidden=(v==='fill');
-  if(v==='search'){const R=document.getElementById('res'),q=document.getElementById('q');R.innerHTML=results();q.oninput=()=>{st.q=q.value;R.innerHTML=results()};}
-  if(v==='people') document.getElementById('ppl').innerHTML=ppl();
-  if(v==='fill') bindSigs();
+  const v=st.view;closeMenu();
+  app.innerHTML=`<div class="view">${v==='home'?home():v==='cat'?catView():v==='people'?peopleView():v==='fill'?fillView():builderView()}</div>`;
+  if(v==='home'){
+    const R=document.getElementById('res'),q=document.getElementById('q'),G=document.getElementById('grid'),X=document.getElementById('qclear');
+    const upd=()=>{const has=!!st.q.trim();G.hidden=has;R.hidden=!has;X.hidden=!has;if(has)R.innerHTML=results()};
+    upd();q.oninput=()=>{st.q=q.value;upd()};X.onclick=e=>{e.preventDefault();st.q='';q.value='';upd();q.focus()};
+  }
+  if(v==='fill'&&document.getElementById('fill'))bindFill();
+  if(v==='builder')bindBuilder();
+  document.querySelector('.list')?.addEventListener('scroll',closeMenu,{passive:true});
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-  if(d.go){if(st.editing&&st.view==='home'&&d.go==='people')return;go(d.go)}
-  else if(d.cat){if(st.editing&&st.view==='home'){toast('גוררים כרטיס כדי לשנות סדר');return}go('cat',{cat:d.cat})}
-  else if(d.open){const [c,ti]=d.open.split('|');const f=findForm(c,ti),k=kindOf(f);if(k==='lock'){toast(LOCK_MSG);return}if(k==='link'){window.open(f.u,'_blank','noopener');return}go('fill',{form:[c,ti]})}
-  else if(t.classList.contains('pick')){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');t.closest('.q').classList.remove('bad')}
-  else if(t.id==='edit'){st.editing=!st.editing;render()}
+  if(menuEl&&!e.target.closest('.menu')&&!e.target.closest('[data-menu]'))closeMenu();
+  const t=e.target.closest('button');if(!t||t.closest('.menu')||t.closest('.sheet')||t.closest('#qs')||t.closest('.dock'))return;const d=t.dataset;
+  if(d.menu)openMenu(t,d.menu);
+  else if(d.go)go(d.go);
+  else if(d.cat)go('cat',{cat:d.cat});
+  else if(d.add)addSheet(d.add);
+  else if(d.open){const L=locate(d.open);if(!L)return;if(L.f.qs)go('fill',{id:d.open});else window.open(L.f.u,'_blank','noopener')}
   else if(d.filter!==undefined){st.filter=d.filter||null;render()}
-  else if('one' in d){t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
-  else if(d.t) toast(d.t);
+  else if(t.classList.contains('pick')){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');t.closest('.q').classList.remove('bad')}
+  else if(d.t)toast(d.t);
 });
-render();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(menuEl){const b=menuBtn;closeMenu();b?.focus()}else closeSheet()}});
+addEventListener('resize',closeMenu);
+addEventListener('hashchange',()=>{const m=/^#f=(.+)$/.exec(location.hash);const L=m&&locate(decodeURIComponent(m[1]));if(L&&L.f.qs)go('fill',{id:L.f.id})});
+
+/* deep link: #f=<id> opens the form ready to fill */
+(function boot(){
+  const m=/^#f=(.+)$/.exec(location.hash);const L=m&&locate(decodeURIComponent(m[1]));
+  if(L&&L.f.qs){st.view='fill';st.id=L.f.id}
+  render();
+})();
 </script>
 </body>
 </html>
