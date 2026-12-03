@@ -196,7 +196,7 @@ svg{display:block;flex:none}
 
 /* ---------- home: title with the service name, dark search at the bottom ---------- */
 .org-in{display:inline-block;font-family:var(--ui);font-weight:500;font-size:.46em;color:var(--muted);letter-spacing:0;white-space:nowrap;vertical-align:.18em}
-.searchbox{order:9;margin-top:auto;height:52px;padding:0 8px 0 18px;background:var(--ink);color:#fff;box-shadow:0 16px 30px -16px rgba(31,42,60,.75),inset 0 1px 0 rgba(255,255,255,.06)}
+.searchbox{order:0;margin-top:14px;height:52px;padding:0 8px 0 18px;background:var(--ink);color:#fff;box-shadow:0 16px 30px -16px rgba(31,42,60,.75),inset 0 1px 0 rgba(255,255,255,.06)}
 .searchbox svg{color:#AEB8C8}
 .searchbox input{color:#fff;font-size:16px}
 .searchbox input::placeholder{color:rgba(233,238,246,.55)}
@@ -274,7 +274,8 @@ svg{display:block;flex:none}
 .rte-bar button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 .rte-body{min-height:96px;padding:12px 14px;font-size:15px;line-height:1.6;outline:none;word-break:break-word}
 .rte-body p{margin:0 0 6px}.rte-body ul,.rte-body ol{margin:0 0 6px;padding-inline-start:22px}
-.rte-body.empty::before{content:attr(data-ph);color:#9AA3AF;pointer-events:none;position:absolute}
+.rte-body{position:relative}.rte-body.is-empty::before{content:attr(data-ph);color:#9AA3AF;pointer-events:none;position:absolute;top:12px;right:14px;left:14px}
+.b-cover .rte-body.is-empty::before{top:4px;right:0;left:0}
 
 /* ---------- home title: Frank Ruhl, words rise out of a mask, a warm swash draws under the service name ---------- */
 .brand{position:relative;margin:4px 0 0;font-family:'Gveret Levin',var(--display);font-weight:400;font-size:clamp(24px,7.3vw,36px);line-height:1.2;letter-spacing:0;color:var(--ink);white-space:nowrap}
@@ -290,7 +291,7 @@ svg{display:block;flex:none}
 @keyframes twinkle{0%{transform:scale(0) rotate(0);opacity:0}8%{transform:scale(1.15) rotate(70deg);opacity:1}16%{transform:scale(1) rotate(90deg);opacity:1}55%{transform:scale(1) rotate(90deg);opacity:1}66%,100%{transform:scale(0) rotate(160deg);opacity:0}}
 
 /* ---------- composed drawings: moving parts ---------- */
-.art .sw,.art .bob{transform-box:view-box;transform-origin:var(--ox) var(--oy)}
+.art .sw,.art .bob,.art .pulse,.art .glide,.art .smoke{transform-box:view-box;transform-origin:var(--ox) var(--oy)}
 .art .sw{animation:sway var(--t,3s) ease-in-out infinite;animation-delay:calc(1.6s + var(--i,0)*90ms + var(--d,0s))}
 .art .bob{animation:bob var(--t,3s) ease-in-out infinite alternate;animation-delay:calc(1.4s + var(--d,0s))}
 .art .glowwrap{opacity:0;animation:fadeTo .8s ease forwards;animation-delay:calc(2.1s + var(--i,0)*90ms)}
@@ -430,6 +431,37 @@ svg{display:block;flex:none}
 .group{padding:4px 0 4px 0;border-radius:12px}
 .orow.add .mk.num{opacity:.4}
 .brand{flex:1;padding-bottom:6px}
+
+.brand .bw{position:relative;display:inline-block}
+.art .pulse{animation:pulse 2.4s ease-in-out infinite;animation-delay:calc(1.9s + var(--i,0)*90ms + var(--d,0s))}
+.art .glide{animation:glide var(--t,4s) ease-in-out infinite alternate;animation-delay:calc(1.5s + var(--i,0)*90ms)}
+.art .smoke{opacity:0;animation:smoke 3.6s ease-out infinite;animation-delay:calc(2s + var(--i,0)*90ms + var(--d,0s))}
+.art .blink{animation:blink 1.5s ease-in-out infinite;animation-delay:calc(2s + var(--d,0s))}
+.art .redraw .ln{animation:draw .75s cubic-bezier(.55,0,.35,1) forwards,redraw 7s ease-in-out infinite;animation-delay:calc(250ms + var(--i,0)*90ms + var(--j,0)*150ms),calc(3.5s + var(--i,0)*120ms + var(--d,0s))}
+@keyframes pulse{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}24%{transform:scale(1)}36%{transform:scale(1.07)}50%{transform:scale(1)}}
+@keyframes glide{from{transform:translate(-5px,1.5px)}to{transform:translate(6px,-1.5px)}}
+@keyframes smoke{0%{opacity:0;transform:translateY(3px)}25%{opacity:1}100%{opacity:0;transform:translate(-2px,-8px)}}
+@keyframes blink{0%,100%{opacity:.25}35%{opacity:1}}
+@keyframes redraw{0%,72%{stroke-dashoffset:0}80%{stroke-dashoffset:1}94%,100%{stroke-dashoffset:0}}
+.top .add-btn{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 10px 20px -12px rgba(31,42,60,.8);transition:transform .2s var(--ease)}
+.top .add-btn svg{width:20px;height:20px;transition:transform .25s var(--ease)}
+.top .add-btn[aria-expanded=true] svg{transform:rotate(45deg)}
+.menu .mi-sub{display:block;font-size:12px;font-weight:400;color:var(--muted);line-height:1.2}
+.menu .mi{display:flex;flex-direction:column;align-items:flex-start}
+.menu button.two{height:54px}
+[data-grip]{touch-action:none;cursor:grab;display:grid;place-items:center;flex:none;color:#A9B1BD;border-radius:10px}
+[data-grip] svg{width:18px;height:18px}
+.sorting{user-select:none;-webkit-user-select:none}
+.sorting>*{transition:transform .22s var(--ease)}
+.sorting>.dragging{transition:none;position:relative;z-index:40;box-shadow:var(--pop)!important;cursor:grabbing;opacity:.97}
+.qh .grip{width:30px;height:30px;margin:-6px -6px -6px -8px;align-self:center}
+.sech{display:flex;align-items:center;gap:8px}.sech .tx{flex:1;min-width:0}
+.sech .grip{width:30px;height:30px}
+.ed-top .grip{width:36px;height:36px;background:#F1F3F6;color:var(--ink-2)}
+.item .grip,.group .grip{width:44px;height:44px;color:var(--ink-2);background:#F1F3F6;border-radius:14px}
+.reorder-bar{flex:none;display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 10px 10px 14px;border-radius:18px;background:var(--ink);color:#fff;font-size:14px}
+.reorder-bar span{flex:1}
+.reorder-bar button{height:38px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:14px}
 </style>
 </head>
 <body>
@@ -464,13 +496,18 @@ function D(spec){let j=0;const run=xs=>xs.map(x=>typeof x==='string'?`<path clas
 const STAR=(cx,cy,R,r)=>'M'+Array.from({length:10},(_,k)=>{const a=(-90+k*36)*Math.PI/180,q=k%2?r:R;return `${(cx+q*Math.cos(a)).toFixed(1)} ${(cy+q*Math.sin(a)).toFixed(1)}`}).join(' L')+' Z';
 const ART={
   /* כללי: clipboard with a tick */
-  sheets:L('M30 30 H70 A4 4 0 0 1 74 34 V86 A4 4 0 0 1 70 90 H30 A4 4 0 0 1 26 86 V34 A4 4 0 0 1 30 30 Z','M42 30 V26 A4 4 0 0 1 46 22 H54 A4 4 0 0 1 58 26 V30','M36 46 H58','M36 56 H64','M36 66 H50','M54 74 L59 79 L69 68'),
+  sheets:D([{c:'sw',o:'50 90',s:'--a:2deg;--t:5.2s',d:['M30 30 H70 A4 4 0 0 1 74 34 V86 A4 4 0 0 1 70 90 H30 A4 4 0 0 1 26 86 V34 A4 4 0 0 1 30 30 Z','M42 30 V26 A4 4 0 0 1 46 22 H54 A4 4 0 0 1 58 26 V30',
+    {c:'redraw',o:'0 0',s:'--d:0s',d:['M36 46 H58']},{c:'redraw',o:'0 0',s:'--d:.25s',d:['M36 56 H64']},{c:'redraw',o:'0 0',s:'--d:.5s',d:['M36 66 H50']},{c:'redraw',o:'0 0',s:'--d:.9s',d:['M54 74 L59 79 L69 68']}]}]),
   /* טיפול: two faces, the vase between them */
-  bond:L(FACE,FACE_R),
+  bond:D([{c:'sw',o:'27 88',s:'--a:2.6deg;--t:4.4s',d:[FACE]},{c:'sw',o:'73 88',s:'--a:-2.6deg;--t:4.4s',d:[FACE_R]},
+    {c:'pulse',o:'50 30',s:'--d:.4s',d:['M50 33 C47.5 31 46.5 29.5 47.5 28.3 C48.4 27.3 49.6 27.8 50 28.8 C50.4 27.8 51.6 27.3 52.5 28.3 C53.5 29.5 52.5 31 50 33 Z']}]),
   /* הבית להורות: a house with a heart */
-  home:L('M10 86 H90','M20 86 V50 L50 24 L80 50 V86','M66 37 V27 H73 V43','M50 74 C40 66 37 60 41 55 C45 51 50 54 50 58 C50 54 55 51 59 55 C63 60 60 66 50 74 Z'),
+  home:D(['M10 86 H90','M20 86 V50 L50 24 L80 50 V86','M66 37 V27 H73 V43',
+    {c:'smoke',o:'69.5 24',s:'--d:0s',d:['M69.5 23 C66.5 20 72.5 17.5 69.5 14']},{c:'smoke',o:'69.5 24',s:'--d:-1.8s',d:['M69.5 23 C66.5 20 72.5 17.5 69.5 14']},
+    {c:'pulse',o:'50 64',d:['M50 74 C40 66 37 60 41 55 C45 51 50 54 50 58 C50 54 55 51 59 55 C63 60 60 66 50 74 Z']}]),
   /* דיאגנוסטיקה: magnifier over a pulse */
-  lens:L('M44 22 A22 22 0 1 1 43.9 22 Z','M60 60 L80 80','M28 46 H35 L39 37 L45 54 L49 41 L52 46 H60'),
+  lens:D([{c:'redraw',o:'0 0',s:'--d:.2s',d:['M22 46 H35 L39 37 L45 54 L49 41 L52 46 H66']},
+    {c:'glide',o:'44 44',s:'--t:3.8s',d:['M44 22 A22 22 0 1 1 43.9 22 Z','M60 60 L80 80']}]),
   /* אובדנות וחירום: a lighthouse; its light turns slowly over the water */
   light:D([
     {glow:'M50 39.5 L13 27 Q10 41 13 55 L50 42.5 Z',c:'beam',s:'--d:0s'},
@@ -498,13 +535,16 @@ const ART={
     ]}
   ]),
   /* מספרי מטפלים: two speech bubbles */
-  people:L('M20 30 H56 A8 8 0 0 1 64 38 V52 A8 8 0 0 1 56 60 H34 L26 68 V60 H20 A8 8 0 0 1 12 52 V38 A8 8 0 0 1 20 30 Z','M28 45 H28.1 M38 45 H38.1 M48 45 H48.1','M68 64 H80 A8 8 0 0 1 88 72 V80 A8 8 0 0 1 80 88 H78 V95 L71 88 H54 A8 8 0 0 1 46 80 V72 A8 8 0 0 1 54 64 Z')
+  people:D([{c:'bob',o:'38 49',s:'--t:3.2s',d:['M20 30 H56 A8 8 0 0 1 64 38 V52 A8 8 0 0 1 56 60 H34 L26 68 V60 H20 A8 8 0 0 1 12 52 V38 A8 8 0 0 1 20 30 Z',
+      {c:'blink',o:'0 0',s:'--d:0s',d:['M28 45 H28.1']},{c:'blink',o:'0 0',s:'--d:.25s',d:['M38 45 H38.1']},{c:'blink',o:'0 0',s:'--d:.5s',d:['M48 45 H48.1']}]},
+    {c:'bob',o:'67 78',s:'--t:3.2s;--d:-1.6s',d:['M68 64 H80 A8 8 0 0 1 88 72 V80 A8 8 0 0 1 80 88 H78 V95 L71 88 H54 A8 8 0 0 1 46 80 V72 A8 8 0 0 1 54 64 Z']}]),
 };
 const BLOB='<path class="blob" d="M54 10 C76 12 92 30 88 54 C84 76 64 92 42 88 C20 84 8 64 14 42 C19 24 34 9 54 10 Z"/>';
 const art=(k,i=0)=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true" style="--i:${i}"><g class="blobwrap">${BLOB}</g>${ART[k]}</svg>`;
 
 const S=(d,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={
+  grip:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>',
   search:S('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'),
   back:S('<path d="m9 6 6 6-6 6"/>',2.2),
   check:S('<path d="m5 12.5 4.5 4.5L19 7.5"/>',2.6),
@@ -707,33 +747,61 @@ function toast(m,action){
   if(action){const b=document.createElement('button');b.textContent=action.label;b.onclick=()=>{action.run();t.classList.remove('on')};t.append(b)}
   t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),action?5000:2400);
 }
-function go(view,x={}){closeMenu();closeSheet();Object.assign(st,{view},x);render();window.scrollTo(0,0)}
+function go(view,x={}){closeMenu();closeSheet();st.reorder=false;Object.assign(st,{view},x);render();window.scrollTo(0,0)}
 
 /* ---- rows ---- */
+const GRIP='<span class="grip" data-grip aria-label="גרירה לשינוי מיקום" role="button">'+IC.grip+'</span>';
 function item(f,cid,showCat,i=0){
   const c=catOf(cid),k=kindOf(f);
+  if(st.reorder&&!showCat)return `<div class="item" style="${vars(c.p)}"><span class="txt"><h3>${esc(f.t)}</h3><small>${esc(sub(f))}</small></span>${GRIP}</div>`;
   return `<div class="item" style="${vars(c.p)};--i:${i}">
     <button class="txt" data-open="${f.id}"><h3>${esc(f.t)}</h3><small>${showCat?esc(c.name)+' · ':''}${esc(sub(f))}</small></button>
     <a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ">${IC.wa}</a>
     <button class="kebab" data-menu="${f.id}" aria-label="אפשרויות" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button>
   </div>`;
 }
-const group=f=>`<div class="group"><span>${esc(f.d)}</span><button class="kebab" data-menu="${f.id}" aria-label="אפשרויות לכותרת" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button></div>`;
+const group=f=>st.reorder?`<div class="group"><span>${esc(f.d)}</span>${GRIP}</div>`:`<div class="group"><span>${esc(f.d)}</span><button class="kebab" data-menu="${f.id}" aria-label="אפשרויות לכותרת" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button></div>`;
+
+/* ---- drag to reorder: press the grip and move, by finger or mouse ---- */
+function sortable(list,rowSel,scroller,onDrop){
+  list.addEventListener('pointerdown',e=>{
+    const g=e.target.closest('[data-grip]');if(!g||e.button>0)return;
+    const row=g.closest(rowSel);if(!row||row.parentElement!==list)return;e.preventDefault();
+    const rows=[...list.children].filter(x=>x.matches(rowSel)),from=rows.indexOf(row);
+    const win=scroller===window,sc=()=>win?scrollY:scroller.scrollTop,st0=sc(),y0=e.clientY;
+    const rects=rows.map(r=>{const b=r.getBoundingClientRect();return{top:b.top+st0,h:b.height}});
+    const gap=rows.length>1?Math.max(0,rects[1].top-rects[0].top-rects[0].h):8,H=rects[from].h+gap;
+    list.classList.add('sorting');row.classList.add('dragging');closeMenu();
+    let to=from,lastY=y0,raf=0;
+    const upd=()=>{const dy=lastY+sc()-(y0+st0),c=rects[from].top+rects[from].h/2+dy;row.style.transform=`translateY(${dy}px) scale(1.02)`;
+      to=rows.reduce((t,r,i)=>i!==from&&rects[i].top+rects[i].h/2<c?t+1:t,0);
+      rows.forEach((r,i)=>{if(i===from)return;const s=from<to&&i>from&&i<=to?-H:to<from&&i>=to&&i<from?H:0;r.style.transform=s?`translateY(${s}px)`:''})};
+    const tick=()=>{const top=win?0:scroller.getBoundingClientRect().top,bot=win?innerHeight:scroller.getBoundingClientRect().bottom,edge=win?110:60;
+      const v=lastY<top+edge?-(top+edge-lastY)/5:lastY>bot-edge?(lastY-bot+edge)/5:0;
+      if(v){win?scrollBy(0,v):scroller.scrollTop+=v;upd()}raf=requestAnimationFrame(tick)};
+    raf=requestAnimationFrame(tick);
+    const mv=ev=>{lastY=ev.clientY;upd()};
+    const up=()=>{cancelAnimationFrame(raf);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+      list.classList.remove('sorting');row.classList.remove('dragging');rows.forEach(r=>r.style.transform='');if(to!==from)onDrop(from,to)};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  });
+}
+const moveIn=(arr,from,to)=>{const [x]=arr.splice(from,1);arr.splice(to,0,x)};
 
 /* ---- screens ---- */
 const W=(t,k)=>`<span class="w" style="--k:${k}"><span>${t}</span></span>`;
-const brand=()=>`<h1 class="brand" aria-label="מרחב דיגיטלי – שפ״ח שדרות"><span aria-hidden="true">${W('מרחב',0)} ${W('דיגיטלי',1)}<span class="dash">–</span><span class="org2">${W('שפ״ח',3)} ${W('שדרות',4)}<svg class="swash" viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M99 5.5 C74 1.5 46 9.5 22 5 C14 3.6 7 4.2 1 6.5"/></svg><svg class="spark" viewBox="0 0 20 20"><path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0 Z"/></svg></span></span></h1>`;
+const brand=()=>`<h1 class="brand" aria-label="מרחב דיגיטלי – שפ״ח שדרות"><span class="bw" aria-hidden="true">${W('מרחב',0)} ${W('דיגיטלי',1)}<span class="dash">–</span><span class="org2">${W('שפ״ח',3)} ${W('שדרות',4)}</span><svg class="swash" viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M99.5 5 C80 2 62 8 44 5.2 C30 3 14 4.5 0.5 6.8"/></svg><svg class="spark" viewBox="0 0 20 20"><path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0 Z"/></svg></span></h1>`;
 function home(){
   const has=!!st.q.trim();
   const cards=CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="${vars(c.p)};--i:${i}">
       <h2>${c.name}</h2><span class="n">${count(real(c.id).length)}</span>${art(c.a,i)}</button>`).join('');
   return `<div class="screen fit">
     <header class="top">${brand()}</header>
+    <label class="searchbox">${IC.search}<input id="q" type="search" enterkeyhint="search" placeholder="חיפוש טופס או קישור" value="${esc(st.q)}" autocomplete="off" aria-label="חיפוש"><button class="clear" id="qclear" type="button" aria-label="ניקוי החיפוש" ${has?'':'hidden'}>${IC.x}</button></label>
     <div class="grid" id="grid" ${has?'hidden':''}>${cards}
       <button class="card" data-go="people" style="${vars('peri')};--i:7"><h2>מספרי מטפלים</h2><span class="n">${PEOPLE.length} אנשי מקצוע</span>${art('people',7)}</button>
     </div>
     <div class="list" id="res" ${has?'':'hidden'}></div>
-    <label class="searchbox">${IC.search}<input id="q" type="search" enterkeyhint="search" placeholder="חיפוש טופס או קישור" value="${esc(st.q)}" autocomplete="off" aria-label="חיפוש"><button class="clear" id="qclear" type="button" aria-label="ניקוי החיפוש" ${has?'':'hidden'}>${IC.x}</button></label>
   </div>`;
 }
 function results(){
@@ -745,9 +813,10 @@ function catView(){
   const c=catOf(st.cat),fs=FORMS[c.id];let n=0;
   const rows=fs.length?fs.map(f=>f.d!=null?group(f):item(f,c.id,false,n++)).join(''):`<div class="empty"><b>עדיין אין כאן כלום</b>אפשר להוסיף טופס או קישור</div>`;
   return `<div class="screen fit">
-    <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button></header>
+    <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button>${st.reorder?'':`<button class="add-btn" data-addmenu="${c.id}" aria-label="הוספה" aria-haspopup="menu" aria-expanded="false">${IC.plus}</button>`}</header>
     <section class="strip" style="${vars(c.p)}"><div class="tx"><h1>${c.name}</h1><p>${count(real(c.id).length)} · ${c.about}</p></div>${art(c.a)}</section>
-    <div class="list" id="catlist">${rows}<button class="add-line" data-add="${c.id}">${IC.plus}הוספה</button></div>
+    ${st.reorder?`<div class="reorder-bar"><span>גוררים את השורות לסדר החדש</span><button data-endsort>סיום</button></div>`:''}
+    <div class="list" id="catlist">${rows}${st.reorder?'':`<button class="add-line" data-add="${c.id}">${IC.plus}הוספה</button>`}</div>
   </div>`;
 }
 
@@ -875,7 +944,7 @@ const rteHTML=(id,html,ph)=>`<div class="rte"><div class="rte-bar" role="toolbar
 function bindRte(root,onChange){
   const body=root.querySelector('.rte-body'),bar=root.querySelector('.rte-bar');
   try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
-  const sync=()=>{bar.querySelectorAll('[data-cmd]').forEach(b=>{let on=false;try{on=document.queryCommandState(b.dataset.cmd)}catch(e){}b.setAttribute('aria-pressed',on)});body.classList.toggle('empty',!plain(body.innerHTML))};
+  const sync=()=>{bar.querySelectorAll('[data-cmd]').forEach(b=>{let on=false;try{on=document.queryCommandState(b.dataset.cmd)}catch(e){}b.setAttribute('aria-pressed',on)});body.classList.toggle('is-empty',!plain(body.innerHTML))};
   bar.addEventListener('mousedown',e=>e.preventDefault());
   bar.addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(!b)return;body.focus();document.execCommand(b.dataset.cmd,false,null);onChange(sanitize(body.innerHTML));sync()});
   body.addEventListener('input',()=>{onChange(sanitize(body.innerHTML));sync()});
@@ -914,7 +983,7 @@ const grow=el=>{if(!el)return;el.style.height='auto';el.style.height=el.scrollHe
 function builderView(){
   const d=st.draft,c=catOf(st.cat);
   return `<div class="screen builder" style="${vars(c.p)}">
-    <header class="b-top"><button class="back" id="bback">${IC.back}${c.name}</button><span class="mid">${st.id?'עריכת טופס':'טופס חדש'}</span><button class="save-pill" id="bsave">${IC.check}שמירה</button></header>
+    <header class="b-top"><button class="back" id="bback">${IC.back}${c.name}</button><span class="mid"></span><button class="save-pill" id="bsave">${IC.check}שמירה</button></header>
     <section class="b-cover">
       <span class="b-kick">${c.name}</span>
       <textarea class="b-title" id="bt" rows="1" placeholder="שם הטופס" aria-label="שם הטופס">${esc(d.t)}</textarea>
@@ -967,7 +1036,7 @@ function editor(q,i,n){
   const toggles=isSec?'':tg('r',q.r,'חובה')+(q.k==='t'?tg('long',q.long,'תשובה ארוכה'):q.k==='c'?tg('multi',q.multi,'כמה תשובות'):q.k==='grid'?tg('note',q.note,'הערה לכל שורה'):'');
   return `<div class="qc on ${isSec?'secc':''}" data-qi="${i}">
     <div class="ed-top"><button class="tbtn" data-type aria-label="סוג: ${lab}. שינוי">${IC[ic]}${lab}<span class="chev">${IC.down}</span></button><span class="sp"></span>
-      <span class="n">${isSec?'':'שאלה '+n}</span><button class="done" data-done aria-label="סיום עריכה">${IC.check}</button></div>
+      <span class="n">${isSec?'':'שאלה '+n}</span>${GRIP}</div>
     <textarea class="ed-t" data-f="t" rows="1" placeholder="${isSec?'שם הפרק':q.k==='s'?'למשל: חתימת ההורה':q.k==='grid'?'למשל: תפקוד בגן':'ניסוח השאלה'}" aria-label="${isSec?'שם הפרק':'ניסוח השאלה'}">${esc(q.t)}</textarea>
     ${isSec?`<input class="ed-sub" data-f="sub" value="${esc(q.sub||'')}" placeholder="שורת הסבר (לא חובה)" aria-label="הסבר לפרק">`:''}
     ${body}${condUI(q,i)}
@@ -981,8 +1050,8 @@ function outline(){
   return qs.map((q,i)=>{
     const isSec=q.k==='sec';isSec?s++:n++;
     if(q.id===st.draft.act)return editor(q,i,n);
-    if(isSec)return `<div class="sech" data-pick="${i}" role="button" tabindex="0"><small>פרק ${s}</small><h4 class="${q.t?'':'ph'}">${esc(q.t)||'פרק בלי שם'}</h4>${q.sub?`<p>${esc(q.sub)}</p>`:''}</div>`;
-    return `<div class="qc pv" data-pick="${i}" role="button" tabindex="0"><div class="qh"><span class="qn">${n}</span><h4 class="${q.t?'':'ph'}">${esc(q.t)||'שאלה בלי ניסוח'}${q.r?'<span class="star">*</span>':''}</h4></div>${mini(q)}</div>`;
+    if(isSec)return `<div class="sech" data-pick="${i}" role="button" tabindex="0"><span class="tx"><small>פרק ${s}</small><h4 class="${q.t?'':'ph'}">${esc(q.t)||'פרק בלי שם'}</h4>${q.sub?`<p>${esc(q.sub)}</p>`:''}</span>${GRIP}</div>`;
+    return `<div class="qc pv" data-pick="${i}" role="button" tabindex="0"><div class="qh"><span class="qn">${n}</span><h4 class="${q.t?'':'ph'}">${esc(q.t)||'שאלה בלי ניסוח'}${q.r?'<span class="star">*</span>':''}</h4>${GRIP}</div>${mini(q)}</div>`;
   }).join('');
 }
 
@@ -1001,8 +1070,9 @@ function bindBuilder(){
     const on=box.querySelector('.qc.on');if(on){on.scrollIntoView({block:'nearest',behavior:'smooth'});if(focus)(on.querySelector(focus)||on.querySelector('.ed-t')).focus({preventScroll:true})}};
   const open=(id,focus)=>{d.act=id;redraw(focus)};
   const insert=k=>{const q=newQ(k),i=idx();d.qs.splice(i>-1?i+1:d.qs.length,0,q);st.dirty=true;open(q.id,'.ed-t')};
-  const move=(i,dir)=>{const j=i+dir;if(j<0||j>=d.qs.length)return;[d.qs[i],d.qs[j]]=[d.qs[j],d.qs[i]];
-    d.qs.forEach((x,xi)=>{if(x.show){const si=d.qs.findIndex(y=>y.id===x.show.q);if(si<0||si>=xi)delete x.show}});redraw()};
+  sortable(box,'.qc,.sech',window,(f,t)=>{moveIn(d.qs,f,t);st.dirty=true;
+    d.qs.forEach((x,xi)=>{if(x.show){const si=d.qs.findIndex(y=>y.id===x.show.q);if(si<0||si>=xi)delete x.show}});const y=scrollY;box.innerHTML=outline();box.querySelectorAll('.ed-t').forEach(grow);scrollTo(0,y)});
+  document.querySelector('.builder').addEventListener('click',e=>{if(d.act&&!e.target.closest('.qc.on,.b-add,.b-top,[data-pick]')){d.act=null;redraw()}});
   const bt=document.getElementById('bt');grow(bt);
   bt.oninput=()=>{d.t=bt.value.replace(/\n/g,' ');st.dirty=true;grow(bt)};
   bt.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('bd').focus()}};
@@ -1023,10 +1093,10 @@ function bindBuilder(){
     else if(e.key==='Backspace'&&!t.value&&q[key].length>mn){e.preventDefault();q[key].splice(j,1);redraw(`[data-li="${key}"][data-j="${Math.max(0,j-1)}"]`)}
   });
   box.addEventListener('click',e=>{
+    if(e.target.closest('[data-grip]'))return;
     const pick=e.target.closest('[data-pick]');if(pick){open(d.qs[+pick.dataset.pick].id);return}
     const b=e.target.closest('button');if(!b)return;const c=b.closest('.qc.on');if(!c)return;
     const i=+c.dataset.qi,q=d.qs[i],ds=b.dataset;
-    if('done' in ds){d.act=null;redraw();return}
     st.dirty=true;
     if(ds.tg){q[ds.tg]=!q[ds.tg];b.setAttribute('aria-pressed',!!q[ds.tg]);if(ds.tg==='multi')redraw()}
     else if('type' in ds)typeSheet(q.k,k=>{if(k===q.k)return;q.k=k;fixType(q);redraw()});
@@ -1034,11 +1104,10 @@ function bindBuilder(){
     else if(ds.rm){q[ds.rm].splice(+ds.j,1);redraw()}
     else if('qmenu' in ds){
       const A=(a,l,ic,dis,cls='')=>`<button role="menuitem" data-act="${a}" class="${cls}" ${dis?'disabled':''}>${IC[ic]}${l}</button>`;
-      popMenu(b,A('up','הזזה למעלה','up',i===0)+A('down','הזזה למטה','down',i===d.qs.length-1)+A('dup','שכפול','dup')
+      popMenu(b,A('dup','שכפול','dup')
         +(q.k==='sec'?'':A('cond',q.show?'ביטול ההצגה המותנית':'הצגה לפי תשובה','branch',i===0&&!q.show))
         +'<div class="sep"></div>'+A('del','מחיקה','trash',false,'danger'),a=>{
-        if(a==='up'||a==='down')move(i,a==='up'?-1:1);
-        else if(a==='dup'){const cp=clone(q);cp.id=nid('q');d.qs.splice(i+1,0,cp);open(cp.id,'.ed-t')}
+        if(a==='dup'){const cp=clone(q);cp.id=nid('q');d.qs.splice(i+1,0,cp);open(cp.id,'.ed-t')}
         else if(a==='cond'){if(q.show)delete q.show;else q.show={q:'',v:''};redraw()}
         else if(a==='del'){const gone=d.qs.splice(i,1)[0];d.qs.filter(x=>x.show&&x.show.q===gone.id).forEach(x=>delete x.show);d.act=null;redraw();
           toast(gone.k==='sec'?'הפרק נמחק':'השאלה נמחקה',{label:'ביטול',run:()=>{d.qs.splice(i,0,gone);open(gone.id)}})}
@@ -1082,7 +1151,7 @@ function popMenu(btn,html,onAct){
 function openMenu(btn,id){
   const L=locate(id);if(!L)return;const f=L.f,k=kindOf(f),n=FORMS[L.cat].length;
   const A=(act,label,ic,cls='',dis=false)=>`<button role="menuitem" data-act="${act}" class="${cls}" ${dis?'disabled':''}>${IC[ic]}${label}</button>`;
-  const mv='<div class="sep"></div>'+A('up','הזזה למעלה','up','',L.i===0)+A('down','הזזה למטה','down','',L.i===n-1);
+  const mv='<div class="sep"></div>'+A('sort','סידור בגרירה','grip','',n<2);
   const html=k==='form'?A('fill','מילוי כאן','pen')+A('blank','טופס ריק להדפסה','print')+A('copy','העתקת קישור','copy')+mv+'<div class="sep"></div>'+A('edit','עריכת הטופס','edit')+A('del','מחיקה','trash','danger')
     :k==='link'?A('open','פתיחה','open')+A('copy','העתקת קישור','copy')+mv+'<div class="sep"></div>'+A('edit','עריכה','edit')+A('del','מחיקה','trash','danger')
     :A('edit','שינוי שם','edit')+mv+'<div class="sep"></div>'+A('del','מחיקת הכותרת','trash','danger');
@@ -1090,9 +1159,7 @@ function openMenu(btn,id){
 }
 async function act(a,id){
   const L=locate(id);if(!L)return;const f=L.f;
-  if(a==='up'||a==='down'){const arr=FORMS[L.cat],j=L.i+(a==='up'?-1:1);if(j<0||j>=arr.length)return;[arr[L.i],arr[j]]=[arr[j],arr[L.i]];save();
-    const y=document.querySelector('.list')?.scrollTop;render();const lst=document.querySelector('.list');if(lst&&y!=null)lst.scrollTop=y;
-    const el=document.querySelector(`[data-menu="${id}"]`)?.closest('.item,.group');if(el){el.classList.add('moved');el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+  if(a==='sort'){st.reorder=true;render()}
   else if(a==='fill')go('fill',{id});
   else if(a==='open')openUrl(f.u);
   else if(a==='copy'){try{await navigator.clipboard.writeText(shareUrl(f));toast('הקישור הועתק')}catch(e){toast('לא הצלחנו להעתיק')}}
@@ -1118,8 +1185,12 @@ function addSheet(cid){
     <button class="opt" data-k="form"><span class="dot">${IC.doc}</span><span><b>טופס דיגיטלי</b><small>שאלות, פרקים, סולמות וחתימה</small></span></button>
     <button class="opt" data-k="link"><span class="dot">${IC.link}</span><span><b>קישור</b><small>מסמך, גיליון או טופס חיצוני</small></span></button>
     <button class="opt" data-k="div"><span class="dot">${IC.heading}</span><span><b>כותרת ביניים</b><small>מחלקת את הרשימה לקבוצות</small></span></button>`,vars(c.p));
-  sh.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
-    if(k==='form')go('builder',{id:null,cat:cid,draft:{t:'',desc:'',qs:[]},dirty:false});else if(k==='link')linkSheet(cid);else divSheet(cid)};
+  sh.onclick=e=>{const b=e.target.closest('[data-k]');if(b)addKind(cid,b.dataset.k)};
+}
+function addKind(cid,k){if(k==='form')go('builder',{id:null,cat:cid,draft:{t:'',desc:'',qs:[],act:null},dirty:false});else if(k==='link')linkSheet(cid);else divSheet(cid)}
+function addMenu(btn,cid){
+  const B=(k,ic,l,h)=>`<button role="menuitem" class="two" data-act="${k}">${IC[ic]}<span class="mi">${l}<span class="mi-sub">${h}</span></span></button>`;
+  popMenu(btn,B('form','doc','טופס דיגיטלי','שאלות, פרקים וחתימה')+B('link','link','קישור','מסמך או טופס חיצוני')+B('div','heading','כותרת ביניים','מחלקת את הרשימה'),k=>addKind(cid,k));
 }
 function linkSheet(cid,f){
   const c=catOf(cid);
@@ -1303,12 +1374,15 @@ function render(){
   }
   if(v==='fill'&&document.getElementById('fill'))bindFill();
   if(v==='builder')bindBuilder();
+  if(v==='cat'&&st.reorder){const L=document.getElementById('catlist');sortable(L,'.item,.group',L,(f,t)=>{const y=L.scrollTop;moveIn(FORMS[st.cat],f,t);save();render();const L2=document.getElementById('catlist');L2.scrollTop=y;L2.children[t]?.classList.add('moved')})}
   document.querySelector('.list')?.addEventListener('scroll',closeMenu,{passive:true});
 }
 document.addEventListener('click',e=>{
-  if(menuEl&&!e.target.closest('.menu')&&!e.target.closest('[data-menu]')&&!e.target.closest('[data-qmenu]'))closeMenu();
+  if(menuEl&&!e.target.closest('.menu')&&!e.target.closest('[aria-haspopup]'))closeMenu();
   const t=e.target.closest('button');if(!t||t.closest('.menu')||t.closest('.sheet')||t.closest('#qs')||t.closest('.b-add')||t.closest('#fill')||t.closest('.rte'))return;const d=t.dataset;
   if(d.menu)openMenu(t,d.menu);
+  else if(d.addmenu)addMenu(t,d.addmenu);
+  else if('endsort' in d){st.reorder=false;render();toast('הסדר נשמר')}
   else if(d.go)go(d.go);
   else if(d.cat)go('cat',{cat:d.cat});
   else if(d.add)addSheet(d.add);
