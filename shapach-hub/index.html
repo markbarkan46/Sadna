@@ -7,7 +7,7 @@
 <title>מרחב דיגיטלי · שפ״ח שדרות</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --canvas:#F5F6F8; --ink:#1F2A3C; --ink-2:#4A5568; --muted:#7A8496; --hair:#E4E7EC; --white:#fff;
@@ -277,11 +277,11 @@ svg{display:block;flex:none}
 .rte-body.empty::before{content:attr(data-ph);color:#9AA3AF;pointer-events:none;position:absolute}
 
 /* ---------- home title: Frank Ruhl, words rise out of a mask, a warm swash draws under the service name ---------- */
-.brand{position:relative;margin:2px 0 0;font-family:'Frank Ruhl Libre',var(--ui);font-weight:900;font-size:clamp(27px,7.6vw,34px);line-height:1.12;letter-spacing:-.005em;color:var(--ink)}
+.brand{position:relative;margin:4px 0 0;font-family:'Gveret Levin',var(--display);font-weight:400;font-size:clamp(24px,7.3vw,36px);line-height:1.2;letter-spacing:0;color:var(--ink);white-space:nowrap}
 .brand .w{display:inline-block;clip-path:inset(-.4em -.3em -.18em -.3em)}
 .brand .w>span{display:inline-block;animation:wordUp .9s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:calc(var(--k)*110ms)}
-.brand .org2{position:relative;font-weight:500;color:#4555A8;font-size:.8em}
-.brand .dash{color:#B9C0CC;font-weight:500;font-size:.8em;margin:0 .28em}
+.brand .org2{position:relative;color:#4555A8}
+.brand .dash{color:#B9C0CC;margin:0 .22em}
 .brand .swash{position:absolute;left:-2%;right:-2%;bottom:-.34em;width:104%;height:.5em;overflow:visible;pointer-events:none}
 .brand .swash path{fill:none;stroke:#F2B880;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.6,0,.3,1) .75s forwards}
 .brand .spark{position:absolute;top:-.36em;left:-.42em;width:.62em;height:.62em;overflow:visible;color:#E2A04F}
@@ -429,6 +429,7 @@ svg{display:block;flex:none}
 .tbtn .chev svg{width:14px;height:14px}
 .group{padding:4px 0 4px 0;border-radius:12px}
 .orow.add .mk.num{opacity:.4}
+.brand{flex:1;padding-bottom:6px}
 </style>
 </head>
 <body>
@@ -678,6 +679,7 @@ let FORMS=(()=>{
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(FORMS))}catch(e){}};
 
 /* ---- helpers ---- */
+function openUrl(u){const x=document.createElement('a');x.href=u;x.target='_blank';x.rel='noopener';document.body.append(x);x.click();x.remove()}
 const st={view:'home',cat:null,id:null,q:'',filter:null,draft:null,dirty:false};
 const app=document.getElementById('app');
 const catOf=id=>CATS.find(c=>c.id===id);
@@ -769,7 +771,7 @@ function saveContact(p){download(vcfFile(p),`${p.n}.vcf`);toast('כרטיס אי
 async function sendContact(p){
   const f=vcfFile(p);
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:p.n})}catch(e){}return}
-  window.open('https://wa.me/?text='+encodeURIComponent(`${p.n}\n${p.p}\n${p.ph}`),'_blank','noopener');
+  openUrl('https://wa.me/?text='+encodeURIComponent(`${p.n}\n${p.p}\n${p.ph}`));
 }
 
 /* =====================================================================
@@ -1045,7 +1047,9 @@ function bindBuilder(){
   });
   document.getElementById('addq').onclick=()=>typeSheet(null,insert);
   document.getElementById('adds').onclick=()=>insert('sec');
-  document.getElementById('bback').onclick=()=>{if(st.dirty&&!confirm('לצאת בלי לשמור את השינויים?'))return;go('cat',{cat:st.cat})};
+  document.getElementById('bback').onclick=()=>{if(!st.dirty){go('cat',{cat:st.cat});return}
+    const sh=sheet(`<h2>לצאת בלי לשמור?</h2><p class="sub">השינויים בטופס לא יישמרו</p><div class="row2"><button class="btn ghost" id="stay">להישאר</button><button class="btn" id="leave" style="background:var(--danger)">יציאה</button></div>`);
+    sh.querySelector('#stay').onclick=closeSheet;sh.querySelector('#leave').onclick=()=>{st.dirty=false;go('cat',{cat:st.cat})}};
   document.getElementById('bsave').onclick=()=>{
     if(!d.t.trim()){toast('חסר שם לטופס');bt.focus();bt.scrollIntoView({block:'center'});return}
     const bad=d.qs.find(q=>!q.t.trim());if(bad){toast(bad.k==='sec'?'לפרק חסר שם':'יש שאלה בלי ניסוח');open(bad.id,'.ed-t');return}
@@ -1090,7 +1094,7 @@ async function act(a,id){
     const y=document.querySelector('.list')?.scrollTop;render();const lst=document.querySelector('.list');if(lst&&y!=null)lst.scrollTop=y;
     const el=document.querySelector(`[data-menu="${id}"]`)?.closest('.item,.group');if(el){el.classList.add('moved');el.scrollIntoView({block:'nearest',behavior:'smooth'})}}
   else if(a==='fill')go('fill',{id});
-  else if(a==='open')window.open(f.u,'_blank','noopener');
+  else if(a==='open')openUrl(f.u);
   else if(a==='copy'){try{await navigator.clipboard.writeText(shareUrl(f));toast('הקישור הועתק')}catch(e){toast('לא הצלחנו להעתיק')}}
   else if(a==='blank'){toast('מכינים מסמך…');try{sendSheet(await makePdf(f,null,{blank:true}),f,true)}catch(e){console.error(e);toast('לא הצלחנו להכין את המסמך')}}
   else if(a==='edit'){const k=kindOf(f);if(k==='form')go('builder',{id,cat:L.cat,draft:{t:f.t,desc:f.desc||'',qs:clone(f.qs)},dirty:false});else if(k==='link')linkSheet(L.cat,f);else divSheet(L.cat,f)}
@@ -1141,7 +1145,11 @@ function divSheet(cid,f){
     if(f)f.d=t;else FORMS[cid].push({id:nid(),d:t});save();closeSheet();render();toast('נשמר')};
 }
 const fileName=(f,blank)=>`${f.t.replace(/[\\/:*?"<>|]/g,'').slice(0,60)}${blank?' - להדפסה':''}.pdf`;
-function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},1500)}
+/* inside a hosted preview, files go through the host's save prompt */
+let DL=null;(async()=>{try{if(window.claude&&typeof claude.use==='function')DL=await claude.use('downloads')}catch(e){}})();
+function download(blob,name){
+  if(DL){DL.save({filename:name,data:blob}).catch(e=>{const c=e&&e.code;if(c==='rejected_extension')toast('בתצוגה הזו אי אפשר לשמור קובץ מהסוג הזה');else if(c!=='declined')toast('לא הצלחנו לשמור את הקובץ')});return}
+const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},1500)}
 /* same flow as the original app: the finished document opens a small "send" window */
 function sendSheet(blob,f,blank){
   const name=fileName(f,blank),file=new File([blob],name,{type:'application/pdf'});
@@ -1154,7 +1162,7 @@ function sendSheet(blob,f,blank){
   sh.querySelector('.peek').onclick=()=>window.open(URL.createObjectURL(blob),'_blank');
   sh.querySelector('#dshare').onclick=async()=>{
     if(canShare){try{await navigator.share({files:[file],title:f.t});closeSheet()}catch(e){}return}
-    download(blob,name);toast('המסמך ירד. מצרפים אותו לשיחה שנפתחה');window.open('https://wa.me/?text='+encodeURIComponent(f.t),'_blank','noopener')};
+    download(blob,name);toast('המסמך ירד. מצרפים אותו לשיחה שנפתחה');openUrl('https://wa.me/?text='+encodeURIComponent(f.t))};
   sh.querySelector('#ddl').onclick=()=>{download(blob,name);closeSheet()};
 }
 
@@ -1304,7 +1312,7 @@ document.addEventListener('click',e=>{
   else if(d.go)go(d.go);
   else if(d.cat)go('cat',{cat:d.cat});
   else if(d.add)addSheet(d.add);
-  else if(d.open){const L=locate(d.open);if(!L)return;if(L.f.qs)go('fill',{id:d.open});else window.open(L.f.u,'_blank','noopener')}
+  else if(d.open){const L=locate(d.open);if(!L)return;if(L.f.qs)go('fill',{id:d.open});else openUrl(L.f.u)}
   else if(d.filter!==undefined){st.filter=d.filter||null;render()}
   else if(d.vcf)saveContact(PEOPLE[+d.vcf]);
   else if(d.wacard)sendContact(PEOPLE[+d.wacard]);
