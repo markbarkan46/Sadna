@@ -547,6 +547,68 @@ svg{display:block;flex:none}
   .strip .art{width:84px}
 }
 @media(min-width:700px) and (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{aspect-ratio:2/1}}
+
+/* ---------- desktop type & proportions (≥1024px only; phones keep their own scale) ---------- */
+@media(min-width:1024px){
+  body{font-size:16px}
+  .screen{padding-top:36px;padding-bottom:48px}
+  .screen.fit{height:auto;min-height:100dvh;overflow:visible}
+  .screen.fit .list{overflow:visible;flex:none}
+  .brand{font-size:44px}
+  .back{font-size:16px;height:44px}.back svg{width:22px;height:22px}
+  .add-txt{font-size:16px}
+  .searchbox{height:54px;margin-top:22px;padding:0 20px 0 8px;border-radius:18px}
+  .searchbox input{font-size:17px}.searchbox svg{width:20px;height:20px}
+  .grid{gap:24px;margin-top:26px}
+  .card{padding:24px 26px;border-radius:28px}
+  .card h2{font-size:24px;line-height:1.2}
+  .card .n{font-size:15px;margin-top:4px}
+  .card{aspect-ratio:16/11}
+  .art{width:50%;max-width:180px;left:12px;bottom:6px}
+  .strip{min-height:124px;margin-top:10px;padding:20px 28px 20px 20px;border-radius:26px}
+  .strip h1{font-size:34px}.strip p{font-size:15.5px;margin-top:4px}
+  .strip .art{width:96px}
+  .list{margin-top:22px}
+  #catlist:not(.one),#res{gap:14px}
+  .group{font-size:17px;margin:14px 6px 2px}
+  .item{min-height:78px;padding:14px 12px 14px 20px;border-radius:22px;gap:12px}
+  .item h3{font-size:17px}.item small{font-size:14px;margin-top:2px}
+  .send{width:48px;height:44px}.send svg{width:21px;height:21px}
+  .kebab{width:40px;height:44px}
+  .label{font-size:16px}
+  .menu{min-width:220px}.menu button,.menu a{height:46px;font-size:15.5px}
+  .chip{height:40px;font-size:15px;padding:0 18px}
+  .legend{font-size:13.5px}
+  .person small{font-size:14px}
+  /* centred dialogs instead of bottom sheets */
+  .sheet{left:50%;right:auto;bottom:50%;width:min(540px,calc(100vw - 48px));margin:0;transform:translate(-50%,50%);border-radius:26px;padding:24px 28px 26px;max-height:84dvh;animation:dlgIn .26s var(--ease)}
+  .sheet .grab{display:none}
+  .sheet h2{font-size:24px}.sheet .sub{font-size:15px}
+  @keyframes dlgIn{from{opacity:0;transform:translate(-50%,calc(50% + 18px)) scale(.98)}}
+  /* reading and writing screens stay a comfortable column */
+  .fillscr,.builder{max-width:860px}
+  .paper{padding:40px 48px 36px;border-radius:30px}
+  .paper h1{font-size:34px}
+  .lead{font-size:16.5px}
+  .q{margin-top:22px}.q label,.q .lab{font-size:16px}
+  .cta{max-width:420px;margin-inline:auto;height:58px}
+  .chap-h h2{font-size:22px}
+  .b-add{max-width:860px;padding-inline:clamp(24px,4vw,48px)}
+  .b-cover{padding:28px 32px 20px}
+  .b-title{font-size:30px}
+  .qc{padding:18px 22px}.qh h4{font-size:17px}.qn{font-size:16px}
+  .sech h4{font-size:23px}
+  .ed-t{font-size:17.5px}
+}
+@media(min-width:1024px) and (hover:hover){
+  .card{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(31,42,60,.35)}
+  .item{transition:box-shadow .2s,transform .2s var(--ease)}
+  .item:hover{box-shadow:var(--pop);transform:translateY(-1px)}
+  .qc.pv:hover{box-shadow:var(--pop)}
+  .send:hover{background:#D3EEDD}.kebab:hover,.add-txt:hover,.back:hover{color:var(--ink)}
+  .add-txt:hover svg{transform:rotate(90deg)}
+}
 </style>
 </head>
 <body>
@@ -954,7 +1016,7 @@ function fieldHTML(q){
 function fillView(){
   const L=locate(st.id);if(!L)return home();const f=L.f,c=catOf(L.cat),ch=chapters(f.qs),named=ch.filter(x=>x.sec);
   const rail=named.length>1?`<nav class="rail" aria-label="פרקי הטופס">${ch.map((x,i)=>x.sec?`<button type="button" data-jump="ch${i}"><span>${esc(x.sec.t)}</span><i class="meter"><i></i></i></button>`:'').join('')}</nav>`:'';
-  return `<div class="screen">
+  return `<div class="screen fillscr">
     <header class="top"><button class="back" data-cat="${c.id}">${IC.back}${c.name}</button></header>
     <div class="progress" aria-hidden="true"><i id="prog"></i></div>${rail}
     <article class="paper" style="${vars(c.p)}">
@@ -1461,7 +1523,7 @@ function render(){
   }
   if(v==='fill'&&document.getElementById('fill'))bindFill();
   if(v==='builder')bindBuilder();
-  if(v==='cat'&&st.reorder){const L=document.getElementById('catlist');sortable(L,'.item,.group',L,(f,t)=>{const y=L.scrollTop;moveIn(FORMS[st.cat],f,t);save();render();const L2=document.getElementById('catlist');L2.scrollTop=y;L2.children[t]?.classList.add('moved')})}
+  if(v==='cat'&&st.reorder){const L=document.getElementById('catlist');sortable(L,'.item,.group',L.scrollHeight>L.clientHeight+4?L:window,(f,t)=>{const y=L.scrollTop;moveIn(FORMS[st.cat],f,t);save();render();const L2=document.getElementById('catlist');L2.scrollTop=y;L2.children[t]?.classList.add('moved')})}
   document.querySelector('.list')?.addEventListener('scroll',closeMenu,{passive:true});
 }
 document.addEventListener('click',e=>{
