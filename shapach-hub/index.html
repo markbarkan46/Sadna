@@ -283,7 +283,7 @@ svg{display:block;flex:none}
 .brand .w>span{display:inline-block;animation:wordUp .9s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:calc(var(--k)*110ms)}
 .brand .org2{position:relative;color:#4555A8}
 .brand .dash{color:#B9C0CC;margin:0 .22em}
-.brand .swash{position:absolute;left:-2%;right:-2%;bottom:-.34em;width:104%;height:.5em;overflow:visible;pointer-events:none}
+.brand .swash{position:absolute;left:-3%;bottom:-.3em;width:106%;height:.5em;overflow:visible;pointer-events:none}
 .brand .swash path{fill:none;stroke:#F2B880;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1s cubic-bezier(.6,0,.3,1) .75s forwards}
 .brand .spark{position:absolute;top:-.36em;left:-.42em;width:.62em;height:.62em;overflow:visible;color:#E2A04F}
 .brand .spark path{fill:currentColor;transform-box:fill-box;transform-origin:center;animation:twinkle 4.8s ease-in-out 1.6s infinite backwards}
@@ -462,6 +462,71 @@ svg{display:block;flex:none}
 .reorder-bar{flex:none;display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 10px 10px 14px;border-radius:18px;background:var(--ink);color:#fff;font-size:14px}
 .reorder-bar span{flex:1}
 .reorder-bar button{height:38px;padding:0 16px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600;font-size:14px}
+/* ---------- motion v3: each drawing has its own small story ---------- */
+.art g[style]{transform-box:view-box;transform-origin:var(--ox) var(--oy)}
+.art .w1 .ln{animation:draw .75s cubic-bezier(.55,0,.35,1) forwards,w1 8s linear infinite;animation-delay:calc(250ms + var(--i,0)*90ms + var(--j,0)*150ms),calc(3s + var(--i,0)*150ms)}
+@keyframes w1{0%,49%{stroke-dashoffset:0;opacity:1}52%{stroke-dashoffset:0;opacity:0}53%,57%{stroke-dashoffset:1;opacity:1}66%,100%{stroke-dashoffset:0;opacity:1}}
+.art .w2 .ln{animation:draw .75s cubic-bezier(.55,0,.35,1) forwards,w2 8s linear infinite;animation-delay:calc(250ms + var(--i,0)*90ms + var(--j,0)*150ms),calc(3s + var(--i,0)*150ms)}
+@keyframes w2{0%,59.5%{stroke-dashoffset:0;opacity:1}62.5%{stroke-dashoffset:0;opacity:0}63.5%,67.5%{stroke-dashoffset:1;opacity:1}75.5%,100%{stroke-dashoffset:0;opacity:1}}
+.art .w3 .ln{animation:draw .75s cubic-bezier(.55,0,.35,1) forwards,w3 8s linear infinite;animation-delay:calc(250ms + var(--i,0)*90ms + var(--j,0)*150ms),calc(3s + var(--i,0)*150ms)}
+@keyframes w3{0%,69%{stroke-dashoffset:0;opacity:1}72%{stroke-dashoffset:0;opacity:0}73%,77%{stroke-dashoffset:1;opacity:1}82%,100%{stroke-dashoffset:0;opacity:1}}
+.art .w4 .ln{animation:draw .75s cubic-bezier(.55,0,.35,1) forwards,w4 8s linear infinite;animation-delay:calc(250ms + var(--i,0)*90ms + var(--j,0)*150ms),calc(3s + var(--i,0)*150ms)}
+@keyframes w4{0%,76%{stroke-dashoffset:0;opacity:1}79%{stroke-dashoffset:0;opacity:0}80%,84%{stroke-dashoffset:1;opacity:1}91%,100%{stroke-dashoffset:0;opacity:1}}
+.art .pencil{transform:translate(78px,58px);animation:pencil 8s cubic-bezier(.45,.05,.55,.95) infinite;animation-delay:calc(3s + var(--i,0)*150ms)}
+@keyframes pencil{0%,50%{transform:translate(78px,58px) rotate(0)}56%{transform:translate(36px,45px) rotate(-8deg);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}57%{transform:translate(36px,46px) rotate(0);animation-timing-function:linear}66%{transform:translate(58px,46px);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}67.5%{transform:translate(36px,56px);animation-timing-function:linear}75.5%{transform:translate(64px,56px);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}77%{transform:translate(36px,66px);animation-timing-function:linear}82%{transform:translate(50px,66px);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}84%{transform:translate(54px,74px);animation-timing-function:linear}87%{transform:translate(59px,79px);animation-timing-function:linear}91%{transform:translate(69px,68px);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}93%{transform:translate(70px,62px) rotate(6deg)}98%,100%{transform:translate(78px,58px) rotate(0)}}
+.art .lean{animation:lean 6s cubic-bezier(.45,.05,.55,.95) infinite;animation-delay:calc(1.8s + var(--i,0)*90ms)}
+@keyframes lean{0%,100%{transform:rotate(0)}36%,50%{transform:rotate(var(--a))}}
+.art .pop{opacity:0;animation:pop 6s ease-out infinite;animation-delay:calc(1.8s + var(--i,0)*90ms)}
+@keyframes pop{0%,34%{opacity:0;transform:scale(.2)}41%{opacity:1;transform:scale(1.3)}47%{transform:scale(.95)}52%{opacity:1;transform:translateY(-1px) scale(1)}78%,100%{opacity:0;transform:translateY(-11px) scale(.8)}}
+.art .beat{animation:beat 1.9s ease-in-out infinite;animation-delay:calc(1.6s + var(--i,0)*90ms)}
+@keyframes beat{0%{transform:scale(1)}10%{transform:scale(1.16)}20%{transform:scale(.97)}30%{transform:scale(1.09)}44%,100%{transform:scale(1)}}
+.art .glow.hglow{transform-origin:50px 63px;animation:hglow 1.9s ease-out infinite;animation-delay:calc(1.6s + var(--i,0)*90ms)}
+@keyframes hglow{0%{opacity:.12;transform:scale(.75)}12%{opacity:.7;transform:scale(1.02)}55%,100%{opacity:.06;transform:scale(1.3)}}
+.art .puff{opacity:0;animation:puff 4.5s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes puff{0%{opacity:0;transform:translate(0,3px) scale(.3)}16%{opacity:.95}60%{opacity:.6}100%{opacity:0;transform:translate(-8px,-17px) scale(1.8)}}
+.art .puff .ln{stroke-width:1.8}
+.art .faint .ln{opacity:.32}
+.art .trace .ln{stroke-dasharray:.3 1.4;stroke-dashoffset:.3;stroke-width:2.9;animation:trace 2.4s cubic-bezier(.3,0,.7,1) infinite;animation-delay:calc(1.6s + var(--i,0)*90ms)}
+@keyframes trace{from{stroke-dashoffset:.3}to{stroke-dashoffset:-1}}
+.art .scan{animation:scan 4.8s cubic-bezier(.45,.05,.55,.95) infinite;animation-delay:calc(1.4s + var(--i,0)*90ms)}
+@keyframes scan{0%,100%{transform:translate(-13px,2px) rotate(-7deg)}50%{transform:translate(12px,-1px) rotate(6deg)}}
+.art .glow.lamp{transform-origin:50px 42px;opacity:.8;animation:lamp 2.2s ease-in-out infinite;fill:#FBE3A6}
+@keyframes lamp{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.3)}}
+.art .gull{animation:gull 15s linear infinite;animation-delay:var(--d,0s)}
+@keyframes gull{0%{transform:translate(96px,var(--y));opacity:0}8%,86%{opacity:1}100%{transform:translate(-8px,calc(var(--y) - 7px));opacity:0}}
+.art .flap{animation:flap .7s ease-in-out infinite;animation-delay:var(--fd,0s)}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.45)}}
+.art .gull .ln{stroke-width:1.7}
+.art .wave1{animation:wave1 3.6s linear infinite}@keyframes wave1{to{transform:translateX(-34px)}}
+.art .wave2{transform:translateX(-28px);animation:wave2 5s linear infinite}@keyframes wave2{to{transform:translateX(0)}}
+.art .wave2 .ln{opacity:.7}
+.art .orb{animation:orb 10.8s linear infinite;animation-delay:var(--d,0s)}
+@keyframes orb{0.00%{transform:translate(0.00px,4.00px) scale(1.000);opacity:1.00}8.33%{transform:translate(-12.00px,3.46px) scale(0.987);opacity:0.97}16.67%{transform:translate(-20.78px,2.00px) scale(0.950);opacity:0.88}25.00%{transform:translate(-24.00px,0.00px) scale(0.900);opacity:0.75}33.33%{transform:translate(-20.78px,-2.00px) scale(0.850);opacity:0.62}41.67%{transform:translate(-12.00px,-3.46px) scale(0.813);opacity:0.53}50.00%{transform:translate(-0.00px,-4.00px) scale(0.800);opacity:0.50}58.33%{transform:translate(12.00px,-3.46px) scale(0.813);opacity:0.53}66.67%{transform:translate(20.78px,-2.00px) scale(0.850);opacity:0.62}75.00%{transform:translate(24.00px,-0.00px) scale(0.900);opacity:0.75}83.33%{transform:translate(20.78px,2.00px) scale(0.950);opacity:0.88}91.67%{transform:translate(12.00px,3.46px) scale(0.987);opacity:0.97}100.00%{transform:translate(0.00px,4.00px) scale(1.000);opacity:1.00}}
+.art .gust{animation:gust 7s cubic-bezier(.45,.05,.55,.95) infinite;animation-delay:calc(2s + var(--d,0s))}
+@keyframes gust{0%,100%{transform:rotate(0)}7%{transform:rotate(var(--a))}16%{transform:rotate(calc(var(--a) * -.6))}25%{transform:rotate(calc(var(--a) * .35))}34%{transform:rotate(calc(var(--a) * -.18))}43%{transform:rotate(calc(var(--a) * .08))}52%{transform:rotate(0)}68%{transform:rotate(calc(var(--a) * .12))}84%{transform:rotate(calc(var(--a) * -.1))}}
+.art .fall{opacity:0;animation:fall 7s ease-in-out infinite;animation-delay:2s}
+@keyframes fall{0%,5%{opacity:0;transform:translate(62px,30px) rotate(0)}10%{opacity:1}28%{transform:translate(73px,42px) rotate(130deg)}46%{transform:translate(66px,54px) rotate(30deg)}64%{opacity:1;transform:translate(76px,66px) rotate(170deg)}78%,100%{opacity:0;transform:translate(72px,74px) rotate(90deg)}}
+.art .fall .ln{stroke-width:1.8}
+.art .dot .ln{stroke-width:3.6}
+.art .dot{animation:dot 1.3s ease-in-out infinite;animation-delay:calc(1.8s + var(--d,0s))}
+@keyframes dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3.5px)}}
+.art .reply{animation:reply 6s cubic-bezier(.45,.05,.55,.95) infinite;animation-delay:2s}
+@keyframes reply{0%,40%{transform:scale(1)}45%{transform:scale(.9)}52%{transform:scale(1.07)}58%,100%{transform:scale(1)}}
+.art .r1 .ln{animation:draw .75s cubic-bezier(.55,0,.35,1) forwards,r1 6s linear infinite;animation-delay:calc(250ms + var(--i,0)*90ms + var(--j,0)*150ms),2s}
+@keyframes r1{0%,30%{stroke-dashoffset:0;opacity:1}36%{stroke-dashoffset:0;opacity:0}37%,52%{stroke-dashoffset:1;opacity:1}62%,100%{stroke-dashoffset:0;opacity:1}}
+.art .r2 .ln{animation:draw .75s cubic-bezier(.55,0,.35,1) forwards,r2 6s linear infinite;animation-delay:calc(250ms + var(--i,0)*90ms + var(--j,0)*150ms),2s}
+@keyframes r2{0%,30%{stroke-dashoffset:0;opacity:1}36%{stroke-dashoffset:0;opacity:0}37%,63%{stroke-dashoffset:1;opacity:1}70%,100%{stroke-dashoffset:0;opacity:1}}
+@media(prefers-reduced-motion:reduce){.art .pop,.art .puff,.art .fall,.art .trace .ln{opacity:0}.art .pencil{transform:translate(78px,58px)}}
+.brand .org2{display:inline-block}
+.searchbox{height:42px;margin-top:12px;padding:0 6px 0 14px;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(31,42,60,.06),0 6px 18px -10px rgba(31,42,60,.25)}
+.searchbox svg{color:var(--muted);width:17px;height:17px}
+.searchbox input{color:var(--ink);font-size:15.5px}
+.searchbox input::placeholder{color:#9AA3AF}
+.searchbox .clear{width:30px;height:30px;background:#F1F3F6;color:var(--muted)}
+.searchbox:focus-within{box-shadow:0 0 0 2px var(--s1,#86B0D6),0 6px 18px -10px rgba(31,42,60,.25)}
+.add-txt{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 4px;font-weight:600;font-size:15.5px;color:var(--ink)}
+.add-txt svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.add-txt[aria-expanded=true] svg{transform:rotate(45deg)}
 </style>
 </head>
 <body>
@@ -491,53 +556,55 @@ const FACE_R='M86 16 C75 17 66 22 64 31 C63 35 63 37 61 39 L55 47 L61 49 C59 52 
 /* composed drawings: strokes keep one running order (--j) across moving groups.
    a group is {c:class, o:'x y' pivot, s:'extra style', d:[...]}, a {glow} is a soft filled shape that is not drawn */
 function D(spec){let j=0;const run=xs=>xs.map(x=>typeof x==='string'?`<path class="ln" pathLength="1" style="--j:${j++}" d="${x}"/>`
+  :x.raw?x.raw
   :x.glow?`<g class="glowwrap" style="${x.s||''}"><path class="glow ${x.c||''}" d="${x.glow}"/></g>`
-  :`<g class="${x.c}" style="--ox:${x.o.split(' ')[0]}px;--oy:${x.o.split(' ')[1]}px;${x.s||''}">${run(x.d)}</g>`).join('');return run(spec)}
+  :`<g class="${x.c}" style="--ox:${x.o.split(' ')[0]}px;--oy:${x.o.split(' ')[1]}px;${x.s||''}" ${x.attr||''}>${run(x.d)}</g>`).join('');return run(spec)}
 const STAR=(cx,cy,R,r)=>'M'+Array.from({length:10},(_,k)=>{const a=(-90+k*36)*Math.PI/180,q=k%2?r:R;return `${(cx+q*Math.cos(a)).toFixed(1)} ${(cy+q*Math.sin(a)).toFixed(1)}`}).join(' L')+' Z';
 const ART={
-  /* כללי: clipboard with a tick */
-  sheets:D([{c:'sw',o:'50 90',s:'--a:2deg;--t:5.2s',d:['M30 30 H70 A4 4 0 0 1 74 34 V86 A4 4 0 0 1 70 90 H30 A4 4 0 0 1 26 86 V34 A4 4 0 0 1 30 30 Z','M42 30 V26 A4 4 0 0 1 46 22 H54 A4 4 0 0 1 58 26 V30',
-    {c:'redraw',o:'0 0',s:'--d:0s',d:['M36 46 H58']},{c:'redraw',o:'0 0',s:'--d:.25s',d:['M36 56 H64']},{c:'redraw',o:'0 0',s:'--d:.5s',d:['M36 66 H50']},{c:'redraw',o:'0 0',s:'--d:.9s',d:['M54 74 L59 79 L69 68']}]}]),
-  /* טיפול: two faces, the vase between them */
-  bond:D([{c:'sw',o:'27 88',s:'--a:2.6deg;--t:4.4s',d:[FACE]},{c:'sw',o:'73 88',s:'--a:-2.6deg;--t:4.4s',d:[FACE_R]},
-    {c:'pulse',o:'50 30',s:'--d:.4s',d:['M50 33 C47.5 31 46.5 29.5 47.5 28.3 C48.4 27.3 49.6 27.8 50 28.8 C50.4 27.8 51.6 27.3 52.5 28.3 C53.5 29.5 52.5 31 50 33 Z']}]),
-  /* הבית להורות: a house with a heart */
+  /* כללי: a pencil fills the clipboard line by line, then ticks it */
+  sheets:D([{c:'sw',o:'50 90',s:'--a:1.2deg;--t:6s',d:['M30 30 H70 A4 4 0 0 1 74 34 V86 A4 4 0 0 1 70 90 H30 A4 4 0 0 1 26 86 V34 A4 4 0 0 1 30 30 Z','M42 30 V26 A4 4 0 0 1 46 22 H54 A4 4 0 0 1 58 26 V30',
+    {c:'w1',o:'0 0',d:['M36 46 H58']},{c:'w2',o:'0 0',d:['M36 56 H64']},{c:'w3',o:'0 0',d:['M36 66 H50']},{c:'w4',o:'0 0',d:['M54 74 L59 79 L69 68']},
+    {c:'pencil',o:'0 0',d:['M0 0 L2 -7 L15 -20 L20 -15 L7 -2 Z','M2 -7 L7 -2','M13 -18 L18 -13']}]}]),
+  /* טיפול: two faces lean in; a small heart rises between them */
+  bond:D([{c:'lean',o:'27 88',s:'--a:3.2deg',d:[FACE]},{c:'lean',o:'73 88',s:'--a:-3.2deg',d:[FACE_R]},{c:'pop',o:'50 32',d:['M50 36 C46 33 44.5 30.5 46 28.6 C47.4 27 49.4 27.7 50 29.3 C50.6 27.7 52.6 27 54 28.6 C55.5 30.5 54 33 50 36 Z']}]),
+  /* הבית להורות: the heart beats with a warm glow, smoke curls from the chimney */
   home:D(['M10 86 H90','M20 86 V50 L50 24 L80 50 V86','M66 37 V27 H73 V43',
-    {c:'smoke',o:'69.5 24',s:'--d:0s',d:['M69.5 23 C66.5 20 72.5 17.5 69.5 14']},{c:'smoke',o:'69.5 24',s:'--d:-1.8s',d:['M69.5 23 C66.5 20 72.5 17.5 69.5 14']},
-    {c:'pulse',o:'50 64',d:['M50 74 C40 66 37 60 41 55 C45 51 50 54 50 58 C50 54 55 51 59 55 C63 60 60 66 50 74 Z']}]),
-  /* דיאגנוסטיקה: magnifier over a pulse */
-  lens:D([{c:'redraw',o:'0 0',s:'--d:.2s',d:['M22 46 H35 L39 37 L45 54 L49 41 L52 46 H66']},
-    {c:'glide',o:'44 44',s:'--t:3.8s',d:['M44 22 A22 22 0 1 1 43.9 22 Z','M60 60 L80 80']}]),
-  /* אובדנות וחירום: a lighthouse; its light turns slowly over the water */
-  light:D([
+    {glow:'M36 63 A14 14 0 1 0 64 63 A14 14 0 1 0 36 63 Z',c:'hglow'},
+    {c:'beat',o:'50 63',d:['M50 74 C40 66 37 60 41 55 C45 51 50 54 50 58 C50 54 55 51 59 55 C63 60 60 66 50 74 Z']},
+    {c:'puff',o:'69.5 22',s:'--d:0s',d:['M67.3 22 A2.2 2.2 0 1 0 71.7 22 A2.2 2.2 0 1 0 67.3 22']},
+    {c:'puff',o:'69.5 22',s:'--d:-1.5s',d:['M67.3 22 A2.2 2.2 0 1 0 71.7 22 A2.2 2.2 0 1 0 67.3 22']},
+    {c:'puff',o:'69.5 22',s:'--d:-3s',d:['M67.3 22 A2.2 2.2 0 1 0 71.7 22 A2.2 2.2 0 1 0 67.3 22']}]),
+  /* דיאגנוסטיקה: a pulse runs along the line while the lens scans it */
+  lens:D([{c:'faint',o:'0 0',d:['M22 46 H35 L39 37 L45 54 L49 41 L52 46 H66']},{c:'trace',o:'0 0',d:['M22 46 H35 L39 37 L45 54 L49 41 L52 46 H66']},
+    {c:'scan',o:'44 44',d:['M44 22 A22 22 0 1 1 43.9 22 Z','M60 60 L80 80']}]),
+  /* אובדנות וחירום: the light turns, gulls cross, the sea keeps moving */
+  light:D([{raw:'<defs><clipPath id="wclip"><rect x="3" y="82" width="94" height="22"/></clipPath></defs>'},
     {glow:'M50 39.5 L13 27 Q10 41 13 55 L50 42.5 Z',c:'beam',s:'--d:0s'},
     {glow:'M50 39.5 L87 27 Q90 41 87 55 L50 42.5 Z',c:'beam',s:'--d:-2.2s'},
+    {glow:'M43 42 A7 7 0 1 0 57 42 A7 7 0 1 0 43 42 Z',c:'lamp'},
     'M38 89 L43.5 47 H56.5 L62 89','M40.3 72 H59.7','M42 59 H58','M47 89 V82 A3 3 0 0 1 53 82 V89',
     'M39.5 47 H60.5','M44.5 47 V37 H55.5 V47','M50 37 V47','M42.5 37 H57.5','M44.5 37 Q50 27 55.5 37','M50 31.5 V27.5',
-    {c:'bob',o:'50 92',s:'--t:3.4s',d:['M6 93 C12 90 17 90 23 93 C29 96 34 96 40 93 C46 90 51 90 57 93 C63 96 68 96 74 93 C80 90 85 90 94 93']}
-  ]),
-  /* הגיל הרך: a crib mobile; moon, star and cloud swing on their strings */
-  mobile:D([{c:'sw',o:'50 5',s:'--a:2.5deg;--t:5.4s',d:[
-    'M50 5 V17','M18 24 Q50 10 82 24',
-    {c:'sw',o:'26 20.9',s:'--a:7deg;--t:3.1s;--d:-.4s',d:['M26 20.9 V48','M30 48.8 A10 10 0 1 0 30 67.2 A10.5 10.5 0 0 1 30 48.8 Z']},
-    {c:'sw',o:'50 17',s:'--a:6deg;--t:3.7s;--d:-1.6s',d:['M50 17 V35',STAR(50,46.5,11.5,5)]},
-    {c:'sw',o:'74 20.9',s:'--a:8deg;--t:2.7s;--d:-.9s',d:['M74 20.9 V52.5','M67 66 C61.5 66 61.5 58 67.5 58 C67.5 51.5 77 50 79.5 55 C85.5 53.5 89.5 61 85 66 Z']}
-  ]}]),
-  /* חינוך מיוחד: a young plant growing along a supporting stake */
-  sprout:D([
-    'M31 62 H69 V70 H31 Z','M34 70 L38 90 H62 L66 70','M42 62 V14',
-    {c:'sw',o:'51 62',s:'--a:2.5deg;--t:4.6s',d:[
-      'M51 62 C53 54 46 49 47.5 41 C49 33 45 27 48.5 18',
+    {c:'gull',o:'0 0',s:'--d:-1s;--y:18px',d:[{c:'flap',o:'5 0',d:['M0 0 C1.6 -2.2 3.6 -2.4 5 0 C6.4 -2.4 8.4 -2.2 10 0']}]},
+    {c:'gull',o:'0 0',s:'--d:-8s;--y:25px',d:[{c:'flap',o:'4 0',s:'--fd:-.3s',d:['M0 0 C1.3 -1.8 2.9 -1.9 4 0 C5.1 -1.9 6.7 -1.8 8 0']}]},
+    {c:'clipw',o:'0 0',attr:'clip-path="url(#wclip)"',d:[{c:'wave1',o:'0 0',d:['M-28 93 c6 -3 11 -3 17 0 c6 3 11 3 17 0 c6 -3 11 -3 17 0 c6 3 11 3 17 0 c6 -3 11 -3 17 0 c6 3 11 3 17 0 c6 -3 11 -3 17 0 c6 3 11 3 17 0 c6 -3 11 -3 17 0 c6 3 11 3 17 0']},{c:'wave2',o:'0 0',d:['M-24 99 c5 -2 9 -2 14 0 c5 2 9 2 14 0 c5 -2 9 -2 14 0 c5 2 9 2 14 0 c5 -2 9 -2 14 0 c5 2 9 2 14 0 c5 -2 9 -2 14 0 c5 2 9 2 14 0 c5 -2 9 -2 14 0 c5 2 9 2 14 0 c5 -2 9 -2 14 0 c5 2 9 2 14 0']}]}]),
+  /* הגיל הרך: a crib mobile turning slowly; moon, star and cloud circle the ring */
+  mobile:D([{c:'sw',o:'50 4',s:'--a:2deg;--t:6.5s',d:['M50 4 V9','M50 9 L27 22 M50 9 L73 22','M26 22 A24 4 0 1 0 74 22 A24 4 0 1 0 26 22',
+    {c:'orb',o:'50 22',s:'--d:0s',d:['M50 22 V34',STAR(50,44.5,10.5,4.6)]},
+    {c:'orb',o:'50 22',s:'--d:-3.6s',d:['M50 22 V49','M54 49.8 A10 10 0 1 0 54 68.2 A10.5 10.5 0 0 1 54 49.8 Z']},
+    {c:'orb',o:'50 22',s:'--d:-7.2s',d:['M50 22 V60','M43 74 C37.5 74 37.5 66 43.5 66 C43.5 59.5 53 58 55.5 63 C61.5 61.5 65.5 69 61 74 Z']}]}]),
+  /* חינוך מיוחד: a gust bends the young plant; it settles back along its stake */
+  sprout:D(['M31 62 H69 V70 H31 Z','M34 70 L38 90 H62 L66 70','M42 62 V14',
+    {c:'gust',o:'51 62',s:'--a:3.5deg;--d:0s',d:['M51 62 C53 54 46 49 47.5 41 C49 33 45 27 48.5 18',
       'M47.6 49.5 C45.5 47.5 42.5 47.5 42 49.5 C41.5 51.5 45 52 47.6 49.5','M47 30.5 C45 28.5 42.5 28.5 42 30.5 C41.5 32.5 44.5 33 47 30.5',
-      {c:'sw',o:'49.5 52',s:'--a:-6deg;--t:3.3s;--d:-.7s',d:['M49.5 52 C55 45 65 44 72 47.5 C66.5 55 56.5 56.5 49.5 52 Z','M49.5 52 C57 49 64 48 72 47.5']},
-      {c:'sw',o:'48 37',s:'--a:7deg;--t:2.9s;--d:-1.9s',d:['M48 37 C53 30.5 61 28.5 67 31 C63.5 37.5 55 40 48 37 Z','M48 37 C54.5 34.5 60 32.5 67 31']},
-      {c:'sw',o:'48.5 18',s:'--a:9deg;--t:2.4s;--d:-.3s',d:['M48.5 18 C49 12.5 53.5 9.5 58 10 C57.5 15.5 53 18.5 48.5 18 Z']}
-    ]}
-  ]),
-  /* מספרי מטפלים: two speech bubbles */
-  people:D([{c:'bob',o:'38 49',s:'--t:3.2s',d:['M20 30 H56 A8 8 0 0 1 64 38 V52 A8 8 0 0 1 56 60 H34 L26 68 V60 H20 A8 8 0 0 1 12 52 V38 A8 8 0 0 1 20 30 Z',
-      {c:'blink',o:'0 0',s:'--d:0s',d:['M28 45 H28.1']},{c:'blink',o:'0 0',s:'--d:.25s',d:['M38 45 H38.1']},{c:'blink',o:'0 0',s:'--d:.5s',d:['M48 45 H48.1']}]},
-    {c:'bob',o:'67 78',s:'--t:3.2s;--d:-1.6s',d:['M68 64 H80 A8 8 0 0 1 88 72 V80 A8 8 0 0 1 80 88 H78 V95 L71 88 H54 A8 8 0 0 1 46 80 V72 A8 8 0 0 1 54 64 Z']}]),
+      {c:'gust',o:'49.5 52',s:'--a:-7deg;--d:.18s',d:['M49.5 52 C55 45 65 44 72 47.5 C66.5 55 56.5 56.5 49.5 52 Z','M49.5 52 C57 49 64 48 72 47.5']},
+      {c:'gust',o:'48 37',s:'--a:8deg;--d:.3s',d:['M48 37 C53 30.5 61 28.5 67 31 C63.5 37.5 55 40 48 37 Z','M48 37 C54.5 34.5 60 32.5 67 31']},
+      {c:'gust',o:'48.5 18',s:'--a:12deg;--d:.42s',d:['M48.5 18 C49 12.5 53.5 9.5 58 10 C57.5 15.5 53 18.5 48.5 18 Z']}]},
+    {c:'fall',o:'3 0',d:['M0 0 C1.5 -2.6 4.5 -3 6 -1.2 C4.6 1 2 1.3 0 0 Z']}]),
+  /* מספרי מטפלים: one bubble types, the other answers */
+  people:D([{c:'bob',o:'38 49',s:'--t:3.6s',d:['M20 30 H56 A8 8 0 0 1 64 38 V52 A8 8 0 0 1 56 60 H34 L26 68 V60 H20 A8 8 0 0 1 12 52 V38 A8 8 0 0 1 20 30 Z',
+      {c:'dot',o:'28 45',s:'--d:0s',d:['M28 45 H28.1']},{c:'dot',o:'38 45',s:'--d:.15s',d:['M38 45 H38.1']},{c:'dot',o:'48 45',s:'--d:.3s',d:['M48 45 H48.1']}]},
+    {c:'reply',o:'72 92',d:['M68 64 H80 A8 8 0 0 1 88 72 V80 A8 8 0 0 1 80 88 H78 V95 L71 88 H54 A8 8 0 0 1 46 80 V72 A8 8 0 0 1 54 64 Z',
+      {c:'r1',o:'0 0',d:['M55 73.5 H79']},{c:'r2',o:'0 0',d:['M55 80 H70']}]}])
 };
 const BLOB='<path class="blob" d="M54 10 C76 12 92 30 88 54 C84 76 64 92 42 88 C20 84 8 64 14 42 C19 24 34 9 54 10 Z"/>';
 const art=(k,i=0)=>`<svg class="art" viewBox="0 0 100 100" aria-hidden="true" style="--i:${i}"><g class="blobwrap">${BLOB}</g>${ART[k]}</svg>`;
@@ -790,7 +857,7 @@ const moveIn=(arr,from,to)=>{const [x]=arr.splice(from,1);arr.splice(to,0,x)};
 
 /* ---- screens ---- */
 const W=(t,k)=>`<span class="w" style="--k:${k}"><span>${t}</span></span>`;
-const brand=()=>`<h1 class="brand" aria-label="מרחב דיגיטלי – שפ״ח שדרות"><span class="bw" aria-hidden="true">${W('מרחב',0)} ${W('דיגיטלי',1)}<span class="dash">–</span><span class="org2">${W('שפ״ח',3)} ${W('שדרות',4)}</span><svg class="swash" viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M99.5 5 C80 2 62 8 44 5.2 C30 3 14 4.5 0.5 6.8"/></svg><svg class="spark" viewBox="0 0 20 20"><path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0 Z"/></svg></span></h1>`;
+const brand=()=>`<h1 class="brand" aria-label="מרחב דיגיטלי – שפ״ח שדרות"><span class="bw" aria-hidden="true">${W('מרחב',0)} ${W('דיגיטלי',1)}<span class="dash">–</span><span class="org2">${W('שפ״ח',3)} ${W('שדרות',4)}<svg class="swash" viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" vector-effect="non-scaling-stroke" d="M99.5 5 C80 2 62 8 44 5.2 C30 3 14 4.5 0.5 6.8"/></svg></span><svg class="spark" viewBox="0 0 20 20"><path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0 Z"/></svg></span></h1>`;
 function home(){
   const has=!!st.q.trim();
   const cards=CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="${vars(c.p)};--i:${i}">
@@ -811,12 +878,12 @@ function results(){
 }
 function catView(){
   const c=catOf(st.cat),fs=FORMS[c.id];let n=0;
-  const rows=fs.length?fs.map(f=>f.d!=null?group(f):item(f,c.id,false,n++)).join(''):`<div class="empty"><b>עדיין אין כאן כלום</b>אפשר להוסיף טופס או קישור</div>`;
+  const rows=fs.length?fs.map(f=>f.d!=null?group(f):item(f,c.id,false,n++)).join(''):`<div class="empty"><b>עדיין אין כאן כלום</b>מוסיפים טופס או קישור בכפתור ההוספה למעלה</div>`;
   return `<div class="screen fit">
-    <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button>${st.reorder?'':`<button class="add-btn" data-addmenu="${c.id}" aria-label="הוספה" aria-haspopup="menu" aria-expanded="false">${IC.plus}</button>`}</header>
+    <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button>${st.reorder?'':`<button class="add-txt" data-addmenu="${c.id}" aria-haspopup="menu" aria-expanded="false">${IC.plus}הוספה</button>`}</header>
     <section class="strip" style="${vars(c.p)}"><div class="tx"><h1>${c.name}</h1><p>${count(real(c.id).length)} · ${c.about}</p></div>${art(c.a)}</section>
     ${st.reorder?`<div class="reorder-bar"><span>גוררים את השורות לסדר החדש</span><button data-endsort>סיום</button></div>`:''}
-    <div class="list" id="catlist">${rows}${st.reorder?'':`<button class="add-line" data-add="${c.id}">${IC.plus}הוספה</button>`}</div>
+    <div class="list" id="catlist">${rows}</div>
   </div>`;
 }
 
