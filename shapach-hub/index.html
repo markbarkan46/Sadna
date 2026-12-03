@@ -609,6 +609,67 @@ svg{display:block;flex:none}
   .send:hover{background:#D3EEDD}.kebab:hover,.add-txt:hover,.back:hover{color:var(--ink)}
   .add-txt:hover svg{transform:rotate(90deg)}
 }
+
+/* ---------- desktop workspace: side panel + tiles (≥1024px) ---------- */
+.side{display:none}
+.main{display:contents}
+@media(min-width:1024px){
+  .screen.shell{max-width:1400px;display:grid;grid-template-columns:272px minmax(0,1fr);gap:40px;align-items:start;padding-top:28px}
+  .side{display:flex;flex-direction:column;position:sticky;top:24px;height:calc(100dvh - 48px);min-height:560px}
+  .side-brand{text-align:start;font-family:'Gveret Levin',var(--display);font-size:27px;line-height:1.15;color:var(--ink);padding:4px 6px}
+  .side-brand span{display:block;font-size:21px;color:#4555A8}
+  .side-search{display:flex;align-items:center;gap:8px;height:44px;margin-top:16px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(31,42,60,.06),0 6px 18px -12px rgba(31,42,60,.3)}
+  .side-search svg{width:17px;height:17px;color:var(--muted)}
+  .side-search input{flex:1;min-width:0;border:0;background:transparent;font-size:15px;height:100%}
+  .side-search input:focus{outline:none}
+  .side-search:focus-within{box-shadow:0 0 0 2px #97A3E2}
+  .snav{display:flex;flex-direction:column;gap:2px;margin-top:18px}
+  .srow{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:14px;text-align:start;font-size:15.5px;font-weight:500;color:var(--ink-2);transition:background .2s}
+  .srow i{width:10px;height:10px;border-radius:50%;background:var(--s1);flex:none}
+  .srow span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .srow b{font-weight:500;font-size:13.5px;color:var(--muted)}
+  .srow:hover{background:#ECEFF3}
+  .srow.on{background:var(--bg);color:var(--ink);font-weight:600}
+  .srow.on b{color:color-mix(in srgb,var(--s2) 85%,#000)}
+  .ssep{height:1px;margin:8px 12px;background:var(--hair)}
+  .side-art{position:relative;flex:1;min-height:170px;margin-top:18px;border-radius:26px;background:var(--bg);overflow:hidden}
+  .side-art .art{width:78%;max-width:220px;left:50%;bottom:8%;transform:translateX(-50%)}
+
+  .shell .main{display:flex;flex-direction:column;min-width:0}
+  .shell .main>.top{order:0;justify-content:flex-end;margin-bottom:-44px;position:relative;z-index:2}
+  .shell .main>.top .back{display:none}
+  .shell .strip{order:1;background:none;min-height:0;margin-top:0;padding:4px 0 0;border-radius:0}
+  .shell .strip .art{display:none}
+  .shell .strip h1{font-size:36px}
+  .shell .strip p{font-size:15.5px;color:var(--muted);margin-top:6px}
+  .shell .reorder-bar{order:2;margin-top:18px}
+  .shell .hscroll,.shell .legend{order:2;margin-inline:0;padding-inline:0}
+  .shell .hscroll{margin-top:20px}
+  .shell .list{order:3;margin:22px 0 0;padding:2px 0 40px;overflow:visible}
+
+  /* forms as tiles, grouped under their headings */
+  #catlist:not(.one){display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  #catlist:not(.one) .group{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-start;gap:6px;margin:18px 0 0;font-size:18px;color:var(--ink)}
+  #catlist:not(.one) .group:first-child{margin-top:0}
+  #catlist:not(.one) .group::after{content:"";order:2;flex:1;height:1px;background:var(--hair);margin-inline-start:8px}
+  #catlist:not(.one) .group .kebab{order:1;width:32px;height:32px;color:var(--muted)}
+  #catlist:not(.one) .item{display:grid;grid-template-columns:1fr auto auto;grid-template-rows:1fr auto;align-items:end;gap:10px 6px;min-height:118px;padding:16px 18px 12px;border-radius:22px}
+  #catlist:not(.one) .item .txt{grid-column:1/-1;align-self:start}
+  #catlist:not(.one) .item h3{font-size:16.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #catlist:not(.one) .item small{margin-top:6px}
+  #catlist:not(.one) .item .send{grid-column:2;width:44px;height:40px}
+  #catlist:not(.one) .item .kebab{grid-column:3}
+  #catlist.one{max-width:720px}
+
+  /* contacts as cards */
+  .shell .list:not(#catlist){display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-content:start}
+  .shell .person{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-rows:1fr auto;align-items:center;gap:12px 8px;min-height:140px;padding:18px 18px 14px}
+  .shell .person .orb{grid-row:1;grid-column:1;align-self:start}
+  .shell .person .txt{grid-row:1;grid-column:2/-1;align-self:start}
+  .shell .person .ghost-ic{grid-row:2;grid-column:3}
+  .shell .person .send{grid-row:2;grid-column:4}
+  .shell .list .empty{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -937,6 +998,19 @@ function sortable(list,rowSel,scroller,onDrop){
 }
 const moveIn=(arr,from,to)=>{const [x]=arr.splice(from,1);arr.splice(to,0,x)};
 
+/* ---- desktop side panel: brand, search, every category, the current drawing ---- */
+function side(cur){
+  const c=cur==='people'?null:catOf(cur),p=c?c.p:'peri';
+  const row=(attr,pal,name,n,on)=>`<button class="srow ${on?'on':''}" ${attr} style="${vars(pal)}" ${on?'aria-current="page"':''}><i></i><span>${name}</span><b>${n}</b></button>`;
+  return `<aside class="side" aria-label="ניווט">
+    <button class="side-brand" data-go="home" aria-label="מסך הבית">מרחב דיגיטלי<span>שפ״ח שדרות</span></button>
+    <label class="side-search">${IC.search}<input id="sq" type="search" placeholder="חיפוש בכל התחומים" autocomplete="off" aria-label="חיפוש"></label>
+    <nav class="snav">${CATS.map(x=>row(`data-cat="${x.id}"`,x.p,x.name,real(x.id).length,x.id===cur)).join('')}
+      <div class="ssep"></div>${row('data-go="people"','peri','מספרי מטפלים',PEOPLE.length,cur==='people')}</nav>
+    <div class="side-art" style="${vars(p)}">${art(c?c.a:'people')}</div>
+  </aside>`;
+}
+
 /* ---- screens ---- */
 const W=(t,k)=>`<span class="w" style="--k:${k}"><span>${t}</span></span>`;
 const brand=()=>`<h1 class="brand" aria-label="מרחב דיגיטלי – שפ״ח שדרות"><span class="bw" aria-hidden="true">${W('מרחב',0)} ${W('דיגיטלי',1)}<span class="dash">–</span><span class="org2">${W('שפ״ח',3)} ${W('שדרות',4)}<svg class="swash" viewBox="0 0 100 10" preserveAspectRatio="none"><path pathLength="1" d="M99.5 5 C80 2 62 8 44 5.2 C30 3 14 4.5 0.5 6.8"/></svg></span><svg class="spark" viewBox="0 0 20 20"><path d="M10 0 C11 7 13 9 20 10 C13 11 11 13 10 20 C9 13 7 11 0 10 C7 9 9 7 10 0 Z"/></svg></span></h1>`;
@@ -961,18 +1035,18 @@ function results(){
 function catView(){
   const c=catOf(st.cat),fs=FORMS[c.id];let n=0;
   const rows=fs.length?fs.map(f=>f.d!=null?group(f):item(f,c.id,false,n++)).join(''):`<div class="empty"><b>עדיין אין כאן כלום</b>מוסיפים טופס או קישור בכפתור ההוספה למעלה</div>`;
-  return `<div class="screen fit">
+  return `<div class="screen fit shell">${side(c.id)}<div class="main">
     <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button>${st.reorder?'':`<button class="add-txt" data-addmenu="${c.id}" aria-haspopup="menu" aria-expanded="false">${IC.plus}הוספה</button>`}</header>
     <section class="strip" style="${vars(c.p)}"><div class="tx"><h1>${c.name}</h1><p>${count(real(c.id).length)} · ${c.about}</p></div>${art(c.a)}</section>
     ${st.reorder?`<div class="reorder-bar"><span>גוררים את השורות לסדר החדש</span><button data-endsort>סיום</button></div>`:''}
     <div class="list ${st.reorder?'one':''}" id="catlist">${rows}</div>
-  </div>`;
+  </div></div>`;
 }
 
 /* ---- contacts: tap the name to call; two clear icon actions ---- */
 function peopleView(){
   const list=PEOPLE.map((p,i)=>({p,i})).filter(({p})=>!st.filter||p.p===st.filter);
-  return `<div class="screen fit">
+  return `<div class="screen fit shell">${side('people')}<div class="main">
     <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button></header>
     <section class="strip" style="${vars('peri')}"><div class="tx"><h1>מספרי מטפלים</h1><p>שמות ומספרים לדוגמה בלבד</p></div>${art('people')}</section>
     <div class="hscroll"><button class="chip ${st.filter?'':'on'}" data-filter="">כולם</button>${PROFS.map(([p,k])=>`<button class="chip ${st.filter===p?'on':''}" style="${vars(k)}" data-filter="${p}">${p}</button>`).join('')}</div>
@@ -981,7 +1055,7 @@ function peopleView(){
       <a class="txt" href="tel:${p.ph.replace(/\D/g,'')}" aria-label="חיוג אל ${esc(p.n)}"><h3>${esc(p.n)}</h3><small>${esc(p.p)}</small><small class="ph" dir="ltr">${esc(p.ph)}</small></a>
       <button class="ghost-ic" data-vcf="${i}" aria-label="שמירה באנשי הקשר" title="שמירה באנשי הקשר">${IC.userPlus}</button>
       <button class="send" data-wacard="${i}" aria-label="שליחת כרטיס איש קשר בוואטסאפ" title="שליחה בוואטסאפ">${IC.wa}</button></div>`).join('')||`<div class="empty"><b>אין עדיין אנשי מקצוע בתחום הזה</b></div>`}</div>
-  </div>`;
+  </div></div>`;
 }
 const vcard=p=>['BEGIN:VCARD','VERSION:3.0',`FN:${p.n}`,`N:${p.n};;;;`,`TEL;TYPE=CELL:${p.ph.replace(/[^\d+]/g,'')}`,`TITLE:${p.p}`,'ORG:שפ״ח שדרות','END:VCARD'].join('\r\n');
 function vcfFile(p){return new File([vcard(p)],`${p.n}.vcf`,{type:'text/vcard'})}
@@ -1521,6 +1595,7 @@ function render(){
     const upd=()=>{const has=!!st.q.trim();G.hidden=has;R.hidden=!has;X.hidden=!has;if(has)R.innerHTML=results()};
     upd();q.oninput=()=>{st.q=q.value;upd()};X.onclick=e=>{e.preventDefault();st.q='';q.value='';upd();q.focus()};
   }
+  const sq=document.getElementById('sq');if(sq)sq.oninput=()=>{st.q=sq.value;go('home');const q=document.getElementById('q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}};
   if(v==='fill'&&document.getElementById('fill'))bindFill();
   if(v==='builder')bindBuilder();
   if(v==='cat'&&st.reorder){const L=document.getElementById('catlist');sortable(L,'.item,.group',L.scrollHeight>L.clientHeight+4?L:window,(f,t)=>{const y=L.scrollTop;moveIn(FORMS[st.cat],f,t);save();render();const L2=document.getElementById('catlist');L2.scrollTop=y;L2.children[t]?.classList.add('moved')})}
