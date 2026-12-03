@@ -528,6 +528,25 @@ svg{display:block;flex:none}
 .add-txt svg{width:18px;height:18px;transition:transform .25s var(--ease)}
 .add-txt[aria-expanded=true] svg{transform:rotate(45deg)}
 .brand .swash path{stroke-width:2.1}
+
+/* ---------- desktop: proportions taken from the original app (1280 wide, 4 across, landscape cards) ---------- */
+@media(min-width:700px){
+  .screen{max-width:1280px;padding-left:clamp(24px,4vw,48px);padding-right:clamp(24px,4vw,48px)}
+  .screen.fit.home{height:auto;min-height:100dvh;overflow:visible}
+  .brand{font-size:clamp(34px,3.2vw,42px)}
+  .searchbox{max-width:none;width:100%;margin-inline:0;height:48px;margin-top:16px;padding:0 18px 0 8px}
+  .grid{flex:none;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;max-height:none;gap:20px;margin-top:20px}
+  .card{aspect-ratio:16/10;padding:20px 22px;border-radius:26px}
+  .card h2{font-size:clamp(19px,1.7vw,23px);max-width:70%}
+  .card .n{font-size:14px}
+  .art{width:44%;max-width:150px;left:10px;bottom:6px}
+  .list{margin:16px calc(-1*clamp(24px,4vw,48px)) 0;padding:2px clamp(24px,4vw,48px) 28px}
+  #catlist:not(.one),#res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px}
+  #catlist .group,#catlist .empty,#res .label,#res .empty{grid-column:1/-1}
+  .strip{min-height:104px;padding:16px 24px 16px 16px}
+  .strip .art{width:84px}
+}
+@media(min-width:700px) and (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{aspect-ratio:2/1}}
 </style>
 </head>
 <body>
@@ -863,7 +882,7 @@ function home(){
   const has=!!st.q.trim();
   const cards=CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="${vars(c.p)};--i:${i}">
       <h2>${c.name}</h2><span class="n">${count(real(c.id).length)}</span>${art(c.a,i)}</button>`).join('');
-  return `<div class="screen fit">
+  return `<div class="screen fit home">
     <header class="top">${brand()}</header>
     <label class="searchbox">${IC.search}<input id="q" type="search" enterkeyhint="search" placeholder="חיפוש טופס או קישור" value="${esc(st.q)}" autocomplete="off" aria-label="חיפוש"><button class="clear" id="qclear" type="button" aria-label="ניקוי החיפוש" ${has?'':'hidden'}>${IC.x}</button></label>
     <div class="grid" id="grid" ${has?'hidden':''}>${cards}
@@ -884,7 +903,7 @@ function catView(){
     <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button>${st.reorder?'':`<button class="add-txt" data-addmenu="${c.id}" aria-haspopup="menu" aria-expanded="false">${IC.plus}הוספה</button>`}</header>
     <section class="strip" style="${vars(c.p)}"><div class="tx"><h1>${c.name}</h1><p>${count(real(c.id).length)} · ${c.about}</p></div>${art(c.a)}</section>
     ${st.reorder?`<div class="reorder-bar"><span>גוררים את השורות לסדר החדש</span><button data-endsort>סיום</button></div>`:''}
-    <div class="list" id="catlist">${rows}</div>
+    <div class="list ${st.reorder?'one':''}" id="catlist">${rows}</div>
   </div>`;
 }
 
