@@ -581,7 +581,7 @@ svg{display:block;flex:none}
   .legend{font-size:13.5px}
   .person small{font-size:14px}
   /* centred dialogs instead of bottom sheets */
-  .sheet{left:50%;right:auto;bottom:50%;width:min(540px,calc(100vw - 48px));margin:0;transform:translate(-50%,50%);border-radius:26px;padding:24px 28px 26px;max-height:84dvh;animation:dlgIn .26s var(--ease)}
+  .sheet,.sheet.mid{left:50%;right:auto;top:auto;bottom:50%;width:min(540px,calc(100vw - 48px));margin:0;transform:translate(-50%,50%);border-radius:26px;padding:24px 28px 26px;max-height:84dvh;animation:dlgIn .26s var(--ease)}
   .sheet .grab{display:none}
   .sheet h2{font-size:24px}.sheet .sub{font-size:15px}
   @keyframes dlgIn{from{opacity:0;transform:translate(-50%,calc(50% + 18px)) scale(.98)}}
@@ -612,8 +612,29 @@ svg{display:block;flex:none}
 
 /* ---------- desktop workspace: side nav + banner + grouped panels (≥1024px) ---------- */
 .side{display:none}
-.main,.lead,.secs,.sec,.rows{display:contents}
-.group .cnt,.strip-add{display:none}
+.main,.lead,.secs{display:contents}
+.strip-add{display:none}
+/* a family of forms: one white panel, its name on a band in the category colour */
+.sec{display:block;padding:6px;border-radius:var(--r-l);background:#fff;box-shadow:var(--soft);animation:rise .45s var(--ease) backwards}
+.sec+.sec,.lead+.secs .sec:first-child{margin-top:6px}
+.sec .group{margin:0;padding:6px 4px 6px 14px;min-height:46px;gap:8px;justify-content:flex-start;border-radius:16px;background:var(--bg);color:color-mix(in srgb,var(--s2) 72%,#000);font-size:15.5px}
+.sec .group span{flex:0 1 auto;min-width:0}
+.group .cnt{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.72);font-family:var(--body);font-size:12.5px;font-weight:600;color:inherit}
+.sec .group .kebab{margin-inline-start:auto;color:inherit}
+.rows{display:grid;gap:2px;margin-top:4px}
+.rows .item{min-height:62px;padding:8px 4px 8px 10px;border-radius:16px;background:transparent;box-shadow:none;animation:none}
+.rows .item:active{background:#F4F6F9}
+/* builder: a field that still needs filling */
+.need{animation:need .5s;box-shadow:0 0 0 2px #E8A0A0 !important;border-radius:10px}
+@keyframes need{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+/* fill: share actions at the top-left */
+.top-acts{display:flex;gap:8px}
+.top-acts .ghost-ic{width:44px;height:40px;border-radius:999px}
+.top-acts svg{width:19px;height:19px}
+/* link dialog: centred, so a rising keyboard does not shove it */
+@media(max-width:1023px){.sheet.mid{left:16px;right:16px;bottom:auto;top:50%;transform:translateY(-50%);border-radius:26px;padding:22px 20px 22px;animation:midIn .26s var(--ease)}
+.sheet.mid .grab{display:none}}
+@keyframes midIn{from{opacity:0;transform:translateY(calc(-50% + 16px)) scale(.98)}}
 @media(min-width:1024px){
   .screen.shell{max-width:1400px;display:grid;grid-template-columns:256px minmax(0,1fr);gap:40px;align-items:start;padding-top:24px}
   .side{display:flex;flex-direction:column;position:sticky;top:24px}
@@ -662,11 +683,10 @@ svg{display:block;flex:none}
   /* each heading becomes a panel; rows inside read top to bottom */
   #catlist .secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;align-items:start}
   #catlist .lead+.secs{margin-top:28px}
-  #catlist .sec{display:block;container-type:inline-size;background:#fff;border-radius:24px;padding:6px 8px 8px;box-shadow:var(--soft)}
-  #catlist .sec .group{margin:0;padding:12px 12px 10px 4px;gap:10px;justify-content:flex-start;font-size:18px;color:var(--ink)}
-  #catlist .sec .group span{flex:none}
-  #catlist .sec .group .cnt{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 8px;border-radius:999px;background:#F1F3F6;font-size:13px;font-weight:600;color:var(--muted);font-family:var(--body)}
-  #catlist .sec .group .kebab{margin-inline-start:auto}
+  #catlist .sec{container-type:inline-size;border-radius:24px;padding:8px}
+  #catlist .sec+.sec,#catlist .lead+.secs .sec:first-child{margin-top:0}
+  #catlist .sec .group{min-height:52px;padding:6px 6px 6px 16px;font-size:17.5px;border-radius:18px}
+  #catlist .sec .group .cnt{min-width:26px;height:24px;font-size:13px}
   #catlist .rows .item{min-height:64px;padding:8px 6px 8px 14px;border-radius:16px;background:transparent;box-shadow:none;break-inside:avoid;gap:10px}
   #catlist .rows{display:grid;gap:4px}
   #catlist .rows .item:hover{background:#F4F6F9;box-shadow:none;transform:none}
@@ -983,7 +1003,7 @@ function item(f,cid,showCat,i=0){
 }
 function sections(fs,cid){
   let n=0,lead='',secs='',cur=null;
-  const close=()=>{if(cur){secs+=`<section class="sec">${group(cur.h,cur.n)}<div class="rows">${cur.rows}</div></section>`;cur=null}};
+  const close=()=>{if(cur){secs+=`<section class="sec" style="${vars(catOf(cid).p)}">${group(cur.h,cur.n)}<div class="rows">${cur.rows}</div></section>`;cur=null}};
   fs.forEach(f=>{if(f.d!=null){close();cur={h:f,rows:'',n:0};return}
     const h=item(f,cid,false,n++);if(cur){cur.rows+=h;cur.n++}else lead+=h});
   close();
@@ -1109,10 +1129,10 @@ function fillView(){
   const L=locate(st.id);if(!L)return home();const f=L.f,c=catOf(L.cat),ch=chapters(f.qs),named=ch.filter(x=>x.sec);
   const rail=named.length>1?`<nav class="rail" aria-label="פרקי הטופס">${ch.map((x,i)=>x.sec?`<button type="button" data-jump="ch${i}"><span>${esc(x.sec.t)}</span><i class="meter"><i></i></i></button>`:'').join('')}</nav>`:'';
   return `<div class="screen fillscr">
-    <header class="top"><button class="back" data-cat="${c.id}">${IC.back}${c.name}</button></header>
+    <header class="top"><button class="back" data-cat="${c.id}">${IC.back}${c.name}</button><div class="top-acts"><button class="ghost-ic" data-copyurl="${f.id}" aria-label="העתקת קישור" title="העתקת קישור">${IC.copy}</button><a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ" title="שליחה בוואטסאפ">${IC.wa}</a></div></header>
     <div class="progress" aria-hidden="true"><i id="prog"></i></div>${rail}
     <article class="paper" style="${vars(c.p)}">
-      <span class="kicker">${c.name}</span><h1>${esc(f.t)}</h1>
+      <h1>${esc(f.t)}</h1>
       ${f.desc&&plain(f.desc)?`<div class="lead">${sanitize(f.desc)}</div>`:''}
       <form id="fill" novalidate>${ch.map((x,i)=>`<section class="chap" id="ch${i}" data-ch="${i}">${x.sec?`<header class="chap-h"><span>פרק ${named.indexOf(x)+1}</span><h2>${esc(x.sec.t)}</h2>${x.sec.sub?`<p>${esc(x.sec.sub)}</p>`:''}</header>`:''}${x.qs.map(fieldHTML).join('')}</section>`).join('')}
       <button class="cta" type="submit">${IC.wa}<span>שליחה</span></button></form>
@@ -1231,7 +1251,7 @@ function builderView(){
       ${rteHTML('bd',d.desc,'פתיח לממלאים: הסבר, נהלים או הסכמה')}
     </section>
     <div class="ol" id="qs">${outline()}</div>
-    <div class="b-add"><button class="main" id="addq">${IC.plus}שאלה</button><button class="alt" id="adds">${IC.plus}פרק</button></div>
+    <div class="b-add"><button class="main" id="addq">${IC.plus}שאלה</button></div>
   </div>`;
 }
 
@@ -1300,7 +1320,7 @@ function outline(){
 function typeSheet(cur,pick){
   const c=catOf(st.cat);
   const sh=sheet(`<h2>${cur?'סוג השאלה':'איזו שאלה?'}</h2><p class="sub">${cur?'הניסוח נשמר כשמחליפים סוג':'בוחרים איך עונים עליה'}</p>
-    <div class="tgrid">${QTYPES.map(([k,l,ic,h])=>`<button class="tcard" data-k="${k}" aria-pressed="${k===cur}"><span class="ico">${IC[ic]}</span><b>${l}</b><small>${h}</small></button>`).join('')}</div>`,vars(c.p));
+    <div class="tgrid">${QTYPES.filter(x=>x[0]!=="sec").map(([k,l,ic,h])=>`<button class="tcard" data-k="${k}" aria-pressed="${k===cur}"><span class="ico">${IC[ic]}</span><b>${l}</b><small>${h}</small></button>`).join('')}</div>`,vars(c.p));
   sh.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;closeSheet();pick(b.dataset.k)};
 }
 
@@ -1350,19 +1370,17 @@ function bindBuilder(){
         +'<div class="sep"></div>'+A('del','מחיקה','trash',false,'danger'),a=>{
         if(a==='dup'){const cp=clone(q);cp.id=nid('q');d.qs.splice(i+1,0,cp);open(cp.id,'.ed-t')}
         else if(a==='cond'){if(q.show)delete q.show;else q.show={q:'',v:''};redraw()}
-        else if(a==='del'){const gone=d.qs.splice(i,1)[0];d.qs.filter(x=>x.show&&x.show.q===gone.id).forEach(x=>delete x.show);d.act=null;redraw();
-          toast(gone.k==='sec'?'הפרק נמחק':'השאלה נמחקה',{label:'ביטול',run:()=>{d.qs.splice(i,0,gone);open(gone.id)}})}
+        else if(a==='del'){const gone=d.qs.splice(i,1)[0];d.qs.filter(x=>x.show&&x.show.q===gone.id).forEach(x=>delete x.show);d.act=null;redraw()}
       });
     }
   });
   document.getElementById('addq').onclick=()=>typeSheet(null,insert);
-  document.getElementById('adds').onclick=()=>insert('sec');
   document.getElementById('bback').onclick=()=>{if(!st.dirty){go('cat',{cat:st.cat});return}
     const sh=sheet(`<h2>לצאת בלי לשמור?</h2><p class="sub">השינויים בטופס לא יישמרו</p><div class="row2"><button class="btn ghost" id="stay">להישאר</button><button class="btn" id="leave" style="background:var(--danger)">יציאה</button></div>`);
     sh.querySelector('#stay').onclick=closeSheet;sh.querySelector('#leave').onclick=()=>{st.dirty=false;go('cat',{cat:st.cat})}};
   document.getElementById('bsave').onclick=()=>{
-    if(!d.t.trim()){toast('חסר שם לטופס');bt.focus();bt.scrollIntoView({block:'center'});return}
-    const bad=d.qs.find(q=>!q.t.trim());if(bad){toast(bad.k==='sec'?'לפרק חסר שם':'יש שאלה בלי ניסוח');open(bad.id,'.ed-t');return}
+    if(!d.t.trim()){flag(bt);bt.focus();bt.scrollIntoView({block:'center'});return}
+    const bad=d.qs.find(q=>!q.t.trim());if(bad){open(bad.id,'.ed-t');flag(document.querySelector('.qc.on .ed-t'));return}
     const qs=d.qs.map(q=>{const x=clone(q);x.t=x.t.trim();
       if(x.o){x.o=x.o.map(s=>s.trim()).filter(Boolean);if(!x.o.length)x.o=(x.k==='scale'||x.k==='grid')?[...DEF_SCALE]:['כן','לא'];if((x.k==='scale'||x.k==='grid')&&x.o.length<2)x.o=[...DEF_SCALE]}
       if(x.rows){x.rows=x.rows.map(s=>s.trim()).filter(Boolean);if(!x.rows.length)x.rows=['כללי']}
@@ -1413,11 +1431,12 @@ async function act(a,id){
 /* =====================================================================
    bottom sheets
    ===================================================================== */
+const flag=el=>{if(!el)return;el.classList.remove('need');void el.offsetWidth;el.classList.add('need');el.addEventListener('input',()=>el.classList.remove('need'),{once:true})};
 function closeSheet(){document.querySelectorAll('.scrim,.sheet').forEach(e=>e.remove())}
-function sheet(html,style=''){
+function sheet(html,style='',cls=''){
   closeSheet();document.getElementById('toast').classList.remove('on');
   const sc=document.createElement('div');sc.className='scrim';sc.onclick=closeSheet;
-  const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');if(style)sh.setAttribute('style',style);
+  const sh=document.createElement('div');sh.className='sheet'+(cls?' '+cls:'');sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');if(style)sh.setAttribute('style',style);
   sh.innerHTML='<div class="grab"></div>'+html;document.body.append(sc,sh);return sh;
 }
 function addSheet(cid){
@@ -1438,8 +1457,7 @@ function linkSheet(cid,f){
   const sh=sheet(`<h2>${f?'עריכת קישור':'קישור חדש'}</h2>
     <div class="field"><label for="lt">שם שיופיע ברשימה</label><input id="lt" value="${esc(f?.t||'')}" autocomplete="off"></div>
     <div class="field"><label for="lu">כתובת</label><input id="lu" type="url" inputmode="url" dir="ltr" value="${esc(f?.u||'')}" placeholder="https://" autocomplete="off"></div>
-    <button class="btn" id="lsave">${IC.check}שמירה</button>`,vars(c.p));
-  sh.querySelector('#lt').focus();
+    <button class="btn" id="lsave">${IC.check}שמירה</button>`,vars(c.p),'mid');
   sh.querySelector('#lsave').onclick=()=>{
     const t=sh.querySelector('#lt').value.trim();let u=sh.querySelector('#lu').value.trim();
     if(!t||!u){toast('צריך שם וכתובת');return}if(!/^https?:\/\//i.test(u))u='https://'+u;
@@ -1624,6 +1642,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t||t.closest('.menu')||t.closest('.sheet')||t.closest('#qs')||t.closest('.b-add')||t.closest('#fill')||t.closest('.rte'))return;const d=t.dataset;
   if(d.menu)openMenu(t,d.menu);
   else if(d.addmenu)addMenu(t,d.addmenu);
+  else if(d.copyurl){const f=locate(d.copyurl)?.f;if(f)navigator.clipboard.writeText(shareUrl(f)).then(()=>toast('הקישור הועתק'),()=>toast('לא הצלחנו להעתיק'))}
   else if('endsort' in d){st.reorder=false;render();toast('הסדר נשמר')}
   else if(d.go)go(d.go);
   else if(d.cat)go('cat',{cat:d.cat});
