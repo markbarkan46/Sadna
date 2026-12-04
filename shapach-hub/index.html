@@ -599,25 +599,17 @@ svg{display:block;flex:none}
   .add-txt:hover svg{transform:rotate(90deg)}
 }
 
-/* ---------- brand lockup ---------- */
-.brand{display:flex;align-items:center;gap:12px;margin:2px 0 0;padding:0 0 6px;flex:1;min-width:0;color:var(--ink);text-align:start}
-.brand .mark{width:40px;height:40px;flex:none;overflow:visible}
-.brand .t{transform-box:fill-box;transform-origin:center;animation:tileIn .62s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(120ms + var(--k)*90ms)}
-.brand .wm{display:flex;flex-direction:column;min-width:0;line-height:1.08;animation:wmIn .7s var(--ease) .38s backwards}
-.brand .n1{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.012em;white-space:nowrap}
-.brand .n2{margin-top:3px;font-family:var(--display);font-weight:500;font-size:16px;color:#4555A8;white-space:nowrap}
-
-.brand .o{stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s cubic-bezier(.6,0,.3,1) .5s forwards}
-@keyframes tileIn{from{transform:scale(.2);opacity:0}}
-@keyframes wmIn{from{transform:translateX(8px);opacity:0}}
-@media(min-width:700px){.brand .mark{width:46px;height:46px}.brand .n1{font-size:28px}.brand .n2{font-size:18px}.brand{gap:14px}}
+/* ---------- brand: type only, one large name over the service ---------- */
+.brand{display:block;margin:0;padding:0 0 4px;flex:1;min-width:0;color:var(--ink);text-align:start}
+.brand .wm{display:flex;flex-direction:column;min-width:0}
+.brand .n1{font-family:var(--display);font-weight:700;font-size:clamp(34px,10.2vw,42px);line-height:1;letter-spacing:-.025em;white-space:nowrap;animation:wmIn .7s var(--ease) .1s backwards}
+.brand .n2{margin-top:6px;font-family:var(--display);font-weight:500;font-size:clamp(16px,4.6vw,19px);line-height:1.2;color:#4555A8;white-space:nowrap;animation:wmIn .7s var(--ease) .24s backwards}
+@keyframes wmIn{from{transform:translateY(10px);opacity:0}}
+@media(min-width:700px){.brand .n1{font-size:46px}.brand .n2{font-size:20px}}
 @media(min-width:1024px){
-  .home .brand .mark{width:52px;height:52px}.home .brand .n1{font-size:34px}.home .brand .n2{font-size:20px}.home .brand{gap:16px}
+  .home .brand .n1{font-size:56px}.home .brand .n2{font-size:22px;margin-top:8px}
   .side-brand{flex:none;padding:4px 6px;border-radius:16px}
-  .side-brand .mark{width:38px;height:38px}.side-brand .n1{font-size:21px}.side-brand .n2{font-size:15px}
-  .side-brand .t,.side-brand .wm{animation:none}
-  .side-brand .o{animation:none;stroke-dashoffset:0}
-  .side-brand:hover .t{animation:tileIn .5s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--k)*60ms)}
+  .side-brand .n1{font-size:28px;animation:none}.side-brand .n2{font-size:16px;margin-top:4px;animation:none}
 }
 
 /* ---------- desktop workspace: side nav + banner + grouped panels (≥1024px) ---------- */
@@ -1060,14 +1052,8 @@ function side(cur){
 }
 
 /* ---- screens ---- */
-/* ---- brand: a mark that is the home grid in miniature, then the name ---- */
-const MARK=`<svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
-  <rect class="t" style="--k:0" x="21.5" y="1.5" width="17" height="17" rx="5.5" fill="#86B0D6"/>
-  <rect class="t" style="--k:1" x="1.5" y="1.5" width="17" height="17" rx="5.5" fill="#DE97A4"/>
-  <rect class="t" style="--k:2" x="21.5" y="21.5" width="17" height="17" rx="5.5" fill="#E8A584"/>
-  <rect class="o" pathLength="1" x="2.6" y="22.6" width="14.8" height="14.8" rx="4.6" fill="none" stroke="#7F8CD6" stroke-width="2.2"/>
-</svg>`;
-const brand=(tag='h1',cls='')=>`<${tag} class="brand ${cls}" ${tag==='button'?'data-go="home" ':''}aria-label="מרחב דיגיטלי, שפ״ח שדרות">${MARK}<span class="wm" aria-hidden="true"><span class="n1">מרחב דיגיטלי</span><span class="n2">שפ״ח שדרות</span></span></${tag}>`;
+/* ---- brand: the name in large type, the service under it ---- */
+const brand=(tag='h1',cls='')=>`<${tag} class="brand ${cls}" ${tag==='button'?'data-go="home" ':''}aria-label="מרחב דיגיטלי, שפ״ח שדרות"><span class="wm" aria-hidden="true"><span class="n1">מרחב דיגיטלי</span><span class="n2">שפ״ח שדרות</span></span></${tag}>`;
 function home(){
   const has=!!st.q.trim();
   const cards=CATS.map((c,i)=>`<button class="card" data-cat="${c.id}" style="${vars(c.p)};--i:${i}">
