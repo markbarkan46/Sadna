@@ -613,7 +613,7 @@ svg{display:block;flex:none}
 /* ---------- desktop workspace: side nav + banner + grouped panels (≥1024px) ---------- */
 .side{display:none}
 .main,.lead,.secs,.sec,.rows{display:contents}
-.group .cnt{display:none}
+.group .cnt,.strip-add{display:none}
 @media(min-width:1024px){
   .screen.shell{max-width:1400px;display:grid;grid-template-columns:256px minmax(0,1fr);gap:40px;align-items:start;padding-top:24px}
   .side{display:flex;flex-direction:column;position:sticky;top:24px}
@@ -635,10 +635,15 @@ svg{display:block;flex:none}
   .ssep{height:1px;margin:8px 12px;background:var(--hair)}
 
   .shell .main{display:flex;flex-direction:column;min-width:0}
-  .shell .main>.top{min-height:44px}
-  .shell .main>.top .back{visibility:hidden}
+  .shell .main>.top{display:none}
+  .shell .strip-add{display:inline-flex;align-items:center;gap:8px;height:42px;margin-top:16px;padding:0 18px 0 20px;border-radius:999px;background:rgba(255,255,255,.82);color:color-mix(in srgb,var(--s2) 78%,#000);font-size:15.5px;font-weight:600;box-shadow:0 1px 2px rgba(31,42,60,.06),0 8px 18px -12px color-mix(in srgb,var(--s2) 60%,transparent);transition:background .2s,transform .2s var(--ease)}
+  .shell .strip-add svg{width:18px;height:18px}
+  .shell .strip-add:hover{background:#fff;transform:translateY(-1px)}
+  .shell .strip-add[aria-expanded=true]{background:#fff}
+  .shell .strip-add[aria-expanded=true] svg{transform:rotate(45deg)}
+  .shell .strip-add svg{transition:transform .25s var(--ease)}
   /* the colored banner with its drawing, as on the phone, scaled for desktop */
-  .shell .strip{min-height:150px;margin-top:8px;padding:24px 36px 24px 28px;border-radius:28px}
+  .shell .strip{min-height:150px;margin-top:0;padding:24px 36px 24px 28px;border-radius:28px}
   .shell .strip h1{font-size:38px}
   .shell .strip p{font-size:16px;margin-top:6px}
   .shell .strip .art{width:128px}
@@ -662,15 +667,13 @@ svg{display:block;flex:none}
   #catlist .sec .group span{flex:none}
   #catlist .sec .group .cnt{display:inline-grid;place-items:center;min-width:26px;height:24px;padding:0 8px;border-radius:999px;background:#F1F3F6;font-size:13px;font-weight:600;color:var(--muted);font-family:var(--body)}
   #catlist .sec .group .kebab{margin-inline-start:auto}
-  #catlist .rows{display:block}
   #catlist .rows .item{min-height:64px;padding:8px 6px 8px 14px;border-radius:16px;background:transparent;box-shadow:none;break-inside:avoid;gap:10px}
-  #catlist .rows .item+.item{box-shadow:0 -1px 0 var(--hair)}
-  #catlist .rows .item:hover{background:#F6F7FA;box-shadow:none;transform:none}
-  #catlist .rows .item:hover+.item{box-shadow:none}
+  #catlist .rows{display:grid;gap:4px}
+  #catlist .rows .item:hover{background:#F4F6F9;box-shadow:none;transform:none}
   #catlist .rows .item h3{font-size:16px}
   #catlist .rows .item small{font-size:13.5px}
   #catlist .rows .send{width:42px;height:38px}
-  @container (min-width:760px){#catlist .rows{columns:2;column-gap:20px}}
+  @container (min-width:760px){#catlist .rows{grid-template-columns:1fr 1fr;column-gap:16px}}
   #catlist.one{max-width:720px}
 
   /* contacts as cards */
@@ -889,13 +892,9 @@ const SEED={
     {t:'נספח 6.12',u:'https://drive.google.com/file/d/1BURnrtUebgzTVYRSuc7ZlB_8bN0_q3Ry/view?usp=sharing'}
   ]
 };
-/* professions as in the live app; people are placeholders, not real contacts */
+/* professions as in the live app; the contact list starts empty */
 const PROFS=[['פסיכולוגים ילדים','sky'],['פסיכולוגים מבוגרים','lilac'],['קלינאיות תקשורת','clay'],['פסיכיאטרים','rose'],['מרפאות בעיסוק','sage']];
-const PEOPLE=[
-  {n:'שם לדוגמה א׳',p:'פסיכולוגים ילדים',ph:'050-000-0001'},{n:'שם לדוגמה ב׳',p:'פסיכולוגים מבוגרים',ph:'050-000-0002'},
-  {n:'שם לדוגמה ג׳',p:'קלינאיות תקשורת',ph:'050-000-0003'},{n:'שם לדוגמה ד׳',p:'פסיכיאטרים',ph:'050-000-0004'},
-  {n:'שם לדוגמה ה׳',p:'מרפאות בעיסוק',ph:'050-000-0005'}
-];
+const PEOPLE=[];
 
 
 /* =====================================================================
@@ -1041,7 +1040,7 @@ function home(){
     <header class="top">${brand()}</header>
     <label class="searchbox">${IC.search}<input id="q" type="search" enterkeyhint="search" placeholder="חיפוש טופס או קישור" value="${esc(st.q)}" autocomplete="off" aria-label="חיפוש"><button class="clear" id="qclear" type="button" aria-label="ניקוי החיפוש" ${has?'':'hidden'}>${IC.x}</button></label>
     <div class="grid" id="grid" ${has?'hidden':''}>${cards}
-      <button class="card" data-go="people" style="${vars('peri')};--i:7"><h2>מספרי מטפלים</h2><span class="n">${PEOPLE.length} אנשי מקצוע</span>${art('people',7)}</button>
+      <button class="card" data-go="people" style="${vars('peri')};--i:7"><h2>מספרי מטפלים</h2><span class="n">${PEOPLE.length?PEOPLE.length+' אנשי מקצוע':'עדיין ריק'}</span>${art('people',7)}</button>
     </div>
     <div class="list" id="res" ${has?'':'hidden'}></div>
   </div>`;
@@ -1056,7 +1055,7 @@ function catView(){
   const rows=fs.length?(st.reorder?fs.map(f=>f.d!=null?group(f):item(f,c.id,false,n++)).join(''):sections(fs,c.id)):`<div class="empty"><b>עדיין אין כאן כלום</b>מוסיפים טופס או קישור בכפתור ההוספה למעלה</div>`;
   return `<div class="screen fit shell">${side(c.id)}<div class="main">
     <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button>${st.reorder?'':`<button class="add-txt" data-addmenu="${c.id}" aria-haspopup="menu" aria-expanded="false">${IC.plus}הוספה</button>`}</header>
-    <section class="strip" style="${vars(c.p)}"><div class="tx"><h1>${c.name}</h1><p>${count(real(c.id).length)} · ${c.about}</p></div>${art(c.a)}</section>
+    <section class="strip" style="${vars(c.p)}"><div class="tx"><h1>${c.name}</h1><p>${count(real(c.id).length)} · ${c.about}</p>${st.reorder?'':`<button class="strip-add" data-addmenu="${c.id}" aria-haspopup="menu" aria-expanded="false">${IC.plus}הוספה</button>`}</div>${art(c.a)}</section>
     ${st.reorder?`<div class="reorder-bar"><span>גוררים את השורות לסדר החדש</span><button data-endsort>סיום</button></div>`:''}
     <div class="list ${st.reorder?'one':''}" id="catlist">${rows}</div>
   </div></div>`;
@@ -1067,13 +1066,13 @@ function peopleView(){
   const list=PEOPLE.map((p,i)=>({p,i})).filter(({p})=>!st.filter||p.p===st.filter);
   return `<div class="screen fit shell">${side('people')}<div class="main">
     <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button></header>
-    <section class="strip" style="${vars('peri')}"><div class="tx"><h1>מספרי מטפלים</h1><p>שמות ומספרים לדוגמה בלבד</p></div>${art('people')}</section>
-    <div class="hscroll"><button class="chip ${st.filter?'':'on'}" data-filter="">כולם</button>${PROFS.map(([p,k])=>`<button class="chip ${st.filter===p?'on':''}" style="${vars(k)}" data-filter="${p}">${p}</button>`).join('')}</div>
-    <div class="legend"><span><i class="lg-ic">${IC.userPlus}</i>שמירה</span><span><i class="lg-ic wa">${IC.wa}</i>שליחת כרטיס</span></div>
+    <section class="strip" style="${vars('peri')}"><div class="tx"><h1>מספרי מטפלים</h1><p>${PEOPLE.length?count(PEOPLE.length).replace('פריטים','אנשי מקצוע'):'אנשי המקצוע שעובדים עם השירות'}</p></div>${art('people')}</section>
+    ${PEOPLE.length?`<div class="hscroll"><button class="chip ${st.filter?'':'on'}" data-filter="">כולם</button>${PROFS.map(([p,k])=>`<button class="chip ${st.filter===p?'on':''}" style="${vars(k)}" data-filter="${p}">${p}</button>`).join('')}</div>
+    <div class="legend"><span><i class="lg-ic">${IC.userPlus}</i>שמירה</span><span><i class="lg-ic wa">${IC.wa}</i>שליחת כרטיס</span></div>`:''}
     <div class="list">${list.map(({p,i},n)=>`<div class="item person" style="${vars(profP(p.p))};--i:${n}"><span class="orb">${esc(p.n[0])}</span>
       <a class="txt" href="tel:${p.ph.replace(/\D/g,'')}" aria-label="חיוג אל ${esc(p.n)}"><h3>${esc(p.n)}</h3><small>${esc(p.p)}</small><small class="ph" dir="ltr">${esc(p.ph)}</small></a>
       <button class="ghost-ic" data-vcf="${i}" aria-label="שמירה באנשי הקשר" title="שמירה באנשי הקשר">${IC.userPlus}</button>
-      <button class="send" data-wacard="${i}" aria-label="שליחת כרטיס איש קשר בוואטסאפ" title="שליחה בוואטסאפ">${IC.wa}</button></div>`).join('')||`<div class="empty"><b>אין עדיין אנשי מקצוע בתחום הזה</b></div>`}</div>
+      <button class="send" data-wacard="${i}" aria-label="שליחת כרטיס איש קשר בוואטסאפ" title="שליחה בוואטסאפ">${IC.wa}</button></div>`).join('')||`<div class="empty"><b>${PEOPLE.length?'אין עדיין אנשי מקצוע בתחום הזה':'הרשימה ריקה כרגע'}</b>${PEOPLE.length?'':'שמות וטלפונים של אנשי המקצוע יופיעו כאן'}</div>`}</div>
   </div></div>`;
 }
 const vcard=p=>['BEGIN:VCARD','VERSION:3.0',`FN:${p.n}`,`N:${p.n};;;;`,`TEL;TYPE=CELL:${p.ph.replace(/[^\d+]/g,'')}`,`TITLE:${p.p}`,'ORG:שפ״ח שדרות','END:VCARD'].join('\r\n');
