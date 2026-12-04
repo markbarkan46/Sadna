@@ -127,6 +127,12 @@ svg{display:block;flex:none}
 .field{margin-top:12px}
 .field label{display:block;font-weight:500;font-size:14px;margin:0 4px 6px}
 .field input{width:100%;height:50px;border:1.5px solid var(--hair);border-radius:var(--r-m);background:#FAFBFC;padding:0 14px;font-size:16px}
+.field select,.field textarea{width:100%;border:1.5px solid var(--hair);border-radius:var(--r-m);background:#FAFBFC;padding:0 14px;font-size:16px;font-family:inherit;color:inherit}
+.field select{height:50px}
+.field textarea{padding:12px 14px;resize:none;line-height:1.45;display:block}
+.field select:focus,.field textarea:focus{outline:none;border-color:var(--s1);background:#fff}
+.person .note{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.sheet.mid{max-height:calc(100dvh - 32px);overflow-y:auto}
 .field input:focus{outline:none;border-color:var(--s1);background:#fff}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:16px}
 .btn svg{width:19px;height:19px}
@@ -617,7 +623,7 @@ svg{display:block;flex:none}
 /* a family of forms: one white panel, its name on a band in the category colour */
 .sec{display:block;padding:6px;border-radius:var(--r-l);background:#fff;box-shadow:var(--soft);animation:rise .45s var(--ease) backwards}
 .sec+.sec,.lead+.secs .sec:first-child{margin-top:6px}
-.sec .group{margin:0;padding:6px 4px 6px 14px;min-height:46px;gap:8px;justify-content:flex-start;border-radius:16px;background:var(--bg);color:color-mix(in srgb,var(--s2) 72%,#000);font-size:15.5px}
+.sec .group{margin:0;padding:6px 4px 6px 20px;min-height:46px;gap:8px;justify-content:flex-start;border-radius:16px;background:var(--bg);color:color-mix(in srgb,var(--s2) 72%,#000);font-size:15.5px}
 .sec .group span{flex:0 1 auto;min-width:0}
 .group .cnt{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.72);font-family:var(--body);font-size:12.5px;font-weight:600;color:inherit}
 .sec .group .kebab{margin-inline-start:auto;color:inherit}
@@ -685,7 +691,7 @@ svg{display:block;flex:none}
   #catlist .lead+.secs{margin-top:28px}
   #catlist .sec{container-type:inline-size;border-radius:24px;padding:8px}
   #catlist .sec+.sec,#catlist .lead+.secs .sec:first-child{margin-top:0}
-  #catlist .sec .group{min-height:52px;padding:6px 6px 6px 16px;font-size:17.5px;border-radius:18px}
+  #catlist .sec .group{min-height:52px;padding:6px 6px 6px 22px;font-size:17.5px;border-radius:18px}
   #catlist .sec .group .cnt{min-width:26px;height:24px;font-size:13px}
   #catlist .rows .item{min-height:64px;padding:8px 6px 8px 14px;border-radius:16px;background:transparent;box-shadow:none;break-inside:avoid;gap:10px}
   #catlist .rows{display:grid;gap:4px}
@@ -698,11 +704,12 @@ svg{display:block;flex:none}
 
   /* contacts as cards */
   .shell .list:not(#catlist){display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;align-content:start}
-  .shell .person{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-rows:1fr auto;align-items:center;gap:12px 8px;min-height:140px;padding:18px 18px 14px}
+  .shell .person{display:grid;grid-template-columns:auto 1fr auto auto auto;grid-template-rows:1fr auto;align-items:center;gap:12px 8px;min-height:140px;padding:18px 18px 14px}
   .shell .person .orb{grid-row:1;grid-column:1;align-self:start}
   .shell .person .txt{grid-row:1;grid-column:2/-1;align-self:start}
   .shell .person .ghost-ic{grid-row:2;grid-column:3}
   .shell .person .send{grid-row:2;grid-column:4}
+  .shell .person .kebab{grid-row:2;grid-column:5}
   .shell .list .empty{grid-column:1/-1}
 }
 </style>
@@ -914,7 +921,8 @@ const SEED={
 };
 /* professions as in the live app; the contact list starts empty */
 const PROFS=[['פסיכולוגים ילדים','sky'],['פסיכולוגים מבוגרים','lilac'],['קלינאיות תקשורת','clay'],['פסיכיאטרים','rose'],['מרפאות בעיסוק','sage']];
-const PEOPLE=[];
+const PKEY='shapach.people.v1';
+const PEOPLE=(()=>{try{return JSON.parse(localStorage.getItem(PKEY))||[]}catch(e){return[]}})();
 
 
 /* =====================================================================
@@ -1009,7 +1017,7 @@ function sections(fs,cid){
   close();
   return (lead?`<div class="lead">${lead}</div>`:'')+(secs?`<div class="secs">${secs}</div>`:'');
 }
-const group=(f,cnt)=>st.reorder?`<div class="group"><span>${esc(f.d)}</span>${GRIP}</div>`:`<div class="group"><span>${esc(f.d)}</span>${cnt!=null?`<b class="cnt">${cnt}</b>`:''}<button class="kebab" data-menu="${f.id}" aria-label="אפשרויות לכותרת" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button></div>`;
+const group=(f,cnt)=>st.reorder?`<div class="group"><span>${esc(f.d)}</span>${GRIP}</div>`:`<div class="group"><span>${esc(f.d)}</span><button class="kebab" data-menu="${f.id}" aria-label="אפשרויות לכותרת" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button></div>`;
 
 /* ---- drag to reorder: press the grip and move, by finger or mouse ---- */
 function sortable(list,rowSel,scroller,onDrop){
@@ -1085,15 +1093,43 @@ function catView(){
 function peopleView(){
   const list=PEOPLE.map((p,i)=>({p,i})).filter(({p})=>!st.filter||p.p===st.filter);
   return `<div class="screen fit shell">${side('people')}<div class="main">
-    <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button></header>
-    <section class="strip" style="${vars('peri')}"><div class="tx"><h1>מספרי מטפלים</h1><p>${PEOPLE.length?count(PEOPLE.length).replace('פריטים','אנשי מקצוע'):'אנשי המקצוע שעובדים עם השירות'}</p></div>${art('people')}</section>
+    <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button><button class="add-txt" data-addperson>${IC.plus}הוספה</button></header>
+    <section class="strip" style="${vars('peri')}"><div class="tx"><h1>מספרי מטפלים</h1><p>${PEOPLE.length?PEOPLE.length+' אנשי מקצוע':'אנשי המקצוע שעובדים עם השירות'}</p><button class="strip-add" data-addperson>${IC.plus}הוספה</button></div>${art('people')}</section>
     ${PEOPLE.length?`<div class="hscroll"><button class="chip ${st.filter?'':'on'}" data-filter="">כולם</button>${PROFS.map(([p,k])=>`<button class="chip ${st.filter===p?'on':''}" style="${vars(k)}" data-filter="${p}">${p}</button>`).join('')}</div>
     <div class="legend"><span><i class="lg-ic">${IC.userPlus}</i>שמירה</span><span><i class="lg-ic wa">${IC.wa}</i>שליחת כרטיס</span></div>`:''}
     <div class="list">${list.map(({p,i},n)=>`<div class="item person" style="${vars(profP(p.p))};--i:${n}"><span class="orb">${esc(p.n[0])}</span>
-      <a class="txt" href="tel:${p.ph.replace(/\D/g,'')}" aria-label="חיוג אל ${esc(p.n)}"><h3>${esc(p.n)}</h3><small>${esc(p.p)}</small><small class="ph" dir="ltr">${esc(p.ph)}</small></a>
+      <a class="txt" href="tel:${p.ph.replace(/\D/g,'')}" aria-label="חיוג אל ${esc(p.n)}"><h3>${esc(p.n)}</h3><small>${esc(p.p)}</small><small class="ph" dir="ltr">${esc(p.ph)}</small>${p.notes?`<small class="note">${esc(p.notes)}</small>`:''}</a>
       <button class="ghost-ic" data-vcf="${i}" aria-label="שמירה באנשי הקשר" title="שמירה באנשי הקשר">${IC.userPlus}</button>
-      <button class="send" data-wacard="${i}" aria-label="שליחת כרטיס איש קשר בוואטסאפ" title="שליחה בוואטסאפ">${IC.wa}</button></div>`).join('')||`<div class="empty"><b>${PEOPLE.length?'אין עדיין אנשי מקצוע בתחום הזה':'הרשימה ריקה כרגע'}</b>${PEOPLE.length?'':'שמות וטלפונים של אנשי המקצוע יופיעו כאן'}</div>`}</div>
+      <button class="send" data-wacard="${i}" aria-label="שליחת כרטיס איש קשר בוואטסאפ" title="שליחה בוואטסאפ">${IC.wa}</button>
+      <button class="kebab" data-pmenu="${i}" aria-label="אפשרויות" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button></div>`).join('')||`<div class="empty"><b>${PEOPLE.length?'אין עדיין אנשי מקצוע בתחום הזה':'הרשימה ריקה כרגע'}</b>${PEOPLE.length?'':'מוסיפים איש מקצוע ראשון בכפתור ההוספה'}</div>`}</div>
   </div></div>`;
+}
+const savePeople=()=>{PEOPLE.sort((x,y)=>x.n.localeCompare(y.n,'he'));try{localStorage.setItem(PKEY,JSON.stringify(PEOPLE))}catch(e){}};
+function personSheet(p){
+  const sh=sheet(`<h2>${p?'עריכת איש קשר':'איש קשר חדש'}</h2>
+    <div class="field"><label for="pn">שם מלא</label><input id="pn" value="${esc(p?.n||'')}" autocomplete="off"></div>
+    <div class="field"><label for="pp">תחום מקצועי</label><select id="pp"><option value="" disabled ${p?'':'selected'}>בחירת תחום</option>${PROFS.map(([x])=>`<option ${p?.p===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="field"><label for="pph">מספר טלפון</label><input id="pph" type="tel" inputmode="tel" dir="ltr" value="${esc(p?.ph||'')}" autocomplete="off"></div>
+    <div class="field"><label for="pno">הערות ותחומי התמחות</label><textarea id="pno" rows="3" placeholder="לדוגמה: מתמחה בטיפול CBT, עובדת בעיקר עם נוער">${esc(p?.notes||'')}</textarea></div>
+    <button class="btn" id="psave">${IC.check}שמירה</button>`,vars('peri'),'mid');
+  const $=s=>sh.querySelector(s);
+  // pasting a contact card fills the name and the number
+  sh.addEventListener('paste',e=>{const t=e.clipboardData?.getData('text')||'';if(!/BEGIN:VCARD/i.test(t))return;e.preventDefault();
+    const fn=(t.match(/^FN[^:]*:(.+)$/im)||[])[1],tel=(t.match(/^TEL[^:]*:(.+)$/im)||[])[1];
+    if(fn)$('#pn').value=fn.trim();if(tel)$('#pph').value=tel.trim();toast('פרטי איש הקשר הודבקו')});
+  $('#psave').onclick=()=>{
+    const n=$('#pn').value.trim(),pr=$('#pp').value,ph=$('#pph').value.trim(),notes=$('#pno').value.trim();
+    const miss=!n?$('#pn'):!pr?$('#pp'):!ph?$('#pph'):null;if(miss){flag(miss);miss.focus();return}
+    if(p)Object.assign(p,{n,p:pr,ph,notes});else PEOPLE.push({n,p:pr,ph,notes});
+    savePeople();closeSheet();render();toast(p?'איש הקשר עודכן':'איש הקשר נוסף');
+  };
+}
+function personMenu(btn,i){
+  const p=PEOPLE[i];
+  popMenu(btn,`<button role="menuitem" data-act="edit">${IC.edit}עריכה</button><div class="sep"></div><button role="menuitem" data-act="del" class="danger">${IC.trash}מחיקה</button>`,a=>{
+    if(a==='edit')personSheet(p);
+    else{PEOPLE.splice(i,1);savePeople();render();toast('איש הקשר נמחק',{label:'ביטול',run:()=>{PEOPLE.push(p);savePeople();render()}})}
+  });
 }
 const vcard=p=>['BEGIN:VCARD','VERSION:3.0',`FN:${p.n}`,`N:${p.n};;;;`,`TEL;TYPE=CELL:${p.ph.replace(/[^\d+]/g,'')}`,`TITLE:${p.p}`,'ORG:שפ״ח שדרות','END:VCARD'].join('\r\n');
 function vcfFile(p){return new File([vcard(p)],`${p.n}.vcf`,{type:'text/vcard'})}
@@ -1650,6 +1686,8 @@ document.addEventListener('click',e=>{
   else if(d.open){const L=locate(d.open);if(!L)return;if(L.f.qs)go('fill',{id:d.open});else openUrl(L.f.u)}
   else if(d.filter!==undefined){st.filter=d.filter||null;render()}
   else if(d.vcf)saveContact(PEOPLE[+d.vcf]);
+  else if('addperson' in d)personSheet();
+  else if(d.pmenu)personMenu(t,+d.pmenu);
   else if(d.wacard)sendContact(PEOPLE[+d.wacard]);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(menuEl){const b=menuBtn;closeMenu();b?.focus()}else closeSheet()}});
