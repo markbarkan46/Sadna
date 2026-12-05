@@ -14,7 +14,7 @@
    diverging warm→cool rating scale. */
 :root{
   --ink:#182E4B; --ink-2:#334F6D; --muted:#627486;
-  --bg:#F6FBFD; --paper:#FFFFFF; --line:#DBE4EB; --line-soft:#EBF1F6;
+  --bg:#ECF2F6; --paper:#FFFFFF; --line:#DBE4EB; --line-soft:#EBF1F6;
   --warm:#E5955D; --warm-tint:#FFEEDE;
   --cta:#00778D; --cta-deep:#005D75;
   --r1:#D36757; --r2:#E5AB66; --r3:#4BAAA5; --r4:#337AB0;
@@ -23,13 +23,13 @@
   --marker:'Amatic SC', 'Playpen Sans Hebrew', sans-serif;
   --ui:'IBM Plex Sans Hebrew', 'Arial', sans-serif;
   --rail-h:60px;
-  --shadow:0 1px 0 rgba(24,46,75,.04), 0 12px 28px -20px rgba(24,46,75,.35);
+  --shadow:0 0 0 1px rgba(24,46,75,.07), 0 1px 0 rgba(24,46,75,.05), 0 12px 28px -18px rgba(24,46,75,.36);
   --ease:cubic-bezier(.34,1.56,.64,1);
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--rail-h) + 14px)}
 body{margin:0;color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden;
-  background-color:var(--bg);background-image:radial-gradient(rgba(51,79,109,.13) 1px, transparent 1.2px);background-size:22px 22px}
+  background-color:var(--bg);background-image:radial-gradient(rgba(51,79,109,.15) 1px, transparent 1.2px);background-size:22px 22px}
 button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2.5px solid var(--warm);outline-offset:2px;border-radius:8px}
 
@@ -85,6 +85,8 @@ main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 .f label,.f .lbl{font-size:13px;font-weight:600;color:var(--muted);transition:color .2s}
 .f input{border:0;background:transparent;padding:3px 0;font-family:var(--hand);font-size:17px;width:100%;min-width:0;outline:none;color:var(--ink)}
 .f:focus-within{border-color:color-mix(in srgb, var(--c) 60%, transparent)}
+.sheet,.domain{transition:box-shadow .25s}
+.sheet:focus-within,.domain:focus-within{box-shadow:0 0 0 2px color-mix(in srgb, var(--c) 45%, transparent), 0 12px 28px -18px rgba(24,46,75,.36)}
 .f:focus-within label{color:var(--c)}
 .f input::placeholder{color:#AAB6C2}
 .f input[type=date]{min-height:32px;font-family:var(--ui);font-size:16px}
@@ -103,7 +105,7 @@ main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 .sheet-q{display:block;font-family:var(--hand);font-size:21px;font-weight:600;line-height:1.3;margin:0 0 4px;padding-right:26px;color:var(--ink)}
 .sheet-hint{color:var(--muted);font-size:14.5px;margin:0 0 8px;padding-right:26px}
 .write{display:block;width:100%;border:0;resize:none;outline:none;border-radius:6px;background:
-  repeating-linear-gradient(to bottom, transparent 0, transparent 35px, #DCEAF2 35px, #DCEAF2 36px) local;
+  repeating-linear-gradient(to bottom, transparent 0, transparent 35px, #C6DAE6 35px, #C6DAE6 36px) local;
   font-family:var(--hand);font-size:18px;line-height:36px;padding:0 26px 0 2px;min-height:180px;color:#1C3A5E;overflow:hidden;transition:background-color .6s}
 .write.short{min-height:108px}
 .write::placeholder{color:#A7B5C2}
