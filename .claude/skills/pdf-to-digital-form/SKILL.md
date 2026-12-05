@@ -51,7 +51,7 @@ There are 7 chapter colors (analogous hues from teal to blue) and they repeat cy
 
 - **Light, pleasant, lively**: a light background with dots, harmony following color theory (analogous teal to blue, a warm orange accent for the hand-drawn strokes), soft animations: a scribble under the title, chapter numbers drawn in when the chapter enters the screen.
 - **Handwriting font**: Amatic SC for big titles, Playpen Sans Hebrew for questions and for the text typed in the boxes, IBM Plex Sans Hebrew for small UI text.
-- **Writing on a notebook line**: a thick line close to the text, no word counter, no full-screen mode, no "+" writing suggestions.
+- **Writing areas stand out from the page**: a light blue-grey background (`--bg:#E5EDF3`), white cards with a thin edge, fields with a visible border, and each writing box in a framed light tint (`#F5F9FC`) with thick notebook lines close to the text. No word counter, no full-screen mode, no "+" writing suggestions.
 - **Dictation**: a mic button at the top-left corner of every writing box (he-IL).
 - **Nothing extra**: no caption, logo or service line at the bottom; the last tab (send) has no number and no checklist.
 - **PDF**: clean and simple to read. A heading per chapter, key-value pairs, a simple table for ratings with the rating next to the area name, no decorative lines, no footer line.
