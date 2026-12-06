@@ -245,6 +245,19 @@ main{flex:1}}
 .frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .mbox input[type=text],.mbox input[type=date],.mbox textarea,.mbox select{width:100%;font-size:16px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);min-height:46px;font-family:inherit}
 .mbox textarea{resize:vertical;line-height:1.5}
+.sched{display:grid;gap:6px}.schd{display:flex;align-items:center;justify-content:space-between;gap:8px}.schd .f{margin:0}
+.tpl{border:0;background:none;color:var(--staff2);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;padding:4px 0}
+.srow{display:grid;grid-template-columns:78px 78px minmax(0,1fr) 36px;gap:6px;align-items:center}
+.srow.sh span{font-size:13px;color:var(--mute);font-weight:600;padding-inline:4px}
+.mbox .srow input{min-height:42px!important;padding:8px 10px!important;font-size:15.5px!important}
+.mbox .srow input.tm{direction:ltr;text-align:center;padding:8px 4px!important;font-variant-numeric:tabular-nums}
+.mbox .srow input.bad{border-color:#d9534f!important}
+.srow .rm{width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:20px;cursor:pointer}.srow .rm:hover{background:var(--card);color:var(--ink)}
+#srows{display:grid;gap:6px}#srows:empty{display:none}
+.addrow{justify-self:start;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--staff2);font:inherit;font-weight:700;padding:6px 0;cursor:pointer}
+.addrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media(max-width:700px){.srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;row-gap:4px;background:var(--card);border-radius:12px;padding:6px}
+ .srow.sh{display:none}.srow .ct{grid-column:1/3;grid-row:2}.srow .rm{grid-column:3;grid-row:1/3}#srows{gap:8px}}
 .fh{margin:4px 0 0;font-size:13.5px;color:var(--mute)}
 .chk{display:flex;align-items:center;gap:8px;font-size:15px}
 .chk input{width:20px;height:20px}
@@ -362,8 +375,11 @@ body.scr-staff .bar{display:none}}
     <div class="frow"><div><label class="f" for="f-d">תאריך</label><input type="date" id="f-d" required></div>
     <div><label class="f" for="f-c">סוג</label><select id="f-c"></select></div></div>
     <div><label class="f" for="f-t">כותרת</label><input type="text" id="f-t" required></div>
-    <div><label class="f" for="f-s">שעות ופירוט</label><textarea id="f-s" rows="4" placeholder="13:30-15:00 מליאה&#10;15:00-16:00 מדריכים"></textarea><p class="fh">שורה לכל חלק, שעה ואז תיאור. בלי שעות האירוע יופיע בשורת כל היום.</p></div>
-    <div><label class="f" for="f-l">תורנות צהריים</label><input type="text" id="f-l" placeholder="שמות מופרדים בפסיקים"></div>
+    <div class="sched"><div class="schd"><span class="f">לו״ז</span><button type="button" class="tpl" id="ftpl">מילוי לו״ז יום שני</button></div>
+      <div class="srow sh" aria-hidden="true"><span>התחלה</span><span>סיום</span><span>תוכן</span><span></span></div>
+      <div id="srows"></div>
+      <button type="button" class="addrow" id="faddrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>הוספת שורה</button>
+      <p class="fh">בלי שעות, האירוע יופיע בשורת כל היום. את התורנים כותבים בשורת ארוחת הצהריים, למשל "ארוחת צהריים: דנה, משי".</p></div>
     <label class="chk"><input type="checkbox" id="f-light">שורת הערה קטנה בלבד, כמו נר חנוכה</label>
     <p class="ferr" id="ferr" role="alert"></p>
     <div class="fact"><button type="submit" class="pri" id="fsave">שמירה</button><button type="button" class="sec" id="fcancel">ביטול</button><button type="button" class="del" id="fdel">מחיקה</button></div>
@@ -732,18 +748,32 @@ function openEdit(id){
   if(!ADMIN)return;const e=id?E.find(x=>x.id===id):null;if(id&&!e)return;EDIT=e;
   $('eh').textContent=e?'עריכת אירוע':'אירוע חדש';
   $('f-d').value=e?e.d:key(view==='month'&&narrow()?SEL:A);$('f-c').value=e?e.c:'learn';$('f-t').value=e?e.t:'';
-  $('f-s').value=e&&e.segs?e.segs.map(s=>(s[0].replace('–','-')+' '+s[1]).trim()).join('\n'):'';$('f-l').value=e?e.lunch||'':'';$('f-light').checked=!!(e&&e.light);
+  $('srows').innerHTML='';(e&&e.segs||[]).forEach(s=>{const [a,b]=(s[0]||'').split(/[–-]/);addRow(pad(a),pad(b),s[1])});$('f-light').checked=!!(e&&e.light);
   $('ferr').textContent='';$('fdel').hidden=!e;$('fdel').classList.remove('sure');$('fdel').textContent='מחיקה';
   $('emod').hidden=false;$('ex').focus({preventScroll:true});
 }
 const closeEdit=()=>{$('emod').hidden=true;EDIT=null};
+const pad=v=>{v=(v||'').trim();const m=v.match(/^(\d{1,2}):(\d{2})$/);return m?m[1].padStart(2,'0')+':'+m[2]:''};
+function addRow(a='',b='',c=''){const r=document.createElement('div');r.className='srow';
+  r.innerHTML=`<input type="text" class="st tm" inputmode="numeric" maxlength="5" placeholder="10:00" aria-label="שעת התחלה" value="${a}"><input type="text" class="en tm" inputmode="numeric" maxlength="5" placeholder="11:00" aria-label="שעת סיום" value="${b}"><input type="text" class="ct" aria-label="תוכן" placeholder="למשל: מליאה" value="${esc(c||'')}"><button type="button" class="rm" aria-label="מחיקת שורה">×</button>`;
+  $('srows').appendChild(r);return r}
+const MONT=[['10:10','11:15','צוות ניהול'],['11:30','13:00','גיל רך'],['13:00','13:30','ארוחת צהריים: '],['13:30','15:00','מליאה'],['15:00','16:00','מדריכים']];
+$('faddrow').addEventListener('click',()=>addRow().querySelector('.st').focus());
+$('ftpl').addEventListener('click',()=>{const have=[...$('srows').querySelectorAll('.ct')].map(i=>i.value.trim());MONT.forEach(([a,b,c])=>{if(!have.some(h=>h.startsWith(c.replace(': ',''))))addRow(a,b,c)})});
+$('srows').addEventListener('focusout',e=>{const i=e.target;if(!i.classList.contains('tm'))return;let v=i.value.replace(/[^\d:]/g,'');if(/^\d{3,4}$/.test(v))v=v.slice(0,-2)+':'+v.slice(-2);if(/^\d{1,2}$/.test(v))v=v+':00';i.value=pad(v)||(v?i.value:'');i.classList.toggle('bad',!!i.value&&!pad(i.value))});
+$('srows').addEventListener('click',e=>{const b=e.target.closest('.rm');if(b)b.closest('.srow').remove()});
 const segRE=/^(\d{1,2}:\d{2})(?:\s*[–-]\s*(\d{1,2}:\d{2}))?\s+(.+)$/;
 async function saveEdit(ev){ev.preventDefault();
   const d=$('f-d').value,tt=$('f-t').value.trim();
   if(!DRE.test(d)){$('ferr').textContent='צריך לבחור תאריך.';return}
   if(!tt){$('ferr').textContent='צריך לכתוב כותרת.';return}
-  const segs=$('f-s').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(segRE);return m?[m[2]?m[1]+'–'+m[2]:m[1],m[3]]:['',l]});
-  const body={d,c:$('f-c').value,t:tt,lunch:$('f-l').value.trim(),light:$('f-light').checked};if(segs.length)body.segs=segs;
+  const rows=[...$('srows').querySelectorAll('.srow')].map(r=>({a:r.querySelector('.st').value,b:r.querySelector('.en').value,c:r.querySelector('.ct').value.trim()})).filter(r=>r.c);
+  if([...$('srows').querySelectorAll('.tm')].some(i=>i.value&&!pad(i.value))){$('ferr').textContent='יש שעה לא תקינה. כתבו שעה כמו 13:30.';return}
+  rows.forEach(r=>{r.a=pad(r.a);r.b=pad(r.b)});
+  rows.sort((x,y)=>(x.a||'99').localeCompare(y.a||'99'));
+  const segs=rows.map(r=>[r.a?(r.b?r.a+'–'+r.b:r.a):'',r.c]);
+  const lr=rows.find(r=>/^ארוחת צהריים/.test(r.c));const lunch=lr?(lr.c.split(':')[1]||'').trim():'';
+  const body={d,c:$('f-c').value,t:tt,lunch,light:$('f-light').checked};if(segs.length)body.segs=segs;
   const id=EDIT?EDIT.id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   $('fsave').disabled=true;$('ferr').textContent='';
   try{await DB.collection('events').doc(id).set(body);closeEdit();A=noSat(pd(d));SEL=A}catch(err){$('ferr').textContent=err&&err.code==='invalid_argument'?'השמירה לא הצליחה. נסו שוב.':'השמירה לא הצליחה. נסו שוב.'}
