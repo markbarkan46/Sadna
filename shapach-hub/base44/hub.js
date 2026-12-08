@@ -429,8 +429,8 @@ function catView(){
 function peopleView(){
   const list=PEOPLE.map((p,i)=>({p,i})).filter(({p})=>!st.filter||p.p===st.filter);
   return `<div class="screen fit shell">${side('people')}<div class="main">
-    <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button><button class="add-txt" data-addperson>${IC.plus}הוספה</button></header>
-    <section class="strip" style="${vars('peri')}"><div class="tx"><h1>מספרי מטפלים</h1><p>${PEOPLE.length?PEOPLE.length+' אנשי מקצוע':'אנשי המקצוע שעובדים עם השירות'}</p><button class="strip-add" data-addperson>${IC.plus}הוספה</button></div>${art('people')}</section>
+    <header class="top"><button class="back" data-go="home">${IC.back}כל התחומים</button><button class="add-txt" data-addperson aria-haspopup="menu" aria-expanded="false">${IC.plus}הוספה</button></header>
+    <section class="strip" style="${vars('peri')}"><div class="tx"><h1>מספרי מטפלים</h1><p>${PEOPLE.length?PEOPLE.length+' אנשי מקצוע':'אנשי המקצוע שעובדים עם השירות'}</p><button class="strip-add" data-addperson aria-haspopup="menu" aria-expanded="false">${IC.plus}הוספה</button></div>${art('people')}</section>
     ${PEOPLE.length?`<div class="hscroll"><button class="chip ${st.filter?'':'on'}" data-filter="">כולם</button>${PROFS.map(([p,k])=>`<button class="chip ${st.filter===p?'on':''}" style="${vars(k)}" data-filter="${p}">${p}</button>`).join('')}</div>
     <div class="legend"><span><i class="lg-ic">${IC.userPlus}</i>שמירה</span><span><i class="lg-ic wa">${IC.wa}</i>שליחת כרטיס</span></div>`:''}
     <div class="list">${list.map(({p,i},n)=>`<div class="item person" style="${vars(profP(p.p))};--i:${n}"><span class="orb">${esc(p.n[0])}</span>
@@ -441,6 +441,22 @@ function peopleView(){
   </div></div>`;
 }
 const savePeople=()=>{PEOPLE.sort((x,y)=>x.n.localeCompare(y.n,'he'));chain=chain.then(syncPeople).catch(failed)};
+/* the add button offers a contact or a new professional category */
+function peopleAddMenu(btn){
+  const B=(k,ic,l,h)=>`<button role="menuitem" class="two" data-act="${k}">${IC[ic]}<span class="mi">${l}<span class="mi-sub">${h}</span></span></button>`;
+  popMenu(btn,B('person','userPlus','איש קשר','שם, תחום וטלפון')+B('prof','list','קטגוריה','תחום מקצועי חדש לסינון ולבחירה'),k=>k==='prof'?profSheet():personSheet());
+}
+const PAL_ORDER=['sky','lilac','clay','rose','sage','teal','sand','peri'];
+function addProf(n){chain=chain.then(()=>ENT.Profession.create({name:n,order:PROFS.length})).catch(failed);const used=PROFS.map(x=>x[1]);const k=PAL_ORDER.find(x=>!used.includes(x))||PAL_ORDER[PROFS.length%PAL_ORDER.length];PROFS.push([n,k])}
+function profSheet(){
+  const sh=sheet(`<h2>קטגוריה חדשה</h2>
+    <div class="field"><label for="prn">שם הקטגוריה</label><input id="prn" autocomplete="off" placeholder="לדוגמה: עובדות סוציאליות"></div>
+    <button class="btn" id="prsave">${IC.check}שמירה</button>`,vars('peri'),'mid');
+  sh.querySelector('#prsave').onclick=()=>{const inp=sh.querySelector('#prn'),n=inp.value.trim();
+    if(!n){flag(inp);return}
+    if(PROFS.some(([x])=>x===n)){toast('הקטגוריה כבר קיימת');return}
+    addProf(n);closeSheet();render();toast('הקטגוריה נוספה')};
+}
 function personSheet(p){
   const sh=sheet(`<h2>${p?'עריכת איש קשר':'איש קשר חדש'}</h2>
     <div class="field"><label for="pn">שם מלא</label><input id="pn" value="${esc(p?.n||'')}" autocomplete="off"></div>
@@ -1022,7 +1038,7 @@ document.addEventListener('click',e=>{
   else if(d.open){const L=locate(d.open);if(!L)return;if(L.f.qs)go('fill',{id:d.open});else openUrl(L.f.u)}
   else if(d.filter!==undefined){st.filter=d.filter||null;render()}
   else if(d.vcf)saveContact(PEOPLE[+d.vcf]);
-  else if('addperson' in d)personSheet();
+  else if('addperson' in d)peopleAddMenu(t);
   else if(d.pmenu)personMenu(t,+d.pmenu);
   else if(d.wacard)sendContact(PEOPLE[+d.wacard]);
 });

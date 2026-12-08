@@ -713,3 +713,24 @@ svg{display:block;flex:none}
   .shell .person .kebab{grid-row:2;grid-column:5}
   .shell .list .empty{grid-column:1/-1}
 }
+
+/* ---------- home: tighter top, all categories visible without scrolling ---------- */
+.home{padding-top:calc(env(safe-area-inset-top) + 8px)}
+.home .brand{padding-bottom:2px}
+.home .brand .n2{margin-bottom:2px}
+.home .searchbox{margin-top:10px}
+.home .grid{margin-top:10px}
+@media(min-width:700px){
+  .screen.fit.home{height:100dvh;min-height:0;overflow:hidden}
+  .home{padding-top:20px}
+  .home .brand .n2{margin-bottom:3px}
+  .home .searchbox{margin-top:12px}
+  .home .grid{flex:1;min-height:0;max-height:none;margin-top:14px;grid-auto-rows:minmax(0,1fr)}
+  .home .card{aspect-ratio:auto;min-height:0}
+  .home #res{flex:1;min-height:0;overflow-y:auto}
+}
+@media(min-width:1024px){
+  .home{padding-top:24px}
+  .home .searchbox{margin-top:14px}
+  .home .grid{margin-top:18px}
+}

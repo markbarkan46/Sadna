@@ -92,6 +92,7 @@ app=R(app,"addEventListener('hashchange',()=>{const m=/^#f=(.+)$/.exec(location.
  "addEventListener('hashchange',()=>{const id=linkTarget();const L=id&&locate(id);if(L&&L.f.qs){st.shared=true;go('fill',{id:L.f.id})}});")
 app=R(app,"  const m=/^#f=(.+)$/.exec(location.hash);const L=m&&locate(decodeURIComponent(m[1]));\n  if(L&&L.f.qs){st.view='fill';st.id=L.f.id}",
  "  const id=linkTarget();const L=id&&locate(id);\n  if(L&&L.f.qs){st.view='fill';st.id=L.f.id;st.shared=true}")
+app=R(app,"function addProf(n){const used=PROFS.map(x=>x[1]);","function addProf(n){chain=chain.then(()=>ENT.Profession.create({name:n,order:PROFS.length})).catch(failed);const used=PROFS.map(x=>x[1]);")
 assert 'localStorage.setItem(KEY' not in app and 'PKEY' not in app
 js="/* שפ״ח שדרות · מרחב דיגיטלי — the hub UI, fed by Base44 entities (FormCategory, HubForm, Profession, Professional) */\n/* eslint-disable */\nexport function startHub(API){\n"+art+"\n"+data+"\n"+app+"\n}\n"
 open(D+'b44/hub.js','w').write(js);open(D+'b44/hub.css','w').write(css.strip()+'\n')
