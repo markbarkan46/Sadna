@@ -205,7 +205,7 @@ const SEED={
 /* professions as in the live app; the contact list starts empty */
 const PROF_LOOK=[['פסיכולוגים ילדים','sky'],['פסיכולוגים מבוגרים','lilac'],['קלינאיות תקשורת','clay'],['פסיכיאטרים','rose'],['מרפאות בעיסוק','sage']];
 const CATS=API.cats.map((r,i)=>{const L=CAT_LOOK.find(c=>c.name===r.name);const B=L||CAT_LOOK[i%CAT_LOOK.length];return{...B,id:r.id,name:r.name||'',about:L?B.about:''}});
-const PROFS=API.profs.length?API.profs.map((r,i)=>[r.name||'',(PROF_LOOK.find(x=>x[0]===r.name)||PROF_LOOK[i%PROF_LOOK.length])[1]]):PROF_LOOK;
+const PROFS=API.profs.length?API.profs.map((r,i)=>[r.name||'',(PROF_LOOK.find(x=>x[0]===r.name)||PROF_LOOK[i%PROF_LOOK.length])[1],r.id]):PROF_LOOK;
 const PEOPLE=API.people.map(r=>({id:r.id,n:r.name||'',p:r.profession||'',ph:r.phone||'',notes:r.notes||''}));
 
 
@@ -444,18 +444,49 @@ const savePeople=()=>{PEOPLE.sort((x,y)=>x.n.localeCompare(y.n,'he'));chain=chai
 /* the add button offers a contact or a new professional category */
 function peopleAddMenu(btn){
   const B=(k,ic,l,h)=>`<button role="menuitem" class="two" data-act="${k}">${IC[ic]}<span class="mi">${l}<span class="mi-sub">${h}</span></span></button>`;
-  popMenu(btn,B('person','userPlus','איש קשר','שם, תחום וטלפון')+B('prof','list','קטגוריה','תחום מקצועי חדש לסינון ולבחירה'),k=>k==='prof'?profSheet():personSheet());
+  popMenu(btn,B('person','userPlus','איש קשר','שם, תחום וטלפון')+B('prof','list','קטגוריות','הוספה, שינוי שם ומחיקה'),k=>k==='prof'?profSheet():personSheet());
 }
 const PAL_ORDER=['sky','lilac','clay','rose','sage','teal','sand','peri'];
-function addProf(n){chain=chain.then(()=>ENT.Profession.create({name:n,order:PROFS.length})).catch(failed);const used=PROFS.map(x=>x[1]);const k=PAL_ORDER.find(x=>!used.includes(x))||PAL_ORDER[PROFS.length%PAL_ORDER.length];PROFS.push([n,k])}
+/* hook for the hosted build: persists category changes (add / ren / del) */
+/* categories live in the Profession entity; PROFS items carry the record id at [2] */
+let onProf=(kind,it)=>{chain=chain.then(async()=>{
+  if(kind==='add'){const r=await ENT.Profession.create({name:it[0],order:PROFS.indexOf(it)});it[2]=r.id}
+  else if(kind==='ren'){if(it[2])await ENT.Profession.update(it[2],{name:it[0]});else{const r=await ENT.Profession.create({name:it[0],order:PROFS.indexOf(it)});it[2]=r.id}}
+  else if(kind==='del'&&it[2])await ENT.Profession.delete(it[2]);
+}).catch(failed)};
+function addProf(n){const used=PROFS.map(x=>x[1]);const k=PAL_ORDER.find(x=>!used.includes(x))||PAL_ORDER[PROFS.length%PAL_ORDER.length];const it=[n,k];PROFS.push(it);onProf('add',it);return it}
+/* categories: one sheet to add, rename and delete */
 function profSheet(){
-  const sh=sheet(`<h2>קטגוריה חדשה</h2>
-    <div class="field"><label for="prn">שם הקטגוריה</label><input id="prn" autocomplete="off" placeholder="לדוגמה: עובדות סוציאליות"></div>
-    <button class="btn" id="prsave">${IC.check}שמירה</button>`,vars('peri'),'mid');
-  sh.querySelector('#prsave').onclick=()=>{const inp=sh.querySelector('#prn'),n=inp.value.trim();
-    if(!n){flag(inp);return}
-    if(PROFS.some(([x])=>x===n)){toast('הקטגוריה כבר קיימת');return}
-    addProf(n);closeSheet();render();toast('הקטגוריה נוספה')};
+  const sh=sheet('<div class="cm"></div>',vars('peri'),'mid');const box=sh.querySelector('.cm');let editing=-1;
+  const nOf=n=>PEOPLE.filter(p=>p.p===n).length;
+  const paint=()=>{
+    box.innerHTML=`<h2>קטגוריות</h2><p class="sub">התחומים שלפיהם מסננים ובוחרים אנשי קשר</p>
+    <ul class="cm-list">${PROFS.map(([n,k],i)=>editing===i
+      ?`<li class="cm-row ed" style="${vars(k)}"><i class="dot"></i><input class="cm-in" value="${esc(n)}" aria-label="שם הקטגוריה" autocomplete="off"><button class="cm-ic ok" data-ok="${i}" aria-label="שמירת השם">${IC.check}</button><button class="cm-ic" data-cancel aria-label="ביטול">${IC.x}</button></li>`
+      :`<li class="cm-row" style="${vars(k)}"><i class="dot"></i><span class="cm-n">${esc(n)}</span><small>${nOf(n)||''}</small><button class="cm-ic" data-ren="${i}" aria-label="שינוי שם ${esc(n)}">${IC.edit}</button><button class="cm-ic del" data-del="${i}" aria-label="מחיקת ${esc(n)}">${IC.trash}</button></li>`).join('')
+      ||'<li class="cm-empty">עדיין אין קטגוריות</li>'}</ul>
+    <div class="cm-add"><input id="prn" autocomplete="off" placeholder="שם קטגוריה חדשה" aria-label="שם קטגוריה חדשה"><button class="cm-addb" id="prsave">${IC.plus}הוספה</button></div>`;
+    const ed=box.querySelector('.cm-in');if(ed){ed.focus();ed.select();ed.onkeydown=e=>{if(e.key==='Enter')rename(editing,ed);if(e.key==='Escape'){editing=-1;paint()}}}
+    const add=box.querySelector('#prn');add.onkeydown=e=>{if(e.key==='Enter')create(add)};
+  };
+  const taken=(n,skip)=>PROFS.some(([x],i)=>i!==skip&&x===n);
+  const create=inp=>{const n=inp.value.trim();if(!n){flag(inp);return}if(taken(n,-1)){toast('הקטגוריה כבר קיימת');flag(inp);return}
+    addProf(n);paint();render();toast('הקטגוריה נוספה')};
+  const rename=(i,inp)=>{const n=inp.value.trim(),it=PROFS[i];if(!n){flag(inp);return}if(taken(n,i)){toast('יש כבר קטגוריה בשם הזה');flag(inp);return}
+    const old=it[0];editing=-1;if(n!==old){it[0]=n;PEOPLE.forEach(p=>{if(p.p===old)p.p=n});if(st.filter===old)st.filter=n;onProf('ren',it);savePeople()}
+    paint();render();if(n!==old)toast('השם עודכן')};
+  const remove=i=>{const it=PROFS[i],n=it[0],who=PEOPLE.filter(p=>p.p===n);
+    PROFS.splice(i,1);who.forEach(p=>p.p='');if(st.filter===n)st.filter=null;onProf('del',it);if(who.length)savePeople();editing=-1;
+    if(document.body.contains(box))paint();render();
+    toast(who.length?`הקטגוריה נמחקה. ${who.length===1?'איש קשר אחד נשאר':who.length+' אנשי קשר נשארו'} ללא קטגוריה`:'הקטגוריה נמחקה',{label:'ביטול',run:()=>{
+      const back=[n,it[1]];PROFS.splice(Math.min(i,PROFS.length),0,back);who.forEach(p=>p.p=n);onProf('add',back);if(who.length)savePeople();if(document.body.contains(box))paint();render()}})};
+  box.onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+    if(t.id==='prsave')create(box.querySelector('#prn'));
+    else if(d.ren!==undefined){editing=+d.ren;paint()}
+    else if(d.ok!==undefined)rename(+d.ok,box.querySelector('.cm-in'));
+    else if('cancel' in d){editing=-1;paint()}
+    else if(d.del!==undefined)remove(+d.del)};
+  paint();
 }
 function personSheet(p){
   const sh=sheet(`<h2>${p?'עריכת איש קשר':'איש קשר חדש'}</h2>

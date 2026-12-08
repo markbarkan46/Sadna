@@ -14,7 +14,7 @@ data=R(data,'const CATS=[','const CAT_LOOK=[')
 data=R(data,"const PROFS=[","const PROF_LOOK=[")
 data=R(data,"const PKEY='shapach.people.v1';\nconst PEOPLE=(()=>{try{return JSON.parse(localStorage.getItem(PKEY))||[]}catch(e){return[]}})();",
 """const CATS=API.cats.map((r,i)=>{const L=CAT_LOOK.find(c=>c.name===r.name);const B=L||CAT_LOOK[i%CAT_LOOK.length];return{...B,id:r.id,name:r.name||'',about:L?B.about:''}});
-const PROFS=API.profs.length?API.profs.map((r,i)=>[r.name||'',(PROF_LOOK.find(x=>x[0]===r.name)||PROF_LOOK[i%PROF_LOOK.length])[1]]):PROF_LOOK;
+const PROFS=API.profs.length?API.profs.map((r,i)=>[r.name||'',(PROF_LOOK.find(x=>x[0]===r.name)||PROF_LOOK[i%PROF_LOOK.length])[1],r.id]):PROF_LOOK;
 const PEOPLE=API.people.map(r=>({id:r.id,n:r.name||'',p:r.profession||'',ph:r.phone||'',notes:r.notes||''}));""")
 
 # ---- store: build FORMS from HubForm records, persist every change back ----
@@ -92,7 +92,12 @@ app=R(app,"addEventListener('hashchange',()=>{const m=/^#f=(.+)$/.exec(location.
  "addEventListener('hashchange',()=>{const id=linkTarget();const L=id&&locate(id);if(L&&L.f.qs){st.shared=true;go('fill',{id:L.f.id})}});")
 app=R(app,"  const m=/^#f=(.+)$/.exec(location.hash);const L=m&&locate(decodeURIComponent(m[1]));\n  if(L&&L.f.qs){st.view='fill';st.id=L.f.id}",
  "  const id=linkTarget();const L=id&&locate(id);\n  if(L&&L.f.qs){st.view='fill';st.id=L.f.id;st.shared=true}")
-app=R(app,"function addProf(n){const used=PROFS.map(x=>x[1]);","function addProf(n){chain=chain.then(()=>ENT.Profession.create({name:n,order:PROFS.length})).catch(failed);const used=PROFS.map(x=>x[1]);")
+app=R(app,"let onProf=()=>{};",r"""/* categories live in the Profession entity; PROFS items carry the record id at [2] */
+let onProf=(kind,it)=>{chain=chain.then(async()=>{
+  if(kind==='add'){const r=await ENT.Profession.create({name:it[0],order:PROFS.indexOf(it)});it[2]=r.id}
+  else if(kind==='ren'){if(it[2])await ENT.Profession.update(it[2],{name:it[0]});else{const r=await ENT.Profession.create({name:it[0],order:PROFS.indexOf(it)});it[2]=r.id}}
+  else if(kind==='del'&&it[2])await ENT.Profession.delete(it[2]);
+}).catch(failed)};""")
 assert 'localStorage.setItem(KEY' not in app and 'PKEY' not in app
 js="/* שפ״ח שדרות · מרחב דיגיטלי — the hub UI, fed by Base44 entities (FormCategory, HubForm, Profession, Professional) */\n/* eslint-disable */\nexport function startHub(API){\n"+art+"\n"+data+"\n"+app+"\n}\n"
 open(D+'b44/hub.js','w').write(js);open(D+'b44/hub.css','w').write(css.strip()+'\n')
