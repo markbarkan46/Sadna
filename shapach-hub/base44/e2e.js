@@ -44,7 +44,7 @@ await await menuDo(p.locator('#catlist .item',{hasText:t0+' X'}).first(),'edit')
 // people: add, then delete
 await p.click('.back');await p.waitForTimeout(300);
 const pc=await p.$('[data-go="people"]');if(pc){await pc.click();await p.waitForTimeout(400);
- await p.click('[data-addperson]');await p.fill('#pn','בדיקה בדיקה');await p.selectOption('#pp',{index:1});await p.fill('#pph','0500000000');await p.click('#psave');await p.waitForTimeout(2000);
+ await p.locator('[data-addperson]:visible').first().click();await mact('person');await p.fill('#pn','בדיקה בדיקה');await p.selectOption('#pp',{index:1});await p.fill('#pph','0500000000');await p.click('#psave');await p.waitForTimeout(2000);
  L=await log();if(!live)ok(L.some(x=>x[0]==='create'&&x[1]==='Professional'),'contact creates Professional');
  await p.screenshot({path:OUT+'-people.png'});
  await menuDo(p.locator('.person',{hasText:'בדיקה בדיקה'}),'del');await p.waitForTimeout(800);
