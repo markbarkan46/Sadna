@@ -252,7 +252,30 @@ svg{display:block;flex:none}
 .gp[aria-pressed=true]{background:var(--s2);border-color:var(--s2);color:#fff}
 .gnote{width:100%;margin-top:8px;height:40px;border:1.5px solid var(--hair);border-radius:12px;background:#fff;padding:0 12px;font-size:14.5px}
 .gnote:focus{outline:none;border-color:var(--s1)}
-.q.bad .pt,.q.bad .gp{border-color:#E08A6B}
+.q.bad .pt,.q.bad .gp,.q.bad .tb-in{border-color:#E08A6B}
+/* table: cards on mobile, a real table from 700px */
+.tb{display:flex;flex-direction:column;gap:8px}
+.tb-h{display:none}
+.tb-r{padding:10px 12px 12px;border-radius:var(--r-m);background:#F7F9FB;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tb-rn{font-size:14.5px;font-weight:600;color:var(--ink)}
+.tb.free .tb-rn{font-family:var(--display);font-size:15px;color:var(--s2)}
+.q .tb-c{display:flex;flex-direction:column;gap:4px;margin:0;font-weight:400;min-width:0}
+.tb-c small{font-size:12.5px;color:var(--muted);padding-inline:4px}
+.q .tb-in{display:block;width:100%;min-width:0;min-height:44px;height:44px;padding:10px 12px;border-radius:12px;background:#fff;font-size:15px;line-height:1.4;resize:none;overflow:hidden}
+@media(min-width:700px){
+  .tb{gap:0;border:1.5px solid var(--hair);border-radius:var(--r-m);overflow:hidden}
+  .tb-h,.tb-r{display:grid;grid-template-columns:minmax(0,.8fr) repeat(var(--c),minmax(0,1fr));gap:0;padding:0;border-radius:0;background:none}
+  .tb.free .tb-h,.tb.free .tb-r{grid-template-columns:40px repeat(var(--c),minmax(0,1fr))}
+  .tb-h{background:var(--bg)}
+  .tb-h span{padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+  .tb-r{border-top:1.5px solid var(--hair)}
+  .tb-rn{padding:12px;font-size:14.5px;background:#FAFBFC;overflow-wrap:anywhere}
+  .tb.free .tb-rn{text-align:center;padding-inline:0}
+  .tb-c small{display:none}
+  .tb-h span+span,.tb-c{border-inline-start:1.5px solid var(--hair)}
+  .q .tb-in{border:0;border-radius:0;background:#fff;min-height:46px;height:100%;font-size:15px}
+  .q .tb-in:focus{background:#F6FAFD;box-shadow:inset 0 0 0 2px var(--s1)}
+}
 .q[hidden]{display:none}
 .cta{background:var(--wa);box-shadow:0 14px 26px -14px rgba(37,165,95,.8)}
 
@@ -334,6 +357,10 @@ svg{display:block;flex:none}
 .mini .ch i.sq{border-radius:3px}
 .mini .dots{display:flex;gap:5px}
 .mini .dots b{width:24px;height:24px;border-radius:8px;background:#F3F5F8;display:grid;place-items:center;font-weight:600;font-size:12px;color:var(--ink-2)}
+.mini .tbm{flex:1 1 100%;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:1px;background:#E3E7EC;border:1px solid #E3E7EC;border-radius:9px;overflow:hidden}
+.mini .tbm i{font-style:normal;height:24px;padding:0 8px;display:flex;align-items:center;font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;min-width:0}
+.mini .tbm i.h{background:#F3F5F8;font-weight:500}
+.ed-lab small{font-weight:400;color:var(--muted);margin-inline-start:6px}
 .mini .sigl{flex:1;height:30px;border-bottom:1.5px dashed #C5CCD6}
 .mini .tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;background:#F1EEF9;color:#5B4B86;font-size:12px}
 .mini .tag svg{width:13px;height:13px}
@@ -877,6 +904,7 @@ const IC={
   userPlus:S('<circle cx="10" cy="8" r="3.4"/><path d="M3.5 19.5c.7-3.3 3.3-5 6.5-5 1.5 0 2.9.4 4 1.1"/><path d="M18 13v6M15 16h6"/>',1.9),
   scale:S('<path d="M4 16h16"/><circle cx="6" cy="16" r="1.6"/><circle cx="12" cy="16" r="1.6"/><circle cx="18" cy="16" r="2.6"/><path d="M4 9h7"/>',1.8),
   gridI:S('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M10 4.5v15"/>',1.7),
+  tableI:S('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M9 9.5v10M14.8 9.5v10M3.5 14.5h17"/>',1.7),
   cal:S('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',1.8),
   branch:S('<circle cx="6" cy="5.5" r="2"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7.5v9M18 11c0 3-3 4-7 4H6"/>',1.8),
   dup:S('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M4 15V6a2 2 0 0 1 2-2h9"/>',1.8),
@@ -980,7 +1008,7 @@ const PEOPLE=(()=>{try{return JSON.parse(localStorage.getItem(PKEY))||[]}catch(e
 
 /* =====================================================================
    store: forms are objects; questions are {id,k,t,r,...}
-   k: t text · c choice · d dropdown · scale · grid · date · s signature · sec chapter
+   k: t text · c choice · d dropdown · scale · grid · tbl table · date · s signature · sec chapter
    edits, deletions and new forms are kept on this device
    ===================================================================== */
 const KEY='shapach.forms.v2',OLDKEY='shapach.forms.v1';
@@ -1254,6 +1282,10 @@ function fieldHTML(q){
   if(q.k==='grid')return `<div ${attrs}><span class="lab">${lab}</span>
     <div class="legend-sc">${q.o.map((o,i)=>`<span><b>${i+1}</b>${esc(o)}</span>`).join('')}</div>
     <div class="gq">${(q.rows||[]).map((r,ri)=>`<div class="grow" data-ri="${ri}"><span class="gname">${esc(r)}</span><div class="gpts" style="--n:${q.o.length}">${q.o.map((o,i)=>`<button type="button" class="gp" aria-pressed="false" aria-label="${esc(r)}: ${i+1}, ${esc(o)}">${i+1}</button>`).join('')}</div>${q.note?`<input class="gnote" placeholder="הערה (לא חובה)" aria-label="הערה: ${esc(r)}">`:''}</div>`).join('')}</div></div>`;
+  if(q.k==='tbl'){const rows=q.rows&&q.rows.length?q.rows:[''],named=rows.some(Boolean);
+    return `<div ${attrs}><span class="lab">${lab}</span><div class="tb${named?'':' free'}" style="--c:${q.cols.length}">
+    <div class="tb-h" aria-hidden="true"><span></span>${q.cols.map(c=>`<span>${esc(c)}</span>`).join('')}</div>
+    ${rows.map((r,ri)=>`<div class="tb-r"><span class="tb-rn">${r?esc(r):ri+1}</span>${q.cols.map((c,ci)=>`<label class="tb-c"><small>${esc(c)}</small><textarea class="tb-in" rows="1" data-ri="${ri}" data-ci="${ci}" aria-label="${r?esc(r)+', ':`שורה ${ri+1}, `}${esc(c)}"></textarea></label>`).join('')}</div>`).join('')}</div></div>`}
   return `<div ${attrs}><label for="${id}">${lab}</label>${q.long?`<textarea id="${id}" placeholder="אפשר לכתוב בחופשיות"></textarea>`:`<input id="${id}" autocomplete="off">`}</div>`;
 }
 function fillView(){
@@ -1275,9 +1307,10 @@ function readQ(el,q){
   if(q.k==='c')return [...el.querySelectorAll('.pick[aria-pressed=true]')].map(b=>b.textContent.trim());
   if(q.k==='scale'){const i=[...el.querySelectorAll('.pt')].findIndex(b=>b.getAttribute('aria-pressed')==='true');return i<0?null:i}
   if(q.k==='grid')return{rows:[...el.querySelectorAll('.grow')].map(r=>{const i=[...r.querySelectorAll('.gp')].findIndex(b=>b.getAttribute('aria-pressed')==='true');return i<0?null:i}),notes:[...el.querySelectorAll('.grow')].map(r=>r.querySelector('.gnote')?.value.trim()||'')};
+  if(q.k==='tbl'){const cells=[];el.querySelectorAll('.tb-in').forEach(t=>{(cells[+t.dataset.ri]??=[])[+t.dataset.ci]=t.value.trim()});return{cells}}
   return el.querySelector('input,textarea,select').value.trim();
 }
-const answered=(q,v)=>q.k==='c'?v.length>0:q.k==='scale'?v!=null:q.k==='grid'?v.rows.every(x=>x!=null):!!v;
+const answered=(q,v)=>q.k==='c'?v.length>0:q.k==='scale'?v!=null:q.k==='grid'?v.rows.every(x=>x!=null):q.k==='tbl'?v.cells.some(r=>r&&r.some(Boolean)):!!v;
 /* the value a condition compares against: a label, or the chosen options */
 function condMatch(src,v,want){if(src.k==='c')return v.includes(want);if(src.k==='scale')return v!=null&&src.o[v]===want;return v===want}
 function bindFill(){
@@ -1306,7 +1339,7 @@ function bindFill(){
       b.querySelector('.meter i').style.width=(qs.length?d/qs.length*100:100)+'%'});
     return vis;
   }
-  fm.addEventListener('input',e=>{e.target.closest('.q')?.classList.remove('bad');refresh()});
+  fm.addEventListener('input',e=>{if(e.target.classList.contains('tb-in'))grow(e.target);e.target.closest('.q')?.classList.remove('bad');refresh()});
   fm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q');
     if(b.classList.contains('pick')){const multi=q.dataset.multi==='1',on=b.getAttribute('aria-pressed')!=='true';if(!multi)q.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on)}
     else if(b.classList.contains('pt'))q.querySelectorAll('.pt').forEach(x=>x.setAttribute('aria-pressed',x===b&&x.getAttribute('aria-pressed')!=='true'));
@@ -1356,6 +1389,7 @@ const QTYPES=[
   ['d','רשימה נפתחת','list','בחירה אחת מתוך רשימה'],
   ['scale','סולם','scale','דירוג בדרגות, למשל 1 עד 5'],
   ['grid','טבלת דירוג','gridI','כמה נושאים על אותו סולם'],
+  ['tbl','טבלה','tableI','עמודות ושורות למילוי חופשי'],
   ['date','תאריך','cal','בחירה מלוח שנה'],
   ['s','חתימה','sign','חתימה באצבע על המסך'],
   ['sec','פרק','heading','כותרת שמחלקת את הטופס']];
@@ -1364,13 +1398,15 @@ function fixType(q){
   if((q.k==='c'||q.k==='d')&&!(q.o&&q.o.length))q.o=['',''];
   if((q.k==='scale'||q.k==='grid')&&!(q.o&&q.o.length>1&&q.o.length<=7))q.o=[...DEF_SCALE];
   if(q.k==='grid'&&!(q.rows&&q.rows.length))q.rows=['',''];
+  if(q.k==='tbl'){if(!(q.cols&&q.cols.length))q.cols=['',''];if(!(q.rows&&q.rows.length))q.rows=['','','']}
   if(q.k==='sec'){q.r=false;delete q.show}
   return q;
 }
 const newQ=k=>fixType({id:nid('q'),k,t:'',r:false});
-const LIMITS=(q,key)=>key==='o'&&(q.k==='scale'||q.k==='grid')?[2,7]:[1,40];
-const ADD_LABEL={o:'הוספת אפשרות',rows:'הוספת נושא'};
+const LIMITS=(q,key)=>key==='o'&&(q.k==='scale'||q.k==='grid')?[2,7]:key==='cols'?[1,8]:[1,40];
+const ADD_LABEL={o:'הוספת אפשרות',rows:'הוספת נושא',cols:'הוספת עמודה'};
 const grow=el=>{if(!el)return;el.style.height='auto';el.style.height=el.scrollHeight+'px'};
+addEventListener('resize',()=>document.querySelectorAll('.tb-in').forEach(t=>t.value&&grow(t)));
 
 function builderView(){
   const d=st.draft,c=catOf(st.cat);
@@ -1394,6 +1430,7 @@ function mini(q){
   else if(q.k==='d')h=`<span class="ln-ph">${o.length?`בחירה מתוך ${o.length} אפשרויות`:'רשימה ריקה'}</span>`;
   else if(q.k==='scale')h=`<span class="dots">${q.o.map((_,j)=>`<b>${j+1}</b>`).join('')}</span><span class="more">${esc(q.o[0]||'')} עד ${esc(q.o[q.o.length-1]||'')}</span>`;
   else if(q.k==='grid'){const r=(q.rows||[]).filter(Boolean);h=r.length?r.slice(0,3).map(x=>`<span class="ch">${esc(x)}</span>`).join('')+more(r.length-3):'';h+=`<span class="more">${q.o.length} דרגות${q.note?' · הערה לכל שורה':''}</span>`}
+  else if(q.k==='tbl'){const c=(q.cols||[]).filter(Boolean),r=(q.rows||[]).filter(Boolean);h=`<span class="tbm" style="--c:${Math.max(1,q.cols.length)}">${q.cols.map(x=>`<i class="h">${esc(x)}</i>`).join('')}${q.cols.map(()=>'<i></i>').join('')}</span><span class="more">${q.cols.length} עמודות · ${(q.rows||[]).length} שורות${r.length?'':' ממוספרות'}</span>`}
   else if(q.k==='date')h=`<span class="ln-ph">יום · חודש · שנה</span>`;
   else if(q.k==='s')h=`<span class="sigl"></span>`;
   if(q.show){const src=st.draft.qs.find(x=>x.id===q.show.q);if(src)h+=`<span class="tag">${IC.branch}מוצג כשעונים „${esc(q.show.v||'?')}״ ל־${esc(src.t.slice(0,20))}${src.t.length>20?'…':''}</span>`}
@@ -1402,9 +1439,9 @@ function mini(q){
 
 /* ---- the open question ---- */
 function optList(q,key,mark){
-  const arr=q[key]||[],[mn,mx]=LIMITS(q,key),ph=key==='rows'?'נושא':q.k==='scale'||q.k==='grid'?'דרגה':'אפשרות';
+  const arr=q[key]||[],[mn,mx]=LIMITS(q,key),ph=key==='cols'?'עמודה':key==='rows'?(q.k==='tbl'?'שורה':'נושא'):q.k==='scale'||q.k==='grid'?'דרגה':'אפשרות';
   return arr.map((v,j)=>`<div class="orow">${mark(j)}<input data-li="${key}" data-j="${j}" value="${esc(v)}" placeholder="${ph} ${j+1}" enterkeyhint="next">${arr.length>mn?`<button class="rm" data-rm="${key}" data-j="${j}" aria-label="הסרה">${IC.x}</button>`:''}</div>`).join('')
-    +(arr.length<mx?`<button class="orow add" data-addli="${key}">${mark(arr.length,true)}${key==='o'&&(q.k==='scale'||q.k==='grid')?'הוספת דרגה':ADD_LABEL[key]}</button>`:'');
+    +(arr.length<mx?`<button class="orow add" data-addli="${key}">${mark(arr.length,true)}${key==='o'&&(q.k==='scale'||q.k==='grid')?'הוספת דרגה':key==='rows'&&q.k==='tbl'?'הוספת שורה':ADD_LABEL[key]}</button>`:'');
 }
 const MK={circle:(q)=>()=>`<span class="mk ${q.multi?'sq':''}"></span>`,num:j=>`<span class="mk num">${j+1}</span>`,bar:()=>'<span class="mk bar"></span>'};
 const tg=(key,on,label)=>`<button class="tg" data-tg="${key}" aria-pressed="${!!on}"><i>${IC.check}</i>${label}</button>`;
@@ -1423,13 +1460,14 @@ function editor(q,i,n){
   else if(q.k==='d')body=`<div class="ed-sec">${optList(q,'o',MK.num)}</div>`;
   else if(q.k==='scale')body=`<div class="ed-sec"><div class="ed-lab">דרגות, מהנמוכה לגבוהה</div>${optList(q,'o',MK.num)}</div>`;
   else if(q.k==='grid')body=`<div class="ed-sec"><div class="ed-lab">נושאים לדירוג</div>${optList(q,'rows',MK.bar)}</div><div class="ed-sec"><div class="ed-lab">דרגות</div>${optList(q,'o',MK.num)}</div>`;
+  else if(q.k==='tbl')body=`<div class="ed-sec"><div class="ed-lab">עמודות</div>${optList(q,'cols',MK.bar)}</div><div class="ed-sec"><div class="ed-lab">שורות <small>אפשר בלי שם, והשורות ימוספרו</small></div>${optList(q,'rows',MK.num)}</div>`;
   else if(q.k==='date')body=`<div class="ed-info">${IC.cal}במילוי ייפתח לוח שנה</div>`;
   else if(q.k==='s')body=`<div class="ed-info">${IC.sign}במילוי יופיע משטח לחתימה באצבע</div>`;
   const toggles=isSec?'':tg('r',q.r,'חובה')+(q.k==='t'?tg('long',q.long,'תשובה ארוכה'):q.k==='c'?tg('multi',q.multi,'כמה תשובות'):q.k==='grid'?tg('note',q.note,'הערה לכל שורה'):'');
   return `<div class="qc on ${isSec?'secc':''}" data-qi="${i}">
     <div class="ed-top"><button class="tbtn" data-type aria-label="סוג: ${lab}. שינוי">${IC[ic]}${lab}<span class="chev">${IC.down}</span></button><span class="sp"></span>
       <span class="n">${isSec?'':'שאלה '+n}</span>${GRIP}</div>
-    <textarea class="ed-t" data-f="t" rows="1" placeholder="${isSec?'שם הפרק':q.k==='s'?'למשל: חתימת ההורה':q.k==='grid'?'למשל: תפקוד בגן':'ניסוח השאלה'}" aria-label="${isSec?'שם הפרק':'ניסוח השאלה'}">${esc(q.t)}</textarea>
+    <textarea class="ed-t" data-f="t" rows="1" placeholder="${isSec?'שם הפרק':q.k==='s'?'למשל: חתימת ההורה':q.k==='grid'?'למשל: תפקוד בגן':q.k==='tbl'?'למשל: מסגרות קודמות':'ניסוח השאלה'}" aria-label="${isSec?'שם הפרק':'ניסוח השאלה'}">${esc(q.t)}</textarea>
     ${isSec?`<input class="ed-sub" data-f="sub" value="${esc(q.sub||'')}" placeholder="שורת הסבר (לא חובה)" aria-label="הסבר לפרק">`:''}
     ${body}${condUI(q,i)}
     <div class="ed-foot">${toggles}<span class="sp"></span><button class="kebab" data-qmenu aria-label="עוד פעולות" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button></div>
@@ -1514,7 +1552,9 @@ function bindBuilder(){
     const bad=d.qs.find(q=>!q.t.trim());if(bad){open(bad.id,'.ed-t');flag(document.querySelector('.qc.on .ed-t'));return}
     const qs=d.qs.map(q=>{const x=clone(q);x.t=x.t.trim();
       if(x.o){x.o=x.o.map(s=>s.trim()).filter(Boolean);if(!x.o.length)x.o=(x.k==='scale'||x.k==='grid')?[...DEF_SCALE]:['כן','לא'];if((x.k==='scale'||x.k==='grid')&&x.o.length<2)x.o=[...DEF_SCALE]}
-      if(x.rows){x.rows=x.rows.map(s=>s.trim()).filter(Boolean);if(!x.rows.length)x.rows=['כללי']}
+      if(x.cols){x.cols=x.cols.map(s=>s.trim()).filter(Boolean);if(!x.cols.length)x.cols=['פרטים']}
+      if(x.rows&&x.k==='tbl'){x.rows=x.rows.map(s=>s.trim());if(x.rows.some(Boolean))x.rows=x.rows.filter(Boolean)}
+      else if(x.rows){x.rows=x.rows.map(s=>s.trim()).filter(Boolean);if(!x.rows.length)x.rows=['כללי']}
       if(x.show&&!(x.show.q&&x.show.v))delete x.show;if(x.sub!=null)x.sub=x.sub.trim();return x});
     const desc=plain(d.desc)?sanitize(d.desc):'';
     if(st.id){const f=locate(st.id).f;Object.assign(f,{t:d.t.trim(),desc,qs});if(f.short)delete f.short}
@@ -1708,6 +1748,16 @@ async function makePdf(f,ans,{blank=false}={}){
       }else q.rows.forEach((r,ri)=>{const x=v.rows[ri];
         B.push({h:22,draw:y=>{rtl(r,AR,y+15,FONT(500,12.5),'#374151');g.font=FONT(500,12.5);const w=g.measureText(r).width;rtl(x==null?'—':`${x+1} – ${q.o[x]}`,AR-w-16,y+15,FONT(400,12.5),x==null?'#A0A8B4':'#1F2A3C');hr(M,AR,y+21,'#EEF0F3')}});
         if(v.notes[ri])wrap(v.notes[ri],FONT(400,11.5,true),CW-IND-12).forEach(l=>B.push({h:18,draw:y=>rtl(l,AR-12,y+13,FONT(400,11.5,true),'#6B7280')}))});
+    }else if(q.k==='tbl'){
+      const rows=q.rows&&q.rows.length?q.rows:[''],named=rows.some(Boolean),TW=AR-M,rnW=named?Math.min(TW*.28,130):24,cw=(TW-rnW)/q.cols.length,P=6;
+      const hf=FONT(600,11.5),cf=FONT(400,12),rf=FONT(500,12),lines=(t,w,font)=>t?wrap(t,font,w-P*2):[];
+      const box=(x1,x2,y,hh,fill)=>{if(fill){g.fillStyle=fill;g.fillRect(x1,y,x2-x1,hh)}g.strokeStyle='#C9CFD8';g.lineWidth=.7;g.strokeRect(x1,y,x2-x1,hh)};
+      const hl=q.cols.map(c=>lines(c,cw,hf)),hh=Math.max(1,...hl.map(l=>l.length))*15+10;
+      B.push({h:hh,keep:true,draw:y=>{box(AR-rnW,AR,y,hh,'#F3F5F8');q.cols.forEach((c,i)=>{const r=AR-rnW-i*cw;box(r-cw,r,y,hh,'#F3F5F8');hl[i].forEach((l,j)=>rtl(l,r-P,y+16+j*15,hf,'#1F2A3C'))})}});
+      rows.forEach((rn,ri)=>{const rl=named?lines(rn,rnW,rf):[String(ri+1)],cl=q.cols.map((c,ci)=>blank?[]:lines(((v&&v.cells[ri])||[])[ci]||'',cw,cf));
+        const rh=Math.max(blank?30:26,Math.max(rl.length,...cl.map(l=>l.length))*16+10);
+        B.push({h:rh,draw:y=>{box(AR-rnW,AR,y,rh);rl.forEach((l,j)=>rtl(l,AR-P,y+17+j*16,named?rf:FONT(400,11),named?'#374151':'#9AA3AF'));
+          q.cols.forEach((c,i)=>{const r=AR-rnW-i*cw;box(r-cw,r,y,rh);cl[i].forEach((l,j)=>rtl(l,r-P,y+17+j*16,cf,'#1F2A3C'))})}})});
     }else if(blank&&(q.k==='c'||q.k==='d'||q.k==='scale')){
       (q.o||[]).forEach((o,i)=>B.push({h:22,draw:y=>{mark(AR,y+15,q.k==='c'&&q.multi);rtl(q.k==='scale'?`${i+1} – ${o}`:o,AR-18,y+15,FONT(400,12.5),'#374151')}}));
     }else if(blank){
