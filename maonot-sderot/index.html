@@ -77,7 +77,7 @@ svg{display:block;flex:none}
 .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--t);color:var(--k)}
 .ib.wa{background:#dff3e6;color:#17834a}
 .ib.wz{background:#dcf3fc;color:#0b86b8}
-@media (max-width:359px){.acts{gap:6px}.acts .ib{width:40px;height:40px}}
+@media (max-width:359px){.blocks{gap:9px 6px}.blk{padding:0 10px;font-size:15px}.acts{gap:6px}.acts .ib{width:40px;height:40px}}
 .ib.off{opacity:.3;pointer-events:none}
 .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
 .card.open .body{grid-template-rows:1fr}
@@ -263,7 +263,7 @@ function render(){
 
 document.getElementById('blocks').innerHTML = ORGS.map((org,gi) => {
   const n = DATA.filter(d=>d.org===org).length;
-  return `<a class="blk" href="#g${gi}" style="${vars(palOf(org))};--r:${TILT[gi%TILT.length]}deg;--i:${gi}">${esc(org)}<b>${n}</b></a>`;
+  return `<a class="blk" href="#g${gi}" style="${vars(palOf(org))};--r:${TILT[gi%TILT.length]}deg;--i:${gi}">${esc(org)}</a>`;
 }).join('');
 document.getElementById('blocks').addEventListener('click', e => {
   const a = e.target.closest('a.blk'); if(!a) return;
