@@ -266,6 +266,29 @@ svg{display:block;flex:none}
   .q .tb-in:focus{background:#F6FAFD;box-shadow:inset 0 0 0 2px var(--s1)}
 }
 .q[hidden]{display:none}
+/* choice: a quiet line to say more about the chosen answer */
+.pxs{display:flex;flex-direction:column}
+.q .px{display:block;margin-top:10px;padding:8px 6px 7px;border:0;border-bottom:1.5px solid var(--hair);border-radius:0;background:transparent;font-size:15px}
+.q .px::placeholder{color:#9AA3AF}
+.q .px:focus{background:transparent;border-color:var(--s1)}
+.q .px[hidden]{display:none}
+.px-in{animation:pxIn .28s var(--ease)}
+@keyframes pxIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* table: add while filling */
+.tb-more{display:flex;gap:18px;margin:10px 4px 0}
+.tb-add{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0;background:none;color:var(--ink-2);font-size:14px;font-weight:500}
+.tb-add svg{width:15px;height:15px;color:var(--s2)}
+.tb-add[hidden]{display:none}
+.tb-new{animation:pxIn .3s var(--ease)}
+/* QR dialog */
+.qr-sh{text-align:center}
+.qr-sh .sub{margin-bottom:10px}
+.qr-card{width:min(300px,100%);margin:6px auto 0;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1.5px var(--hair)}
+.qr-card svg{display:block;width:100%;height:auto}
+.qr-url{margin:10px auto 0;max-width:100%;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qr-sh .btn{margin-top:14px}
+@media(min-width:1024px){.qr-card{width:340px}}
+.ed-opt{margin-top:8px}
 .cta{background:var(--wa);box-shadow:0 14px 26px -14px rgba(37,165,95,.8)}
 
 /* ---------- send window (as in the original app) ---------- */
