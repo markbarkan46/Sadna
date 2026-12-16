@@ -348,7 +348,7 @@ function item(f,cid,showCat,i=0){
   if(st.reorder&&!showCat)return `<div class="item" style="${vars(c.p)}"><span class="txt"><h3>${esc(f.t)}</h3><small>${esc(sub(f))}</small></span>${GRIP}</div>`;
   return `<div class="item" style="${vars(c.p)};--i:${i}">
     <button class="txt" data-open="${f.id}"><h3>${esc(f.t)}</h3><small>${showCat?esc(c.name)+' · ':''}${esc(sub(f))}</small></button>
-    <a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ">${IC.wa}</a>
+    ${k==='form'?`<button class="qr-row" data-qr="${f.id}" aria-label="קוד QR לסריקה: ${esc(f.t)}" title="קוד QR לסריקה">${IC.qr}</button>`:''}<a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ">${IC.wa}</a>
     <button class="kebab" data-menu="${f.id}" aria-label="אפשרויות" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button>
   </div>`;
 }

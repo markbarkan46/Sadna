@@ -96,6 +96,7 @@ svg{display:block;flex:none}
 .send{height:40px;width:44px;border-radius:999px;background:var(--wa-tint);color:#1C7F49;display:inline-grid;place-items:center;flex:none;transition:transform .15s;text-decoration:none}
 .send svg{width:19px;height:19px}
 .send:active{transform:scale(.92)}
+.qr-row{width:38px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--ink-2);opacity:.75;flex:none}.qr-row svg{width:20px;height:20px}
 .kebab{width:36px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--muted);flex:none}
 .kebab svg{width:20px;height:20px}
 .kebab[aria-expanded=true]{background:#F1F3F6;color:var(--ink)}
@@ -1115,7 +1116,7 @@ function item(f,cid,showCat,i=0){
   if(st.reorder&&!showCat)return `<div class="item" style="${vars(c.p)}"><span class="txt"><h3>${esc(f.t)}</h3><small>${esc(sub(f))}</small></span>${GRIP}</div>`;
   return `<div class="item" style="${vars(c.p)};--i:${i}">
     <button class="txt" data-open="${f.id}"><h3>${esc(f.t)}</h3><small>${showCat?esc(c.name)+' · ':''}${esc(sub(f))}</small></button>
-    <a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ">${IC.wa}</a>
+    ${k==='form'?`<button class="qr-row" data-qr="${f.id}" aria-label="קוד QR לסריקה: ${esc(f.t)}" title="קוד QR לסריקה">${IC.qr}</button>`:''}<a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ">${IC.wa}</a>
     <button class="kebab" data-menu="${f.id}" aria-label="אפשרויות" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button>
   </div>`;
 }
