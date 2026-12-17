@@ -311,6 +311,7 @@ function linkTarget(){
 }
 
 /* ---- helpers ---- */
+const MOBILE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 function openUrl(u){const x=document.createElement('a');x.href=u;x.target='_blank';x.rel='noopener';document.body.append(x);x.click();x.remove()}
 const st={view:'home',cat:null,id:null,q:'',filter:null,draft:null,dirty:false};
 const app=document.getElementById('app');
@@ -959,9 +960,14 @@ function sendSheet(blob,f,blank){
     <button class="btn line" id="ddl">${IC.download}הורדה למכשיר</button>`);
   sh.querySelector('.x-btn').onclick=closeSheet;
   sh.querySelector('.peek').onclick=()=>window.open(URL.createObjectURL(blob),'_blank');
+  /* phones share the file straight to WhatsApp; computers (whose share menu often has no WhatsApp)
+     and any failed share get the file saved plus WhatsApp opened, with the steps shown in the window */
+  const manual=()=>{download(blob,name);openUrl('https://wa.me/?text='+encodeURIComponent(f.t));
+    sh.querySelector('#dshare').insertAdjacentHTML('beforebegin',`<ol class="steps"><li>המסמך <b>${esc(name)}</b> ירד ${MOBILE?'לטלפון':'למחשב'}</li><li>בוואטסאפ שנפתח בוחרים את איש הקשר</li><li>${MOBILE?'מצרפים את הקובץ בכפתור המהדק (קובץ / מסמך)':'גוררים את הקובץ לשיחה, או מצרפים אותו בכפתור המהדק'}</li></ol>`);
+    const b=sh.querySelector('#dshare');b.innerHTML=IC.wa+'לפתוח שוב את וואטסאפ';b.onclick=()=>openUrl('https://wa.me/?text='+encodeURIComponent(f.t))};
   sh.querySelector('#dshare').onclick=async()=>{
-    if(canShare){try{await navigator.share({files:[file],title:f.t});closeSheet()}catch(e){}return}
-    download(blob,name);toast('המסמך ירד. מצרפים אותו לשיחה שנפתחה');openUrl('https://wa.me/?text='+encodeURIComponent(f.t))};
+    if(canShare&&MOBILE){try{await navigator.share({files:[file],title:f.t});closeSheet()}catch(e){if(e&&e.name!=='AbortError')manual()}return}
+    manual()};
   sh.querySelector('#ddl').onclick=()=>{download(blob,name);closeSheet()};
 }
 

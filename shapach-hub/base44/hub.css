@@ -242,7 +242,10 @@ svg{display:block;flex:none}
 .gp[aria-pressed=true]{background:var(--s2);border-color:var(--s2);color:#fff}
 .gnote{width:100%;margin-top:8px;height:40px;border:1.5px solid var(--hair);border-radius:12px;background:#fff;padding:0 12px;font-size:14.5px}
 .gnote:focus{outline:none;border-color:var(--s1)}
-.q.bad .pt,.q.bad .gp,.q.bad .tb-in{border-color:#E08A6B}
+.q.bad .pt,.q.bad .gp{border-color:#E08A6B}
+.q.bad .tb{border-color:#E08A6B;box-shadow:0 0 0 3px rgba(224,138,107,.18)}
+.steps{margin:2px 0 6px;padding:12px 14px 12px 12px;padding-inline-start:30px;border-radius:16px;background:#F4F8F5;color:var(--ink-2);font-size:14.5px;line-height:1.5}
+.steps li+li{margin-top:4px}.steps b{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
 /* table: a real table at every width; wide tables scroll sideways inside their frame */
 .tb{--rw:minmax(92px,.8fr);--cw:minmax(84px,1fr);display:flex;flex-direction:column;border:1.5px solid var(--hair);border-radius:var(--r-m);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;background:#fff}
 .tb.free{--rw:34px}

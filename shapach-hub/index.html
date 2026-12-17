@@ -253,7 +253,10 @@ svg{display:block;flex:none}
 .gp[aria-pressed=true]{background:var(--s2);border-color:var(--s2);color:#fff}
 .gnote{width:100%;margin-top:8px;height:40px;border:1.5px solid var(--hair);border-radius:12px;background:#fff;padding:0 12px;font-size:14.5px}
 .gnote:focus{outline:none;border-color:var(--s1)}
-.q.bad .pt,.q.bad .gp,.q.bad .tb-in{border-color:#E08A6B}
+.q.bad .pt,.q.bad .gp{border-color:#E08A6B}
+.q.bad .tb{border-color:#E08A6B;box-shadow:0 0 0 3px rgba(224,138,107,.18)}
+.steps{margin:2px 0 6px;padding:12px 14px 12px 12px;padding-inline-start:30px;border-radius:16px;background:#F4F8F5;color:var(--ink-2);font-size:14.5px;line-height:1.5}
+.steps li+li{margin-top:4px}.steps b{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
 /* table: a real table at every width; wide tables scroll sideways inside their frame */
 .tb{--rw:minmax(92px,.8fr);--cw:minmax(84px,1fr);display:flex;flex-direction:column;border:1.5px solid var(--hair);border-radius:var(--r-m);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;background:#fff}
 .tb.free{--rw:34px}
@@ -1079,6 +1082,7 @@ let FORMS=(()=>{
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(FORMS))}catch(e){}};
 
 /* ---- helpers ---- */
+const MOBILE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 function openUrl(u){const x=document.createElement('a');x.href=u;x.target='_blank';x.rel='noopener';document.body.append(x);x.click();x.remove()}
 const st={view:'home',cat:null,id:null,q:'',filter:null,draft:null,dirty:false};
 const app=document.getElementById('app');
@@ -1722,9 +1726,14 @@ function sendSheet(blob,f,blank){
     <button class="btn line" id="ddl">${IC.download}הורדה למכשיר</button>`);
   sh.querySelector('.x-btn').onclick=closeSheet;
   sh.querySelector('.peek').onclick=()=>window.open(URL.createObjectURL(blob),'_blank');
+  /* phones share the file straight to WhatsApp; computers (whose share menu often has no WhatsApp)
+     and any failed share get the file saved plus WhatsApp opened, with the steps shown in the window */
+  const manual=()=>{download(blob,name);openUrl('https://wa.me/?text='+encodeURIComponent(f.t));
+    sh.querySelector('#dshare').insertAdjacentHTML('beforebegin',`<ol class="steps"><li>המסמך <b>${esc(name)}</b> ירד ${MOBILE?'לטלפון':'למחשב'}</li><li>בוואטסאפ שנפתח בוחרים את איש הקשר</li><li>${MOBILE?'מצרפים את הקובץ בכפתור המהדק (קובץ / מסמך)':'גוררים את הקובץ לשיחה, או מצרפים אותו בכפתור המהדק'}</li></ol>`);
+    const b=sh.querySelector('#dshare');b.innerHTML=IC.wa+'לפתוח שוב את וואטסאפ';b.onclick=()=>openUrl('https://wa.me/?text='+encodeURIComponent(f.t))};
   sh.querySelector('#dshare').onclick=async()=>{
-    if(canShare){try{await navigator.share({files:[file],title:f.t});closeSheet()}catch(e){}return}
-    download(blob,name);toast('המסמך ירד. מצרפים אותו לשיחה שנפתחה');openUrl('https://wa.me/?text='+encodeURIComponent(f.t))};
+    if(canShare&&MOBILE){try{await navigator.share({files:[file],title:f.t});closeSheet()}catch(e){if(e&&e.name!=='AbortError')manual()}return}
+    manual()};
   sh.querySelector('#ddl').onclick=()=>{download(blob,name);closeSheet()};
 }
 
