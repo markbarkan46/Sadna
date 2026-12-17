@@ -564,7 +564,7 @@ function fieldHTML(q){
     <div class="gq">${(q.rows||[]).map((r,ri)=>`<div class="grow" data-ri="${ri}"><span class="gname">${esc(r)}</span><div class="gpts" style="--n:${q.o.length}">${q.o.map((o,i)=>`<button type="button" class="gp" aria-pressed="false" aria-label="${esc(r)}: ${i+1}, ${esc(o)}">${i+1}</button>`).join('')}</div>${q.note?`<input class="gnote" placeholder="הערה (לא חובה)" aria-label="הערה: ${esc(r)}">`:''}</div>`).join('')}</div></div>`;
   if(q.k==='tbl'){const rows=q.rows&&q.rows.length?q.rows:[''],named=rows.some(Boolean);
     const more=(q.addRows&&rows.length<40?`<button type="button" class="tb-add" data-tbadd="row">${IC.plus}הוספת שורה</button>`:'')+(q.addCols&&q.cols.length<8?`<button type="button" class="tb-add" data-tbadd="col">${IC.plus}הוספת עמודה</button>`:'');
-    return `<div ${attrs}><span class="lab">${lab}</span><div class="tb${named?'':' free'}" style="--c:${q.cols.length}" data-named="${named?1:0}">
+    return `<div ${attrs}><span class="lab">${lab}${rows.length>1||q.addRows?'<small class="hint">ממלאים רק את השורות שצריך</small>':''}</span><div class="tb${named?'':' free'}" style="--c:${q.cols.length}" data-named="${named?1:0}">
     <div class="tb-h" aria-hidden="true"><span></span>${q.cols.map(c=>`<span data-c="${esc(c)}">${esc(c)}</span>`).join('')}</div>
     ${rows.map((r,ri)=>tbRow(r,ri,q.cols)).join('')}</div>${more?`<div class="tb-more">${more}</div>`:''}</div>`}
   return `<div ${attrs}><label for="${id}">${lab}</label>${q.long?`<textarea id="${id}" placeholder="אפשר לכתוב בחופשיות"></textarea>`:`<input id="${id}" autocomplete="off">`}</div>`;
@@ -1048,14 +1048,15 @@ async function makePdf(f,ans,{blank=false}={}){
         if(v.notes[ri])wrap(v.notes[ri],FONT(400,11.5,true),CW-IND-12).forEach(l=>B.push({h:18,draw:y=>rtl(l,AR-12,y+13,FONT(400,11.5,true),'#6B7280')}))});
     }else if(q.k==='tbl'){
       const cols=(!blank&&v&&v.cols)||q.cols,rows0=(!blank&&v&&v.rows)||(q.rows&&q.rows.length?q.rows:['']),named=rows0.some(Boolean),rows=blank&&q.addRows?[...rows0,'','']:rows0,TW=AR-M,rnW=named?Math.min(TW*.28,130):24,cw=(TW-rnW)/cols.length,P=6;
+      if(!blank&&!rows0.some((_,i)=>((v&&v.cells[i])||[]).some(Boolean)))dash();else{
       const hf=FONT(600,11.5),cf=FONT(400,12),rf=FONT(500,12),lines=(t,w,font)=>t?wrap(t,font,w-P*2):[];
       const box=(x1,x2,y,hh,fill)=>{if(fill){g.fillStyle=fill;g.fillRect(x1,y,x2-x1,hh)}g.strokeStyle='#C9CFD8';g.lineWidth=.7;g.strokeRect(x1,y,x2-x1,hh)};
       const hl=cols.map(c=>lines(c,cw,hf)),hh=Math.max(1,...hl.map(l=>l.length))*15+10;
       B.push({h:hh,keep:true,draw:y=>{box(AR-rnW,AR,y,hh,'#F3F5F8');cols.forEach((c,i)=>{const r=AR-rnW-i*cw;box(r-cw,r,y,hh,'#F3F5F8');hl[i].forEach((l,j)=>rtl(l,r-P,y+16+j*15,hf,'#1F2A3C'))})}});
-      rows.forEach((rn,ri)=>{const rl=named?lines(rn,rnW,rf):[blank&&ri>=rows0.length?'':String(ri+1)],cl=cols.map((c,ci)=>blank?[]:lines(((v&&v.cells[ri])||[])[ci]||'',cw,cf));
+      rows.forEach((rn,ri)=>{if(!blank&&!((v&&v.cells[ri])||[]).some(Boolean))return;const rl=named?lines(rn,rnW,rf):[blank&&ri>=rows0.length?'':String(ri+1)],cl=cols.map((c,ci)=>blank?[]:lines(((v&&v.cells[ri])||[])[ci]||'',cw,cf));
         const rh=Math.max(blank?30:26,Math.max(rl.length,...cl.map(l=>l.length))*16+10);
         B.push({h:rh,draw:y=>{box(AR-rnW,AR,y,rh);rl.forEach((l,j)=>rtl(l,AR-P,y+17+j*16,named?rf:FONT(400,11),named?'#374151':'#9AA3AF'));
-          cols.forEach((c,i)=>{const r=AR-rnW-i*cw;box(r-cw,r,y,rh);cl[i].forEach((l,j)=>rtl(l,r-P,y+17+j*16,cf,'#1F2A3C'))})}})});
+          cols.forEach((c,i)=>{const r=AR-rnW-i*cw;box(r-cw,r,y,rh);cl[i].forEach((l,j)=>rtl(l,r-P,y+17+j*16,cf,'#1F2A3C'))})}})})}
     }else if(blank&&(q.k==='c'||q.k==='d'||q.k==='scale')){
       (q.o||[]).forEach((o,i)=>B.push({h:22,draw:y=>{mark(AR,y+15,q.k==='c'&&q.multi);rtl(q.k==='scale'?`${i+1} – ${o}`:o,AR-18,y+15,FONT(400,12.5),'#374151')}}));
     }else if(blank){
