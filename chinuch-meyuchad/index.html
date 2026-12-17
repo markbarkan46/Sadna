@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ועדות זכאות ואפיון – מדריך לצוותים</title>
+<meta name="claude:search" content="מדריך עבודה בעברית לוועדות זכאות ואפיון בחינוך המיוחד, מעודכנת לחוזר המנכ&quot;ל תשפ&quot;ז/4: תפריט לוח גיר ירוק במסגרת עץ ודפים בגווני ירוק-חום, ועדות חדשים ומחדשים, צוות רב-מקצועי ונספח 8, גאנט, נספחים עם קישורי הורדה, הצגת התלמיד, ומסע ההורים בשמונה תחנות על משחק קלאס עבור פסיכולוגים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@400;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: מדריך עבודה רגוע וברור, כתוב על לוח הכיתה
+   IDEA: הכול לוח גיר. אזורי קריאה הם שטחים צבועים בגיר לבן, עם כתב בצבע הלוח: אותה שפה, הפוכה
+   PICTURE: גירים צבעוניים: כל נושא בתפריט מקבל גיר משלו, והוא מסמן את הכותרת, הלשונית והעובדות של הנושא
+   COLOUR and TYPE: ירוק לוח, עץ, גיר לבן, ושישה גירים צבעוניים; Playpen Sans Hebrew לכותרות, IBM Plex Sans Hebrew לטקסט
+   LAYOUT: קיר עץ עם לוח תפריט ולוח תוכן; בתוך לוח התוכן אזורי גיר בהירים לקריאה */
+:root{color-scheme:dark;
+--wood:#7d5a3c;--woodDark:#5e4129;--board:#2a4a3d;--boardInk:#1e3a2e;
+--chalkW:#eeede4;--wash:#ecede5;
+--cY:#f4d675;--cP:#f2a7a0;--cB:#8fc4e4;--cG:#a9d99b;--cO:#f3b57a;--cL:#c9b3e6;
+--vc:var(--cY);
+--hf:"Playpen Sans Hebrew",system-ui,sans-serif;--body:"IBM Plex Sans Hebrew",system-ui,sans-serif;
+--stroke:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5c18-3 38-4 58-2s26 2 38-1' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* ערכי צבע: על הלוח */
+:root{--stroke-line:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 10' preserveAspectRatio='none'%3E%3Cpath d='M4 6c40-4 80-3 120-1s90 2 130-1 30 0 42 1' fill='none' stroke='rgba(238,237,228,.3)' stroke-width='2' stroke-dasharray='8 7' stroke-linecap='round'/%3E%3C/svg%3E");--tx:#eeede4;--tx2:#b9c7bd;--rl:rgba(238,237,228,.24);--rl2:rgba(238,237,228,.45);--hd:#eeede4;--strong:#eeede4}
+/* ערכי צבע: על אזור גיר בהיר */
+*{box-sizing:border-box}
+.view,.panel,.view>.ts>.tp,.behind,.note,.facts,.res button{--ac:color-mix(in srgb,var(--vc) 58%,var(--tx))}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--tx);font-family:var(--body);font-size:17.5px;line-height:1.75;font-weight:400;
+  background:var(--wood);background-image:repeating-linear-gradient(92deg,rgba(0,0,0,.05) 0 3px,transparent 3px 11px),repeating-linear-gradient(88deg,rgba(255,255,255,.03) 0 2px,transparent 2px 17px)}
+a{color:inherit;text-decoration-color:var(--vc);text-decoration-thickness:2px;text-underline-offset:4px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px dashed var(--vc);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.board{background-color:var(--board);border-radius:6px;
+  box-shadow:inset 0 0 0 3px var(--woodDark),inset 0 0 40px rgba(0,0,0,.35),0 2px 0 rgba(255,255,255,.08);
+  background-image:radial-gradient(ellipse 60% 30% at 25% 18%,rgba(255,255,255,.05),transparent),radial-gradient(ellipse 50% 25% at 75% 60%,rgba(255,255,255,.04),transparent),radial-gradient(ellipse 70% 20% at 40% 90%,rgba(255,255,255,.035),transparent)}
+
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;padding:14px;min-height:100vh;align-items:start}
+aside{position:sticky;top:14px;height:calc(100vh - 28px);overflow-y:auto;padding:26px 20px 24px;display:flex;flex-direction:column;gap:18px;font-family:var(--hf)}
+.brand b{display:block;font-weight:700;font-size:26px;line-height:1.3}
+.brand span{display:block;color:var(--tx2);font-size:13.5px;margin-top:6px;line-height:1.5}
+.srch{display:flex;align-items:center;gap:8px;border-bottom:2px dashed var(--rl2);padding:4px 2px}
+.srch svg{flex:none;opacity:.8}
+.srch input{flex:1;min-width:0;background:none;border:0;color:var(--tx);font:inherit;font-size:15px;padding:8px 0;outline:none}
+.srch input::placeholder{color:var(--tx2)}
+nav.menu{display:flex;flex-direction:column;gap:2px}
+nav.menu a{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;color:var(--tx);text-decoration:none;font-size:16px;border-radius:10px;position:relative}
+nav.menu a svg{width:22px;height:22px;flex:none;color:var(--vc)}
+nav.menu a[aria-current]{background:rgba(255,255,255,.08)}
+nav.menu a[aria-current]::after{content:"";position:absolute;inset-inline:10px;bottom:4px;height:7px;background:var(--vc);-webkit-mask:var(--stroke) no-repeat center/100% 100%;mask:var(--stroke) no-repeat center/100% 100%}
+nav.menu .sep{height:1px;border-top:2px dotted var(--rl);margin:8px 4px}
+.src{margin-top:auto;font-family:var(--body);font-size:13.5px;color:var(--tx2);line-height:1.55}
+
+main{min-width:0;padding:44px clamp(18px,4vw,56px) 90px;min-height:calc(100vh - 28px)}
+.view{max-width:900px}
+
+/* היררכיה טיפוגרפית */
+.vh{margin-bottom:24px}
+.vh h1{font-family:var(--hf);font-weight:700;font-size:clamp(30px,3.8vw,40px);line-height:1.25;margin:0;display:inline-block}
+.vh h1::after{content:"";display:block;height:9px;margin-top:6px;background:var(--vc);-webkit-mask:var(--stroke) no-repeat center/100% 100%;mask:var(--stroke) no-repeat center/100% 100%;transform-origin:right}
+.view.anim .vh h1::after{animation:draw .7s ease-out both .1s}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vh p{margin:12px 0 0;color:var(--tx2);font-size:18.5px;max-width:60ch}
+h2,h3{color:var(--hd);line-height:1.4}
+h2{font-family:var(--hf);font-weight:600;font-size:22px;margin:0 0 12px}
+h3{font-family:var(--body);font-weight:600;font-size:17.5px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:18.5px;max-width:62ch}
+.mute{color:var(--tx2)}
+.dl{font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--vc);text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-skip-ink:none}
+
+/* בקצרה */
+.facts{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.facts li{font-size:16.5px;line-height:1.4;padding-inline-start:12px;border-inline-start:3px solid var(--vc)}
+.facts b{display:block;font-family:var(--hf);font-weight:600;font-size:13px;color:var(--vc)}
+
+/* אזור גיר בהיר */
+.panel,.view>.ts>.tp:not(.chalk){padding:14px 0 10px;margin-bottom:26px}
+.panel+.panel,.view>.ts>.tp+.panel{margin-top:34px;padding-top:34px;background:var(--stroke-line) no-repeat top/min(100%,520px) 10px}
+.tp:not([hidden]){animation:fade .28s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.panel>h2:not(:first-child){margin-top:34px}
+
+/* לשוניות ראשיות: מילים בגיר על הלוח */
+.ts{margin-top:4px}
+.tb{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;font-family:var(--hf)}
+.view>.ts>.tb{margin-bottom:14px}
+.tb button{flex:none;position:relative;min-height:48px;padding:6px 14px 12px;border:0;background:none;cursor:pointer;font-size:16.5px;color:var(--tx2)}
+.tb button[aria-selected=true]{color:var(--tx);font-weight:600}
+.view>.ts>.tb button[aria-selected=true]::after{content:"";position:absolute;inset-inline:10px;bottom:3px;height:7px;background:var(--vc);-webkit-mask:var(--stroke) no-repeat center/100% 100%;mask:var(--stroke) no-repeat center/100% 100%}
+/* תת-לשוניות: גלולות; הנבחרת היא חתיכת לוח */
+.ts .ts>.tb{gap:8px;flex-wrap:wrap;margin:0 0 24px;font-family:var(--body)}
+.ts .ts>.tb button{min-height:42px;padding:4px 16px;font-size:15.5px;border:2px solid transparent;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;color:var(--tx2)}
+.ts .ts>.tb button[aria-selected=true]{border-color:var(--ac);color:var(--tx);font-weight:600}
+
+/* צעדים: מספר על חתיכת לוח */
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:14px;max-width:70ch}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:46px;min-height:32px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:31px;height:31px;display:grid;place-items:center;
+  font-family:var(--hf);font-weight:600;font-size:15px;color:var(--tx);border:2px solid var(--ac);border-radius:50% 46% 52% 48%/48% 52% 46% 50%}
+ul.dash{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:70ch}
+ul.dash>li{position:relative;padding-inline-start:24px}
+ul.dash>li::before{content:"";position:absolute;inset-inline-start:2px;top:13px;width:12px;height:3px;background:var(--ac);border-radius:2px;transform:rotate(-6deg)}
+
+ul.dash ul{margin:8px 0 0;padding-inline-start:20px}
+
+/* הערות: גיר צבעוני */
+.note{padding:2px 18px;margin:22px 0;max-width:68ch;border-inline-start:4px solid var(--ac);border-radius:2px}
+.note.hot{--vc:var(--cP)}
+.note b:first-child{color:var(--tx)}
+.note b:first-child{font-weight:600}
+/* מאחורי הטופס: חתיכת לוח בתוך אזור הקריאה */
+.behind{border:2px dashed var(--ac);border-radius:18px 24px 16px 22px/22px 16px 24px 18px;padding:16px 20px;margin:28px 0 4px;max-width:68ch}
+.behind b{color:var(--ac);display:block;font-family:var(--hf);font-weight:600;margin-bottom:4px}
+.behind a{font-weight:600}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px 38px}
+.lbl{display:block;font-weight:600;margin:0 0 6px;font-size:17px;color:var(--hd)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chips span{border:1.5px solid var(--rl2);padding:2px 12px;font-size:15px;border-radius:999px}
+
+/* פתח דבר */
+.heartcard{display:block;gap:24px;align-items:center;text-decoration:none;color:var(--tx);border:2px solid var(--cP);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;padding:22px 26px;margin-bottom:28px}
+.heartcard h2{font-size:22px;margin:0;color:var(--cP)}
+.heartcard p{margin:6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:0 0 36px}
+.cards a{display:block;text-decoration:none;color:var(--tx);border-top:3px solid var(--vc);padding:12px 2px 4px}
+.cards h2{margin:0 0 2px;font-size:18px}
+.cards p{margin:0;color:var(--tx2);font-size:15.5px;line-height:1.5}
+.chalk-h{margin:0 0 14px}
+.dates{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:16px 18px}
+.dates li{display:flex;flex-direction:column}
+.dates b{font-family:var(--hf);font-size:23px;line-height:1.3;color:var(--cY)}
+.dates span{font-size:15px;color:var(--tx2);line-height:1.45}
+.dates li.int b{color:var(--cB)}
+.dates i{font-style:normal;font-family:var(--hf);font-size:12.5px;color:var(--cB);margin-top:4px}
+
+/* רשימות סימון */
+.ckh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.ckh h3{margin:0;flex:1;min-width:max-content;font-family:var(--hf);font-size:19px}
+.ckh .cnt{font-family:var(--hf);font-size:18px;font-weight:600}
+.ckh button{background:none;border:0;text-decoration:underline;color:var(--tx2);cursor:pointer;min-height:44px;padding:0 4px;font-size:14.5px}
+.bar{height:7px;background:var(--rl);border-radius:6px;overflow:hidden;margin-bottom:12px;max-width:480px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+ul.check{list-style:none;margin:0;padding:0;display:grid;max-width:72ch}
+ul.check li{border-bottom:1px solid var(--rl)}
+ul.check label{display:flex;gap:14px;align-items:flex-start;cursor:pointer;padding:9px 0;min-height:44px}
+ul.check input{appearance:none;flex:none;width:23px;height:23px;margin:3px 0 0;border:2px solid var(--tx2);border-radius:4px 7px 5px 6px;cursor:pointer;display:grid;place-items:center;background:none}
+ul.check input::after{content:"";width:7px;height:12px;border:solid var(--ac);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg) scale(0);transition:transform .15s}
+ul.check input:checked{border-color:var(--ac)}
+ul.check input:checked::after{transform:translateY(-2px) rotate(45deg) scale(1)}
+ul.check input:checked+span{color:var(--tx2);text-decoration:line-through}
+
+/* נספחים */
+ul.annex{list-style:none;margin:0;padding:0;display:grid}
+ul.annex li{display:grid;grid-template-columns:48px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rl)}
+ul.annex li>b{font-family:var(--hf);font-size:19px;font-weight:600;text-align:center}
+ul.annex small{display:block;color:var(--tx2);font-size:14.5px;line-height:1.45}
+.dlb{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:4px 14px;border:2px solid var(--tx);color:var(--tx);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;border-radius:255px 18px 225px 18px/18px 225px 18px 255px}
+.dlb svg{width:18px;height:18px;color:var(--ac)}
+.nolink{font-size:13.5px;color:var(--tx2);max-width:150px;line-height:1.35}
+ul.links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+
+/* הצגת התלמיד */
+.dom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px}
+.dom section{border-top:4px solid var(--c,var(--cY));padding-top:10px}
+.dom section:nth-child(2){--c:var(--cP)}.dom section:nth-child(3){--c:var(--cB)}.dom section:nth-child(4){--c:var(--cG)}.dom section:nth-child(5){--c:var(--cO)}.dom section:nth-child(6){--c:var(--cL)}
+.dom h2{font-size:19px;margin-bottom:6px}
+.dom ul{margin:0;padding-inline-start:20px;display:grid;gap:3px}
+
+/* מסע ההורים: גיר על הלוח */
+.journey{max-width:860px;position:relative}
+.chalk-ico{width:100%;height:auto;display:block;overflow:visible;filter:url(#chalkF)}
+.chalk-ico path,.chalk-ico circle,.chalk-ico ellipse{fill:none;stroke:var(--tx);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.chalk-ico .rim{stroke:var(--c);stroke-width:3;stroke-dasharray:none}
+.chalk-ico .acc{stroke:var(--c);stroke-width:3.2}
+.mini-i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:url(#chalkF)}
+
+.j-phase{position:relative;margin:46px 0 22px;padding:16px 22px 14px;border:2px solid color-mix(in srgb,var(--c) 75%,transparent);border-radius:255px 14px 225px 14px/14px 225px 14px 255px;max-width:560px}
+.j-phase:first-child{margin-top:6px}
+.j-phase h2{margin:0 0 8px;font-family:var(--hf);font-size:clamp(22px,2.6vw,27px);color:var(--c)}
+.j-phase p{display:flex;align-items:center;gap:8px;margin:2px 0;font-size:16px}
+.j-phase p .mini-i{color:var(--c)}
+.j-phase p span{color:var(--tx2);min-width:52px}
+
+.stn{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 26px;position:relative;padding-bottom:36px}
+.stn::before{content:"";position:absolute;inset-inline-start:55px;top:118px;bottom:6px;border-inline-start:2px dashed var(--rl2)}
+.j-phase+.stn,.stn+.stn{}
+.stn-mark{position:relative;width:112px}
+.stn-n{position:absolute;top:-4px;inset-inline-start:-6px;width:36px;height:36px;display:grid;place-items:center;font-family:var(--hf);font-size:19px;font-weight:700;color:var(--board);background:var(--c);border-radius:52% 48% 55% 45%/48% 55% 45% 52%}
+.stn h3{margin:6px 0 0;font-family:var(--hf);font-size:clamp(22px,2.4vw,26px);line-height:1.3}
+.stn-sub{margin:2px 0 14px;color:var(--c);font-family:var(--hf);font-size:16.5px}
+.stn-do{list-style:none;margin:0;padding:0;display:grid;gap:9px;max-width:62ch;font-size:17px}
+.stn-do li{padding-inline-start:20px;position:relative;line-height:1.6}
+.stn-do li::before{content:"";position:absolute;inset-inline-start:0;top:.78em;width:11px;height:3px;background:var(--c);border-radius:2px;transform:rotate(-8deg)}
+.stn-file{margin-top:16px;padding-top:12px;border-top:1.5px dashed var(--rl);max-width:62ch;color:var(--tx2);font-size:15.5px}
+.stn-fh{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-family:var(--hf);color:var(--tx2)}
+.stn-file ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
+.stn-go{margin:10px 0 0}
+.stn.flash .stn-mark{animation:pop .7s}
+@keyframes pop{40%{transform:scale(1.08) rotate(-3deg)}}
+
+.vh.has-ico{display:grid;grid-template-columns:100px minmax(0,1fr);gap:4px 26px;align-items:center}
+.vh .vh-ico{width:100px;grid-row:1/span 3}
+.vh.has-ico>:not(.vh-ico){grid-column:2;justify-self:start}
+.cards .chalk-ico{width:58px;margin:0 0 6px;margin-inline-end:auto}
+.res button{background:none;border:2px dashed var(--rl2)}
+@media (max-width:900px){.vh.has-ico{grid-template-columns:62px minmax(0,1fr);gap:4px 16px}.vh .vh-ico{width:62px;grid-row:1}.vh.has-ico>:not(.vh-ico,h1){grid-column:1/-1}}
+
+/* חשיפה הדרגתית */
+.rv-on .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--d,0)*90ms)}
+.rv-on .rv.in{opacity:1;transform:none}
+.rv-on .dr .chalk-ico :is(path,circle,ellipse){stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease-in-out}
+.rv-on .dr .chalk-ico g :is(path,circle,ellipse){transition-delay:.45s}
+.rv-on .dr .chalk-ico .acc{transition-delay:1s!important}
+.rv-on .dr.in .chalk-ico :is(path,circle,ellipse),.rv-on .j-fork.in .chalk-ico :is(path,circle,ellipse){stroke-dashoffset:0}
+.rv-on .j-fork .chalk-ico :is(path,circle,ellipse){stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s ease-in-out .9s}
+.rv-on .stn-n{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1) .9s}
+.rv-on .stn.in .stn-n{transform:none}
+.rv-on .stn::before{transform:scaleY(0);transform-origin:top;transition:transform 1.4s ease .6s}
+.rv-on .stn.in::before{transform:none}
+.rv-on .fork-svg{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s ease .2s}
+.rv-on .j-fork.in .fork-svg{clip-path:inset(0)}
+.rv-on .j-phase{opacity:0;transform:rotate(-1.5deg) scale(.96);transition:opacity .6s,transform .6s}
+.rv-on .j-phase.in{opacity:1;transform:none}
+
+.j-fork{margin:10px 0 10px}
+.fork-q{font-family:var(--hf);font-size:clamp(19px,2.2vw,22px);text-align:center;margin:0}
+.fork-svg{display:block;width:min(100%,600px);margin:6px auto 0;filter:url(#chalkF)}
+.fork-svg path{fill:none;stroke:var(--tx2);stroke-width:2.6;stroke-dasharray:9 8;stroke-linecap:round}
+.fork-svg .arw{stroke-dasharray:none}
+.fork-ways{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:760px;margin:0 auto}
+.fork-ways>div{text-align:center;padding:4px 12px}
+.fork-ways .chalk-ico.sm{width:78px;margin:0 auto 4px}
+.fork-ways h3{margin:0 0 4px;font-family:var(--hf);font-size:20px;color:var(--c)}
+.fork-ways p{margin:0 0 6px;font-size:15.5px}
+
+.quote{font-family:var(--hf);font-size:clamp(20px,2.5vw,24px);line-height:1.5;max-width:32ch;margin:0 0 20px}
+
+table.tbl{border-collapse:collapse;width:100%;font-size:16px}
+table.tbl th,table.tbl td{text-align:start;padding:12px;border-bottom:1px solid var(--rl);vertical-align:top}
+table.tbl th{font-family:var(--hf);font-weight:600;border-bottom:2px solid var(--rl2)}
+.tblwrap{overflow-x:auto}
+
+/* חיפוש */
+.res{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.res button{display:block;width:100%;text-align:start;background:var(--wash);border:0;border-radius:18px 24px 16px 22px/22px 16px 24px 18px;padding:12px 16px;cursor:pointer;font-size:16px;line-height:1.6}
+.res small{display:block;font-family:var(--hf);font-weight:600;font-size:14px;margin-bottom:4px;color:var(--tx2)}
+mark{background:color-mix(in srgb,var(--cY) 70%,transparent);color:inherit;border-radius:3px}
+
+.topbar{display:none}
+.scrim{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;padding:8px;gap:8px}
+  .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:var(--board);padding:6px 10px;border-bottom:6px solid var(--wood);font-family:var(--hf)}
+  .topbar button{width:44px;height:44px;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+  .topbar b{font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  aside{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(86vw,320px);z-index:40;transform:translateX(105%);transition:transform .25s;height:100%;border-radius:0;border-inline-start:10px solid var(--wood)}
+  body.open aside{transform:none}
+  body.open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30}
+  main{padding:26px 10px 60px;min-height:0}
+  .vh,.view>.ts>.tb,.view>.ts>.tp.chalk,.dates,.cards,.heartcard,.chalk-h{margin-inline:8px}
+  .panel,.view>.ts>.tp:not(.chalk){padding:22px 16px 24px}
+  .journey{margin-inline:8px}
+  .stn{grid-template-columns:64px minmax(0,1fr);gap:4px 14px}
+  .stn-mark{width:64px}
+  .stn::before{inset-inline-start:31px;top:72px}
+  .stn-n{width:28px;height:28px;font-size:15px;top:-6px;inset-inline-start:-8px}
+  .stn h3{margin-top:2px}
+  .fork-ways{grid-template-columns:1fr}
+  .fork-svg{display:none}
+  .fork-ways>div{border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:18px 24px 16px 22px;padding:12px}
+  ul.annex li{grid-template-columns:36px 1fr}
+  ul.annex li>.dlb,ul.annex li>.nolink{grid-column:2;justify-self:start}
+  .ts .ts>.tb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topbar"><button id="mnu" type="button" aria-label="פתיחת התפריט"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7c5-1 11-1 16 0M4 12c5 1 11 1 16 0M4 17c5-1 11-1 16 0"/></svg></button><b id="tbt">ועדות זכאות ואפיון</b></div>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+<aside class="board">
+  <div class="brand"><b>חינוך מיוחד</b></div>
+  <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="חיפוש: נספח 8, אומנה, 31/5" aria-label="חיפוש"></label>
+  <nav class="menu" aria-label="תפריט ראשי">
+    <a href="#home" style="--vc:var(--cY)" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M6 10v10h12V10"/></svg>פתח דבר</a>
+    <a href="#journey" style="--vc:var(--cP)" data-v="journey" class="heart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 3h6v5H9zM5 8h7v5H5zM12 8h7v5h-7zM9 13h6v5H9zM9 18h6v3H9z"/></svg>מסע ההורים</a>
+    <div class="sep"></div>
+    <a href="#team" style="--vc:var(--cG)" data-v="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="2"/><circle cx="5" cy="16" r="2"/><circle cx="19" cy="16" r="2"/></svg>צוות רב-מקצועי</a>
+    <a href="#new" style="--vc:var(--cB)" data-v="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c1-4 3.5-6 7-6s6 2 7 6M19 6v6M16 9h6"/></svg>ועדות חדשים</a>
+    <a href="#renew" style="--vc:var(--cO)" data-v="renew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10a7 7 0 0 0-13-3M5 3v4h4M5 14a7 7 0 0 0 13 3M19 21v-4h-4"/></svg>ועדות מחדשים</a>
+    <a href="#except" style="--vc:var(--cL)" data-v="except"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>ועדות חריגות</a>
+    <div class="sep"></div>
+    <a href="#present" style="--vc:var(--cY)" data-v="present"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v10H10l-4 4v-4H4z"/></svg>הצגת התלמיד</a>
+    <a href="#family" style="--vc:var(--cG)" data-v="family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c.6-4 2.8-6 6-6s5.4 2 6 6M14 15c3-1 6 0 7 5"/></svg>סטטוס משפחתי</a>
+    <a href="#choice" style="--vc:var(--cO)" data-v="choice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18"/><path d="m9 11 2 2 4-4M9 17h6"/></svg>בחירת הורים</a>
+    <a href="#gantt" style="--vc:var(--cL)" data-v="gantt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4M7 14h5M10 17h7"/></svg>לוח שנה</a>
+    <a href="#annex" style="--vc:var(--cB)" data-v="annex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>נספחים להורדה</a>
+  </nav>
+</aside>
+
+<main class="board">
+<!-- ===================== פתח דבר ===================== -->
+<section class="view" style="--vc:var(--cY)" id="v-home" data-t="פתח דבר">
+  <div class="vh"><h1>פתח דבר</h1><p>ועדות זכאות ואפיון: מה מגישים, מתי ולמי, ואיך מלווים את המשפחה לאורך התהליך. בחרו נושא מהלוח שבצד.</p></div>
+
+  <a class="heartcard" href="#journey">
+    <div><h2>מסע ההורים: ממעגלי דאגה לשותפות וחיבור</h2><p>שמונה תחנות במסע המשותף, מאיתור הקושי ועד סגירת התהליך. התהליך יכול להסתיים בסל שילוב והכלה במוסד, או להמשיך לוועדת זכאות ואפיון.</p></div>
+  </a>
+
+  <div class="cards">
+    <a href="#team" style="--vc:var(--cG)"><h2>צוות רב-מקצועי</h2><p>הדיון בבית הספר שקודם לכל ועדה, וקובע סל שילוב והכלה. כולל נספח 8.</p></a>
+    <a href="#new" style="--vc:var(--cB)"><h2>ועדות חדשים</h2><p>הפניה ראשונה לבחינת זכאות לשירותי חינוך מיוחדים.</p></a>
+    <a href="#renew" style="--vc:var(--cO)"><h2>ועדות מחדשים</h2><p>חידוש זכאות: ועדה מלאה, חברי ועדה בלבד, או בלי ועדה בכלל.</p></a>
+    <a href="#except" style="--vc:var(--cL)"><h2>ועדות חריגות</h2><p>דיון שלא במועד הקבוע, באישור המחוז.</p></a>
+  </div>
+
+  <h2 class="chalk-h">תאריכים לזכור</h2>
+    <ul class="dates">
+      <li class="int"><b>15/1</b><span>רשימת המופנים לאבחון עוברת לפסיכולוג/ית המסגרת</span><i>בשפ"ח</i></li>
+      <li class="int"><b>31/1</b><span>כל מסמכי ההפניה לאבחון, וקישור ההפניה ממולא</span><i>בשפ"ח</i></li>
+      <li><b>31/3</b><span>הפניה לוועדה, השלמת שאלוני הפניה ובקשות לצוות רב-מקצועי</span></li>
+      <li><b>1/3–31/5</b><span>דיוני צוות רב-מקצועי במוסד</span></li>
+      <li><b>31/5</b><span>מועד אחרון לכל ועדות הזכאות, גנים ובתי ספר כאחד</span></li>
+      <li><b>15/6</b><span>פילוח התמיכות בסל האישי</span></li>
+      <li><b>25/6</b><span>שינוי בחירת הורים, והודעה על ויתור על זכאות</span></li>
+      <li><b>15/7</b><span>ועדות לתלמידים שהמסמך הקביל שלהם הגיע באיחור</span></li>
+    </ul>
+
+  <div class="panel"><h2>מה חדש בחוזר תשפ"ז/4</h2>
+    <ul class="dash">
+      <li>מועד סיום אחד לכל ועדות הזכאות: <span class="dl">31/5</span>. המועד הנפרד של 15/5 לבתי ספר בוטל.</li>
+      <li>תלמידים שממתינים לאבחון או שנמצאים בתהליך אבחון: אפשר לקיים את הוועדה עד <span class="dl">15/7</span>, כשהמסמך הקביל מגיע.</li>
+      <li>דיוני הצוות הרב-מקצועי מתקיימים בין <span class="dl">1/3</span> ל-<span class="dl">31/5</span>.</li>
+      <li>תלמיד עם זכאות בתוקף שעולה לחטיבה העליונה: אפשר ועדה בהשתתפות חברי הוועדה בלבד, על נספח 6.11, בלי מסמכים נוספים.</li>
+      <li>הוראות "שנת התפר" והוראות השעה של תקופת החירום נמחקו.</li>
+      <li>טופס מיצוי אפשרויות (לשעבר "מרחב אפשרויות") הפך ממחייב למומלץ. שאלון רמת תפקוד (ראמ"ה) הפך לבחירה.</li>
+      <li>חתימת המפקח על שאלון ההפניה אינה תנאי לקיום הוועדה. תלמידים חדשים במערכת (ממסגרת פרטית, עולים בשנתם הראשונה) יכולים להיות מופנים גם בלי שאלון הפניה.</li>
+      <li>מסמכים קבילים יכולים להיות גם באנגלית. תרגום מחייב אישור נוטריוני.</li>
+      <li>החלטות הוועדה נשלחות בדואר אלקטרוני במקום בדואר רשום.</li>
+      <li>הורים גרושים שמתקיימות להם שתי ועדות נפרדות: אותם חברי ועדה בשתיהן. אותו כלל חל על שני מועדי הדיון בהליך "חשש ממשי".</li>
+      <li>ועדה לילד באומנה מתואמת עם עובד/ת האומנה.</li>
+    </ul>
+    <h2>כללים לכל הגשה</h2>
+    <div class="note tape"><b>הורים פרודים או גרושים:</b> מציינים זאת בשאלון, מחתימים את שני ההורים בנפרד על כל מסמך שעולה למערכת, ומוסרים עותק של כל החומרים לשני ההורים.</div>
+    <div class="note"><b>העלאת מסמכים:</b> באחריות המוסד החינוכי להעלות את כל המסמכים למערכת הממוחשבת.</div>
+    <div class="note hot"><b>מסמכים קבילים:</b> כדאי להיוועץ בפסיכולוג המסגרת לגבי כל מסמך. רשימת הגורמים שאבחנתם קבילה נמצאת בנספח 9.</div>
+  </div>
+</section>
+
+<!-- ===================== מסע ההורים ===================== -->
+<section class="view" style="--vc:var(--cP)" id="v-journey" data-t="מסע ההורים" hidden>
+  <div class="vh"><h1>מסע ההורים</h1><p>שמונה תחנות בליווי המשפחה, מאיתור הקושי ועד סגירת התהליך.</p></div>
+  <div class="journey" id="journeyList"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="chalkF" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></svg>
+</section>
+
+<!-- ===================== צוות רב-מקצועי ===================== -->
+<section class="view" style="--vc:var(--cG)" id="v-team" data-t="צוות רב-מקצועי" hidden>
+  <div class="vh"><h1>צוות רב-מקצועי</h1><p>הדיון בתוך המסגרת החינוכית. כאן נקבעת זכאות לסל שילוב והכלה, וכאן מתחילה כל הפניה לוועדה.</p><ul class="facts"><li><b>מתי</b>1/3–31/5</li><li><b>בקשות</b>עד 31/3</li><li><b>החלטה</b>תוך 14 יום</li><li><b>השגה</b>תוך 21 יום</li></ul></div>
+  <div class="ts" data-id="team">
+    <div class="tp" data-l="מה הוא מחליט">
+      <p class="lead">הצוות קובע זכאות לשירותי חינוך מיוחדים מסל השילוב וההכלה (סל מוסדי), לתלמידים בגן או בכיתה רגילה.</p>
+      <span class="lbl">מוגבלויות שבסמכות הצוות</span>
+      <div class="chips"><span>לקות למידה רב-בעייתית</span><span>עיכוב התפתחותי</span><span>הפרעות התנהגותיות רגשיות</span><span>משכל גבולי</span><span>הפרעות נפשיות</span></div>
+      <ul class="dash">
+        <li>תלמיד שזקוק לבחינה מעבר לסמכות הצוות, הצוות מפנה לוועדת זכאות ואפיון.</li>
+        <li>הצוות קובע את הרכב התמיכות בסל האישי עד <span class="dl">15/6</span>.</li>
+        <li>החלטת הצוות נמסרת להורים תוך <span class="dl">14 יום</span>. השגה עליה מוגשת לוועדת זכאות ואפיון תוך <span class="dl">21 יום</span>.</li>
+      </ul>
+    </div>
+    <div class="tp" data-l="מי משתתף">
+      <div class="cols">
+        <div><span class="lbl">חברי הצוות</span>
+          <ul class="dash">
+            <li>מנהל/ת המוסד, כיו"ר. בגני ילדים: נציג/ת מתי"א.</li>
+            <li>המחנך/ת או הגננת.</li>
+            <li>פסיכולוג/ית השפ"ח או יועץ/ת.</li>
+            <li>איש/ת צוות מהחינוך המיוחד.</li>
+          </ul>
+        </div>
+        <div><span class="lbl">ההורים והתלמיד</span>
+          <p>מוזמנים לדיון. להורים ולתלמיד יחד יש קול אחד בהחלטה על הרכב הסל.</p>
+          <div class="note">הזימון נשלח <b>14 יום</b> לפני הדיון. הדיון מתקיים תוך <b>21 יום</b> מהבקשה.</div>
+        </div>
+      </div>
+    </div>
+    <div class="tp" data-l="לוח זמנים">
+      <ol class="steps">
+        <li>בקשות לדיון בצוות מוגשות עד <span class="dl">31/3</span>.</li>
+        <li>מקרים מסופקים, שאולי יגיעו לוועדת זכאות, כדאי להעלות לדיון מוקדם עד <span class="dl">31/3</span>, כדי שיהיה זמן להפנות.</li>
+        <li>הדיונים עצמם מתקיימים בין <span class="dl">1/3</span> ל-<span class="dl">31/5</span>.</li>
+        <li>פילוח התמיכות בסל עד <span class="dl">15/6</span>.</li>
+        <li>תלמיד שעובר מסגרת: הצוות של המסגרת הקולטת דן בו, לכל המאוחר עד סוף אוקטובר.</li>
+      </ol>
+      <div class="behind"><b>מאחורי הטופס</b>במסע ההורים הצוות הרב-מקצועי מופיע פעמיים: בתחנה 2, תוכנית התערבות משותפת, ואחרי ההחזר לצוות בתחנה 5. כשסל השילוב וההכלה עונה על הצרכים, התהליך ממשיך במוסד ולא מגיע לוועדה. <a class="go" href="#journey" data-go="journey">למפת המסע</a></div>
+    </div>
+    <div class="tp" data-l="נספח 8: המלצת פסיכולוג">
+      <p class="lead">המלצת פסיכולוג השפ"ח לצוות הרב-מקצועי יכולה לשמש מסמך קביל, במקום אבחון, כשכל התנאים מתקיימים:</p>
+      <ol class="steps">
+        <li>למסגרת יש שירות פסיכולוגי ברמה א'.</li>
+        <li>הפסיכולוג מכיר את התלמיד מתוך התייעצויות ועבודה שוטפת.</li>
+        <li>אין צורך באבחון פסיכולוגי בשלב זה.</li>
+        <li>ההורים נתנו הסכמה בכתב.</li>
+      </ol>
+      <span class="lbl" style="margin-top:22px">למה זה תקף</span>
+      <ul class="dash">
+        <li>לקות למידה (58), מגיל 5.</li>
+        <li>הפרעות התנהגותיות רגשיות (55).</li>
+        <li>עיכוב התפתחותי (62), עד גיל 9. עיכוב התפתחותי תפקודי מחייב מקור נוסף, קלינאית תקשורת או מרפאה בעיסוק, עד <span class="dl">15/7</span>.</li>
+      </ul>
+      <span class="lbl" style="margin-top:22px">כללי עבודה</span>
+      <ul class="dash">
+        <li>חותם פסיכולוג חינוכי. מתמחה צריך גם חתימת מדריך או מנהל השפ"ח.</li>
+        <li>ההמלצה נמסרת להורים בלבד, והם מחליטים אם להעביר אותה.</li>
+        <li>זו המלצה ולא אבחנה. היא תקפה 3 שנים.</li>
+        <li>ההחלטה אם למלא נספח 8 נתונה בידי הפסיכולוג בלבד.</li>
+      </ul>
+      <div class="behind"><b>מאחורי הטופס</b>נספח 8 מאפשר להגיש המלצת פסיכולוג במקום אבחון, כשהפסיכולוג מכיר את התלמיד מהעבודה השוטפת. <a class="go" href="#journey" data-go="journey|st:2">לתחנה 3: הסכמה לאבחון</a> <a class="dlb" style="margin-inline-start:8px" href="https://meyda.education.gov.il/files/hozermankal/hm-8.docx">הורדת נספח 8</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== חדשים ===================== -->
+<section class="view" style="--vc:var(--cB)" id="v-new" data-t="ועדות חדשים" hidden>
+  <div class="vh"><h1>ועדות חדשים</h1><p>הפניה ראשונה. הוועדה מתקיימת בנוכחות חברי הוועדה והמוזמנים.</p><ul class="facts"><li><b>הפניה</b>עד 31/3</li><li><b>שאלון הפניה</b>6.1 בגן, 6.2 בבית הספר</li><li><b>ועדה</b>עד 31/5</li><li><b>בחירת הורים</b>תוך 14 יום</li></ul></div>
+  <div class="ts" data-id="new">
+    <div class="tp" data-l="מי ומי נוכח">
+      <div class="cols">
+        <div><span class="lbl">מי</span>
+          <p>תלמידים עם מוגבלות אחת או יותר המגבילה את תפקודם, כמפורט בתוספת הראשונה לחוק החינוך המיוחד, המופנים לוועדת זכאות ואפיון בפעם הראשונה.</p>
+          <div class="note"><b>גיל שלוש:</b> ילד שימלאו לו שלוש עד 31 בדצמבר של שנת הלימודים העוקבת.</div>
+        </div>
+        <div><span class="lbl">חברי הוועדה (שישה)</span>
+          <div class="chips"><span>יו"ר הוועדה</span><span>נציג הרשות המקומית</span><span>מפקח/ת חינוך מיוחד</span><span>פסיכולוג/ית חינוכי/ת</span><span>מפקח/ת חינוך רגיל</span><span>נציג ארגון הורים</span></div>
+          <p class="mute" style="font-size:15px">מזמנים את כל השישה. מניין חוקי: ארבעה, ובהם היו"ר, נציג הרשות, מפקח החינוך המיוחד והפסיכולוג.</p>
+          <span class="lbl">מוזמנים</span>
+          <p>ההורים, התלמיד (ההורים מחליטים על השתתפותו), גורמים נוספים מטעם ההורים, צוות חינוכי ואנשי מקצוע לפי הצורך.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tp" data-l="מה עושים">
+      <ol class="steps">
+        <li>מקיימים דיון בצוות הרב-מקצועי בבית הספר, עם המפקח, מדריכת מתי"א ופסיכולוג המוסד. מקרים מסופקים כדאי להעלות עד <span class="dl">31/3</span>.</li>
+        <li>מומלץ למלא טופס מיצוי אפשרויות, שמתאר את התהליך החינוכי והטיפולי שניתן לתלמיד עד כה. זה כבר לא חובה.</li>
+        <li>ממלאים שאלון הפניה עד <span class="dl">31/3</span>: נספח 6.1 בגנים, 6.2 בבתי ספר. מוסרים עותק להורים <b>14 יום</b> לפני הוועדה. חתימת המפקח רצויה, אבל אינה תנאי לקיום הוועדה.</li>
+        <li>מפנים לבדיקות ראייה ושמיעה.</li>
+        <li>מחתימים את ההורים על ויתור סודיות (נספח 2).</li>
+        <li>ההורים מוסרים מסמך קביל על אבחנת המוגבלות (נספח 9), או המלצת פסיכולוג (נספח 8) כשהיא מתאימה. אפשר גם מסמך באנגלית; תרגום מחייב אישור נוטריוני.</li>
+        <li>תלמיד שממתין לאבחון או שנמצא בתהליך: אפשר לקיים את הוועדה עד <span class="dl">15/7</span>, כשהמסמך מגיע.</li>
+        <li>שאלון רמת תפקוד (ראמ"ה) הוא בחירה.</li>
+        <li>מעבירים להורים שאלון הורים (6.3), שאלון תלמיד (6.4) והסכמה לקבלת מידע בדואר אלקטרוני (נספח 16).</li>
+      </ol>
+      <div class="note"><b>תלמידים חדשים במערכת</b> (בני שלוש, עולים, חינוך ביתי, ממסגרת פרטית): מוסרים את המסמכים לאחראי/ת החינוך המיוחד ברשות או ליו"ר הוועדה. אפשר להפנות אותם גם בלי שאלון הפניה.</div>
+      <div class="note hot"><b>עולים לפני עלייה:</b> הוועדה יכולה להתקיים מקוונת, אם יש הוכחת מגורים בארץ, כמו חוזה שכירות או רכישה.</div>
+      <div class="behind"><b>מאחורי הטופס</b>שאלון ההורים (6.3) הוא המקום לניסוח חופשי של חלומות וחששות ההורה. במסע ההורים זה חלק מההכנה המוקדמת לוועדה. <a class="go" href="#journey" data-go="journey|st:5">לתחנה 6: הכנה לוועדה</a></div>
+    </div>
+    <div class="tp" data-l="רשימת מסמכים">
+      <ul class="check" data-k="new">
+        <li>שאלון הפניה (נספח 6.1 לגנים, 6.2 לבתי ספר), עותק נמסר להורים 14 יום לפני</li>
+        <li>ויתור סודיות (נספח 2)</li>
+        <li>מסמך קביל על אבחנת המוגבלות (נספח 9), או המלצת פסיכולוג (נספח 8), או אישור שהאבחון בתהליך</li>
+        <li>טופס מיצוי אפשרויות (מומלץ)</li>
+        <li>שאלון הורים 6.3 ושאלון תלמיד 6.4 (בחירה)</li>
+        <li>שאלון רמת תפקוד, ראמ"ה (בחירה)</li>
+        <li>הסכמה לקבלת מידע בדואר אלקטרוני (נספח 16)</li>
+        <li>תוצאות בדיקות ראייה ושמיעה</li>
+        <li>לקויי ראייה: שאלון רופא עיניים וטופס חומרת מוגבלות (13.3)</li>
+        <li>לקויי שמיעה: בדיקת שמיעה עדכנית וטופס חומרת מוגבלות (13.2)</li>
+        <li>מוגבלות פיזית, מחלות ותסמונות נדירות: מסמך קביל וטופס חומרת מוגבלות (13.1)</li>
+        <li>מסמכים נוספים: תעודה, תוכנית אישית, דוח חינוכי או טיפולי, אם הועברו להורים לפני הדיון</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== מחדשים ===================== -->
+<section class="view" style="--vc:var(--cO)" id="v-renew" data-t="ועדות מחדשים" hidden>
+  <div class="vh"><h1>ועדות מחדשים</h1><p>חידוש זכאות בתום 3 שנים, או תלמיד זכאי שמשהו השתנה אצלו. השאלה הראשונה היא איזה סוג דיון צריך.</p><ul class="facts"><li><b>סוג הדיון</b>מלא, חברי ועדה, או בלי ועדה</li><li><b>טפסים</b>6.5 או 6.11</li><li><b>ועדה</b>עד 31/5</li></ul></div>
+  <div class="ts" data-id="renew">
+    <div class="tp" data-l="איזה דיון צריך?">
+      <div class="ts" data-id="route">
+        <div class="tp" data-l="ועדה עם מוזמנים">
+          <p class="lead">חובה ועדה מלאה, בנוכחות חברי הוועדה, ההורים והמוזמנים, כאשר:</p>
+          <ul class="dash">
+            <li>זו הפניה ראשונה.</li>
+            <li>מבקשים לשנות את סוג המסגרת בשל חשש ממשי לפגיעה בתלמיד או באחרים.</li>
+            <li>יש שינוי ברמת התפקוד, או בהיקף הסל האישי.</li>
+            <li>משנים או מוסיפים אפיון מוגבלות.</li>
+            <li>חשד למוגבלות שכלית התפתחותית שנקבע לשנה אחת.</li>
+            <li>ההורים מבקשים להשתתף, או שהיו"ר סבור שנדרש דיון מלא.</li>
+          </ul>
+          <a class="go" style="display:inline-block;margin-top:14px" href="#renew" data-go="renew:5">מה מכינים לוועדה מלאה</a>
+        </div>
+        <div class="tp" data-l="חברי ועדה בלבד">
+          <p class="lead">אחרי דיון בצוות הרב-מקצועי ובהסכמת ההורים, אפשר לקיים את הוועדה בהשתתפות חברי הוועדה בלבד, כאשר:</p>
+          <ul class="dash">
+            <li>מחדשים זכאות באותו סוג מסגרת ובאותו היקף סל. מסכמים על <b>נספח 6.5</b>.</li>
+            <li>הזכאות מסתיימת שנה לפני סיום הלימודים.</li>
+            <li>תלמיד יסודי שממשיך ביסודי: <b>נספח 6.11</b>.</li>
+            <li>תלמיד עם זכאות בתוקף שעולה לחטיבה העליונה, בכיתה רגילה עם סל אישי, בכיתה או בבי"ס לחינוך מיוחד, ורוצה לעבור לכיתה רגילה: <b>נספח 6.11</b>, בלי מסמכים נוספים.</li>
+            <li>חידוש בשנת מעבר בין שלבים. הזכאות נקבעת ל-3 שנים.</li>
+          </ul>
+        </div>
+        <div class="tp" data-l="בלי ועדה">
+          <ul class="dash">
+            <li>התלמיד או ההורים בוחרים לא לממש את הזכאות: מודיעים לרשות בכתב עד <span class="dl">25/6</span>.</li>
+            <li>מעבר מגן לכיתה א', או בין שלבי חינוך, כשהזכאות בתוקף. החריג: תלמיד חטיבת ביניים עם סל אישי שעולה לחטיבה העליונה (מסלול 6.11).</li>
+            <li>שינוי סוג מסגרת לחינוך מיוחד: שולחים טופס 14.2 ליו"ר הוועדה.</li>
+            <li>תלמיד שעובר מחינוך מיוחד לחינוך רגיל: הדיון עובר לצוות הרב-מקצועי של המסגרת הקולטת.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note"><b>מתי חובה מסמך קביל מעודכן, בכל שלב:</b> הפרעות נפשיות (מסמך שעודכן אחרי הוועדה הקודמת); מוגבלות בשמיעה או בראייה (בדיקות עדכניות, למעט חירשים ללא שיקום שמיעתי ועיוורים עם תעודת עיוור לצמיתות); חשד למוגבלות שכלית התפתחותית שנקבע לשנה.</div>
+      <div class="note reassess"><b>הערכה פסיכולוגית חוזרת בשפ"ח:</b> לבעלי זכאות או מסמך קודם היא אינה אוטומטית. היא נעשית לפי שיקול דעת הפסיכולוג/ית, רק כשמתקיים אחד מהתנאים: חל שינוי מהותי ומתועד בתפקוד התלמיד, שנדון בצוות הבין-מקצועי; או שאפיון הלקות הקיים כבר אינו רלוונטי, למשל עיכוב התפתחותי מעל גיל 8.</div>
+    </div>
+
+    <div class="tp" data-l="קדם יסודי">
+      <div class="ts" data-id="pre">
+        <div class="tp" data-l="מה עושים">
+          <p class="lead">ילדי גן שתוקף זכאותם מסתיים. בדרך כלל: חברי ועדה בלבד.</p>
+          <ol class="steps">
+            <li>מכינים את ההורים לקראת הוועדה.</li>
+            <li>מקיימים דיון בצוות הרב-מקצועי בגן, עם פסיכולוג הגן וההורים.</li>
+            <li>ממלאים נספח 6.5: סיכום הדיון והסכמת ההורים לוועדה בהשתתפות חברי ועדה בלבד.</li>
+            <li>ממלאים שאלון הפניה 6.1 ומוסרים עותק להורים 14 יום לפני.</li>
+            <li>מחתימים את ההורים על ויתור סודיות (נספח 2).</li>
+            <li>מוודאים שיש מסמך קביל בתוקף (נספח 9).</li>
+            <li>מעבירים להורים שאלון הורים 6.3, שאלון תלמיד 6.4 ונספח 16.</li>
+            <li>טופס חומרת מוגבלות ממומחי תחום, במידת הצורך.</li>
+          </ol>
+        </div>
+        <div class="tp" data-l="רשימת מסמכים">
+          <ul class="check" data-k="pre">
+            <li>נספח 6.5: סיכום דיון והסכמת הורים</li>
+            <li>שאלון הפניה 6.1</li>
+            <li>ויתור סודיות (נספח 2)</li>
+            <li>מסמך קביל (נספח 9), מעודכן כשחובה</li>
+            <li>חומרת מוגבלות בראייה או בשמיעה, אם רלוונטי</li>
+            <li>חומרת מוגבלות פיזית, מחלה או תסמונת נדירה, אם רלוונטי</li>
+            <li>נספח 16: הסכמה לדואר אלקטרוני</li>
+            <li>שאלון הורים ושאלון תלמיד</li>
+            <li>מסמכים נוספים, אם יש</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp" data-l="יסודי">
+      <div class="ts" data-id="pri">
+        <div class="tp" data-l="ממשיך ביסודי">
+          <p class="lead">כיתות א'–ה' (במוסד שש שנתי) או א'–ז' (במוסד שמונה שנתי).</p>
+          <ol class="steps">
+            <li>מקיימים דיון בצוות הרב-מקצועי עם ההורים.</li>
+            <li>ממלאים נספח 6.11, עם חתימת ההורים.</li>
+            <li>ההורים ממלאים את טופס בחירת סוג המסגרת (נספח 14).</li>
+          </ol>
+          <div class="note hot"><b>אין צורך במסמכים נוספים,</b> למעט האוכלוסיות שחייבות מסמך קביל מעודכן (הלשונית הבאה).</div>
+        </div>
+        <div class="tp" data-l="חייבים מסמך מעודכן">
+          <ol class="steps">
+            <li>מקיימים דיון בצוות הרב-מקצועי עם ההורים.</li>
+            <li>ממלאים נספח 6.5, כולל האפיונים מהוועדה הקודמת והיקף הסל.</li>
+            <li>ההורים חותמים על הסכמה לוועדה בהשתתפות חברי ועדה בלבד (6.5).</li>
+            <li>ממלאים שאלון הפניה 6.2.</li>
+            <li>ויתור סודיות (נספח 2) ובחירת מסגרת (נספח 14).</li>
+            <li>מגישים מסמך קביל מעודכן: בהפרעות נפשיות, מסמך שעודכן אחרי הוועדה הקודמת; בשמיעה או בראייה, בדיקות עדכניות וטופס חומרת מוגבלות.</li>
+          </ol>
+        </div>
+        <div class="tp" data-l="עיכוב התפתחותי">
+          <p class="lead">מגיל 9 או מכיתה ג', תלמיד עם אפיון עיכוב התפתחותי או שפתי (62/63) שזכאותו הסתיימה: ועדה מלאה לשינוי אפיון.</p>
+          <ol class="steps">
+            <li>מקיימים דיון בצוות הרב-מקצועי עם ההורים.</li>
+            <li>אם לדעת הפסיכולוג אפשר לשנות את האפיון ללקות למידה בלי לעדכן את המסמך הקביל, הוא ממלא נספח 6.12.</li>
+            <li>ממלאים שאלון הפניה 6.2.</li>
+            <li>ויתור סודיות (נספח 2) ובחירת מסגרת (נספח 14).</li>
+          </ol>
+        </div>
+        <div class="tp" data-l="עולה לחטיבה">
+          <p class="lead">זכאות בתוקף: אין צורך בוועדה. זכאות שהסתיימה: חידוש בהשתתפות חברי ועדה בלבד על נספח 6.5, והזכאות נקבעת ל-3 שנים.</p>
+          <ul class="check" data-k="toMid">
+            <li>נספח 6.5: סיכום דיון והסכמת הורים</li>
+            <li>שאלון הפניה 6.2</li>
+            <li>ויתור סודיות (נספח 2)</li>
+            <li>מסמך קביל (נספח 9), מעודכן כשחובה</li>
+            <li>בחירת הורים (נספח 14)</li>
+            <li>חומרת מוגבלות, אם רלוונטי</li>
+            <li>נספח 16 ושאלוני הורים ותלמיד</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp" data-l="חטיבת ביניים">
+      <div class="ts" data-id="mid">
+        <div class="tp" data-l="ממשיך בחטיבה">
+          <p class="lead">אותו אפיון, אותה רמת תפקוד ואותו היקף סל.</p>
+          <ol class="steps">
+            <li>מקיימים דיון בצוות הרב-מקצועי עם ההורים.</li>
+            <li>ממלאים נספח 6.5, עם הסכמת ההורים לוועדה בהשתתפות חברי ועדה בלבד.</li>
+            <li>ההורים ממלאים את נספח 14.</li>
+          </ol>
+          <div class="note">בהפרעות נפשיות ובמוגבלות בשמיעה או בראייה מגישים מסמך קביל מעודכן.</div>
+        </div>
+        <div class="tp" data-l="עולה לחטיבה העליונה">
+          <p class="lead">זה המסלול שהחוזר החדש הרחיב.</p>
+          <div class="cols">
+            <div><h3>זכאות בתוקף</h3>
+              <p>כיתה רגילה עם סל אישי, כיתה לחינוך מיוחד, או בי"ס לחינוך מיוחד שרוצה לעבור לכיתה רגילה: ועדה בהשתתפות חברי הוועדה בלבד, על <b>נספח 6.11</b>. אין צורך במסמכים נוספים.</p>
+              <div class="note hot">חשוב לוודא שההורים הבינו את מבנה הסל החדש ואת היקפו. על זה הם חותמים בנספח 6.11.</div>
+            </div>
+            <div><h3>זכאות שהסתיימה</h3>
+              <p>חידוש בשנת מעבר, בהשתתפות חברי ועדה בלבד, על <b>נספח 6.5</b>. הזכאות נקבעת ל-3 שנים.</p>
+              <p class="mute">בי"ס לחינוך מיוחד שממשיך באותה מסגרת ובאותו אפיון, עם זכאות בתוקף: אין צורך בוועדה.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tp" data-l="רשימת מסמכים">
+          <ul class="check" data-k="toHigh">
+            <li>נספח 6.11 (זכאות בתוקף) או 6.5 (זכאות שהסתיימה)</li>
+            <li>שאלון הפניה 6.2, במסלול 6.5</li>
+            <li>ויתור סודיות (נספח 2)</li>
+            <li>מסמך קביל (נספח 9), במסלול 6.5 ומעודכן כשחובה</li>
+            <li>בחירת הורים (נספח 14)</li>
+            <li>חומרת מוגבלות, אם רלוונטי</li>
+            <li>נספח 16 ושאלוני הורים ותלמיד</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp" data-l="חטיבה עליונה">
+      <div class="ts" data-id="high">
+        <div class="tp" data-l="מה עושים">
+          <ol class="steps">
+            <li>מקיימים דיון בצוות הרב-מקצועי עם ההורים.</li>
+            <li>ממלאים נספח 6.5, כולל האפיונים הקודמים והיקף הסל, עם הסכמת ההורים.</li>
+            <li>ממלאים שאלון הפניה 6.2.</li>
+            <li>ויתור סודיות (נספח 2) ובחירת מסגרת (נספח 14).</li>
+            <li>מציגים מסמך קביל, מעודכן כשחובה.</li>
+            <li>טופס חומרת מוגבלות, במידת הצורך.</li>
+          </ol>
+        </div>
+        <div class="tp" data-l="שנה אחרונה">
+          <p class="lead">הזכאות מסתיימת שנה לפני סיום הלימודים.</p>
+          <ul class="dash">
+            <li>בית הספר ממלא נספח 6.11. המנהל מאשר שהשנה הבאה היא האחרונה של התלמיד, בהסכמת התלמיד והוריו.</li>
+            <li>ללקויי ראייה ושמיעה מצרפים טופס חומרת מוגבלות.</li>
+          </ul>
+          <div class="note hot"><b>אין צורך במסמכים נוספים.</b></div>
+        </div>
+        <div class="tp" data-l="רשימת מסמכים">
+          <ul class="check" data-k="high">
+            <li>נספח 6.5: סיכום דיון והסכמת הורים</li>
+            <li>שאלון הפניה 6.2</li>
+            <li>ויתור סודיות (נספח 2)</li>
+            <li>מסמך קביל (נספח 9), מעודכן כשחובה</li>
+            <li>בחירת הורים (נספח 14)</li>
+            <li>חומרת מוגבלות, אם רלוונטי</li>
+            <li>נספח 16 ושאלוני הורים ותלמיד</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tp" data-l="ועדה מלאה">
+      <div class="ts" data-id="full">
+        <div class="tp" data-l="מה עושים">
+          <ol class="steps">
+            <li>ממלאים שאלון הפניה עד <span class="dl">31/3</span> (6.1 בגנים, 6.2 בבתי ספר) ומוסרים עותק להורים 14 יום לפני. במסגרת רגילה חותם מפקח החינוך הרגיל, ובחינוך המיוחד מפקח החינוך המיוחד; החתימה אינה תנאי לקיום הוועדה.</li>
+            <li>מחתימים את ההורים על ויתור סודיות (נספח 2).</li>
+            <li>מוודאים שיש מסמך קביל בתוקף (נספח 9).</li>
+            <li>מעבירים להורים שאלון הורים 6.3, שאלון תלמיד 6.4 ונספח 16.</li>
+            <li>מכינים את הצגת התלמיד לפי ששת התחומים. <a class="go" href="#present">איך מציגים</a></li>
+          </ol>
+        </div>
+        <div class="tp" data-l="רשימת מסמכים">
+          <ul class="check" data-k="full">
+            <li>שאלון הפניה (6.1 או 6.2)</li>
+            <li>ויתור סודיות (נספח 2)</li>
+            <li>מסמך קביל (נספח 9), מעודכן כשחובה</li>
+            <li>חומרת מוגבלות בראייה, בשמיעה, או פיזית, אם רלוונטי</li>
+            <li>נספח 16: הסכמה לדואר אלקטרוני</li>
+            <li>שאלון הורים ושאלון תלמיד</li>
+            <li>מסמכים נוספים, אם יש</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== חריגות ===================== -->
+<section class="view" style="--vc:var(--cL)" id="v-except" data-t="ועדות חריגות" hidden>
+  <div class="vh"><h1>ועדות חריגות</h1><p>בקשה לדיון בוועדת זכאות ואפיון שלא במועד הקבוע.</p><ul class="facts"><li><b>הגשה</b>בפורטל בלבד</li><li><b>אישור</b>מנהל/ת המחוז</li><li><b>מתי</b>לאורך כל השנה</li></ul></div>
+  <div class="ts" data-id="except">
+    <div class="tp" data-l="מועד והגשה">
+      <div class="cols">
+        <div><span class="lbl">המועד הרגיל</span><p>הפניה עד <span class="dl">31/3</span>. במקרים מיוחדים אפשר לקיים דיון שלא במועד.</p></div>
+        <div><span class="lbl">מי יכול להפנות</span><p>הורה התלמיד, מוסד חינוך מוכר או רשות חינוך מקומית.</p></div>
+      </div>
+      <div class="note hot"><b>אופן ההגשה:</b> הבקשות מוגשות דרך הפורטל בלבד.</div>
+    </div>
+    <div class="tp" data-l="למי זה מתאים">
+      <ol class="steps">
+        <li>תלמידים שמשתחררים מאשפוז ונדרשים להם שירותי חינוך מיוחדים, לפי המלצת בית החולים או מסמך קביל.</li>
+        <li>תלמידים שנשרו מפנימייה או עזבו אותה, עם המלצת מפקח כולל או מסמך קביל.</li>
+        <li>עולים חדשים או תושבים חוזרים שהגיעו אחרי מועד ההפניה, עם מסמכים קבילים עדכניים.</li>
+        <li>תלמידים שעברו תאונה או טראומה נפשית או פיזית.</li>
+        <li>תלמידים במצבי חירום חריגים, לפי חוות דעת של עובד סוציאלי שהוא פקיד סעד.</li>
+        <li>תלמידים עם מוגבלויות לפי מסמך קביל, אחרי היוועצות עם המפקחת המתאמת במחוז ובכפוף להחלטת מנהל המחוז.</li>
+      </ol>
+    </div>
+    <div class="tp" data-l="אוכלוסייה ונסיבות">
+      <div class="cols">
+        <div><h3>האוכלוסייה</h3>
+          <ul class="dash">
+            <li><b>יסודי, חט"ב וחט"ע:</b> מוגבלות שכלית התפתחותית (כולל חשד), אוטיזם, הפרעות נפשיות, מוגבלות פיזית, שמיעה, ראייה, מחלות ותסמונות נדירות, והפרעות התנהגות.</li>
+            <li><b>גני ילדים:</b> כל המוגבלויות.</li>
+          </ul>
+        </div>
+        <div><h3>הנסיבות</h3>
+          <p>החמרה או ירידה משמעותית בתפקוד בכמה תחומים, או נסיבות חריגות, כמו שנה ראשונה במערכת בלי גורם שיכול היה להצביע על הקושי בזמן.</p>
+        </div>
+      </div>
+      <div class="note"><b>לא נחשב נסיבה חריגה:</b> עדכון מסמך קביל או הגשת מסמך קביל חדש, כשלעצמם.</div>
+    </div>
+    <div class="tp" data-l="ההחלטה">
+      <p class="lead">אם הוועדה בראשות מנהל המחוז מוצאת שהתפקוד חריג במיוחד או שהנסיבות חריגות, היא מאשרת דיון שלא במועד.</p>
+      <ul class="dash">
+        <li>אפשר לקבוע זכאות בשנה הנוכחית בגן או בכיתה רגילה, עם סל אישי או מוסדי.</li>
+        <li>ההורים יכולים לבחור מסגרת חינוך מיוחד בשנה הנוכחית, בכפוף למקום פנוי.</li>
+        <li>בשנה העוקבת ההורים בוחרים את סוג המסגרת כרגיל.</li>
+      </ul>
+      <div class="behind"><b>מאחורי הטופס</b>במסע ההורים, ועדה חריגה היא חלק מהמענה למצבי סיכון וחירום. <a class="go" href="#journey" data-go="journey|st:0">תחנה 1: איתור קושי</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== הצגת התלמיד ===================== -->
+<section class="view" style="--vc:var(--cY)" id="v-present" data-t="הצגת התלמיד" hidden>
+  <div class="vh"><h1>הצגת התלמיד בוועדה</h1><p>מה מציגים בוועדה, לפי תחומים.</p></div>
+  <div class="panel">
+  <div class="dom">
+    <section><h2>רקע כללי ורפואי</h2><ul>
+      <li>גיל, דרגת כיתה.</li><li>משך זמן לימודיו במסגרת הנוכחית.</li><li>יכולות וכישורים בלתי פורמליים.</li><li>אלרגיות, מחלות: ממתי?</li><li>האם קיימת לקות ראייה או שמיעה?</li><li>אילו אבחונים עבר?</li></ul></section>
+    <section><h2>קוגניטיבי – לימודי</h2><ul>
+      <li>יכולות וכישורים לימודיים.</li><li>מוקדי קושי לימודי.</li><li>דרכי למידה יעילות לעקיפת הקשיים.</li><li>הפער הלימודי ביחס לרמה המצופה מבני גילו.</li></ul></section>
+    <section><h2>חברתי</h2><ul>
+      <li>יצירת קשרים חברתיים ושימורם.</li><li>מעורבות חברתית.</li><li>פעילות בלתי פורמלית.</li></ul></section>
+    <section><h2>התנהגותי רגשי</h2><ul>
+      <li>היענות לסמכות מבוגר.</li><li>כיבוד חוקי המסגרת.</li><li>מידת המוטיבציה ללמידה ושיתוף הפעולה.</li><li>התמודדות ותגובות במצבי לחץ, חוסר ודאות ותסכול.</li></ul></section>
+    <section><h2>תפקודים ניהוליים</h2><ul>
+      <li>עצמאות תפקודית, או צורך בתיווך.</li><li>יכולת התארגנות ותכנון.</li><li>ניהול זמן.</li><li>יוזמה ותלמידאות.</li><li>התנהלות בעבודה משותפת בקבוצה.</li></ul></section>
+    <section><h2>תמיכה</h2><ul>
+      <li>אילו תמיכות קיבל?</li><li>כמה זמן קיבל אותן?</li><li>אופן התמיכה: פרטני או קבוצתי.</li><li>מה הייתה מידת ההשפעה של התמיכה?</li></ul></section>
+  </div>
+  <div class="note tape" style="margin-top:30px"><b>לכל אחד מהמוזמנים נקודת מבט אחרת על התלמיד.</b> חשוב שההצגה תאפשר לחברי הוועדה להבין ולהכיר אותו: יכולות, קשיים, הצלחות, אתגרים וצרכים.</div>
+  <div class="behind"><b>מאחורי הטופס</b>במסע ההורים הדיון נפתח בקול הורי מרכזי: הצגת הילד דרך עיני ההורה. כדאי לתאם מראש מי מציג כל תחום. <a class="go" href="#journey" data-go="journey|st:6">לתחנה 7: הוועדה עצמה</a></div>
+  </div>
+</section>
+
+<!-- ===================== סטטוס משפחתי ===================== -->
+<section class="view" style="--vc:var(--cG)" id="v-family" data-t="סטטוס משפחתי" hidden>
+  <div class="vh"><h1>סטטוס משפחתי</h1><p>הורי התלמיד הם האפוטרופסים הטבעיים, אלא אם נשללה מהם זכותם.</p><ul class="facts"><li><b>ברירת המחדל</b>שני ההורים חותמים</li><li><b>בספק</b>מתייעצים עם היו"ר</li></ul></div>
+  <div class="ts" data-id="family">
+    <div class="tp" data-l="כללי">
+      <ul class="dash">
+        <li>תלמיד שמלאו לו 18 ולא מונה לו אפוטרופוס: בכל מקום שמצוינים בו הורים, רואים כאילו צוין התלמיד עצמו.</li>
+        <li>זכאות לכיתת חינוך מיוחד נמשכת עד גיל 21. הגיל נספר עד ל' בכסלו של השנה העוקבת.</li>
+      </ul>
+      <div class="note hot"><b>במצבים יוצאי דופן או בכל ספק:</b> מתייעצים עם יו"ר הוועדה לפני הזימון.</div>
+    </div>
+    <div class="tp" data-l="גרושים או פרודים">
+      <ul class="dash">
+        <li>שני ההורים חותמים על כל הטפסים, כולל ויתור הסודיות.</li>
+        <li>מזמנים את שני ההורים. אם מתקיימות שתי ועדות נפרדות, יושבים בהן אותם חברי ועדה.</li>
+        <li>אפוטרופסות בלעדית מחייבת מסמך משפטי שקובע במפורש שההורה "זכאי להחלטה בלעדית בענייני חינוך".</li>
+        <li>הורה שמוותר על השתתפות כותב זאת, והאישור מועלה למערכת.</li>
+        <li>הוועדה מתקיימת ברשות שבה רשומה כתובת הילד במשרד הפנים.</li>
+        <li>בחירת סוג המסגרת מחייבת הסכמת שני ההורים. בהיעדר הסכמה, מכריע בית המשפט.</li>
+        <li>בן או בת זוג שאינם אפוטרופוס: רק בהסכמה בכתב של שני ההורים, וויתור סודיות של כל הורה בנפרד.</li>
+      </ul>
+    </div>
+    <div class="tp" data-l="פנימיות">
+      <ul class="dash">
+        <li>הוועדה מתקיימת ברשות לפי הכתובת בתעודת הזהות.</li>
+        <li>תלמיד בפנימייה ייקלט בחינוך מיוחד רק אחרי שוועדת זכאות קבעה את זכאותו.</li>
+        <li>לתלמיד ששוהה שנים בפנימייה אפשר לקיים ועדה ברשות שבה הפנימייה, בהסכמה בכתב בין הרשויות, באישור עו"ס לחוק הנוער ובהסכמת ההורים.</li>
+        <li>תלמיד שהוצא מביתו במצב חירום ילמד במסגרת מקבילה בשכבת הגיל ובסוג המסגרת.</li>
+        <li>את ההחלטה מיישמת הרשות שבה נמצא המוסד החינוכי.</li>
+      </ul>
+    </div>
+    <div class="tp" data-l="אומנה">
+      <ul class="dash">
+        <li>הוועדה מתקיימת ברשות שבה גרים הורי האומנה, ומתואמת עם עובד/ת האומנה.</li>
+        <li>מזמנים את הורי האומנה, בתנאי שמנחה אומנה מלווה אותם במימוש סמכויות ההורים בדיון.</li>
+        <li>חלים כל הכללים על בחירת סוג המסגרת.</li>
+      </ul>
+    </div>
+    <div class="tp" data-l="הורה עצמאי">
+      <p class="lead">תושב ישראל שילד מתחת לגיל 18 גר איתו, ומתקיים אחד מאלה:</p>
+      <ul class="dash">
+        <li>רווק, אלמן או גרוש, בלי בן זוג ידוע בציבור.</li>
+        <li>עולה שנמצא בארץ בין שנה לשנתיים, שבן זוגו לא עלה ואין לו בן זוג אחר.</li>
+        <li>נשוי בלי בן זוג ידוע בציבור, ומתקיים אחד מאלה:
+          <ul>
+            <li>חי בנפרד מבן הזוג לפחות שנתיים ופועל לפחות שנתיים בהליך להתרת הנישואין.</li>
+            <li>אישה שבן זוגה נעלם שנתיים, או נמצא בחו"ל שלא בהסכמתה שנתיים בלי לשלם מזונות.</li>
+            <li>אישה שחיה בנפרד, שהתה במקלט לנפגעות אלימות 90 יום לפחות, ופועלת 6 חודשים לפחות בהליך להתרת הנישואין (אלא אם המחלקה לשירותים חברתיים אישרה שההליך עלול לסכן אותה או את ילדיה).</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== בחירת הורים ===================== -->
+<section class="view" style="--vc:var(--cO)" id="v-choice" data-t="בחירת הורים" hidden>
+  <div class="vh"><h1>בחירת הורים</h1><p>אחרי שהוועדה קבעה זכאות, ההורים בוחרים את סוג המסגרת.</p><ul class="facts"><li><b>בחירה</b>תוך 14 יום</li><li><b>שינוי</b>עד 25/6</li><li><b>טופס</b>14, ולשינוי 14.2</li></ul></div>
+  <div class="ts" data-id="choice">
+    <div class="tp" data-l="מתי">
+      <p class="lead">ההורים מוסרים את בחירתם תוך <span class="dl">14 יום</span> מקבלת ההחלטה. ההחלטה נשלחת אליהם בדואר אלקטרוני.</p>
+      <p class="lead">אפשר לשנות את הבחירה עד <span class="dl">25/6</span>.</p>
+      <div class="behind"><b>מאחורי הטופס</b>בחירת סוג המענה תוך 14 יום היא חלק מההחלטה המשותפת. אחרי הוועדה יש מקום לעיבוד רגשי של תחושות ההורים. <a class="go" href="#journey" data-go="journey|st:6">לתחנה 7</a></div>
+    </div>
+    <div class="tp" data-l="מה עושים">
+      <ol class="steps">
+        <li>ההורים ממלאים את טופס בחירת ההורים (נספח 14). הורים גרושים או פרודים: שניהם חותמים, ושניהם רוצים אותו סוג מסגרת.</li>
+        <li>לשינוי בחירה מפיקים טופס 14.2 מהמערכת הממוחשבת.</li>
+        <li>בית הספר מיידע את הרשות ואת יו"ר הוועדה, ומעלה את השינוי למערכת.</li>
+        <li>יו"ר הוועדה מעדכן את הבחירה.</li>
+        <li>הרשות שולחת להורים את ההחלטה המעודכנת. היא חלה בשנת הלימודים העוקבת.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== לוח שנה ===================== -->
+<section class="view" style="--vc:var(--cL)" id="v-gantt" data-t="לוח שנה" hidden>
+  <div class="vh"><h1>לוח שנה</h1><p>המשימות לפי תקופות. הלשונית של התקופה הנוכחית נפתחת מעצמה.</p></div>
+  <div class="ts" data-id="gantt" id="gts"></div>
+  <div class="note"><b>לאורך כל השנה:</b> ועדות חריגות באישור מנהל המחוז, ודיונים חוזרים לתלמידים שתפקודם הוחמר.</div>
+</section>
+
+<!-- ===================== נספחים ===================== -->
+<section class="view" style="--vc:var(--cB)" id="v-annex" data-t="נספחים להורדה" hidden>
+  <div class="vh"><h1>נספחים להורדה</h1><p>קבצי Word מאתר משרד החינוך, כפי שהם מקושרים בחוזר תשפ"ז/4. טפסים שמופקים מהמערכת הממוחשבת מסומנים בהתאם.</p></div>
+  <div class="ts" data-id="annex">
+    <div class="tp" data-l="נספחי החוזר">
+      <ul class="annex" id="annexList"></ul>
+    </div>
+    <div class="tp" data-l="טופסי נספח 6">
+      <p class="lead">כל טופסי ועדת הזכאות נמצאים בקובץ אחד. <a class="dlb" href="https://meyda.education.gov.il/files/hozermankal/hm-6.11.docx">הורדת טופסי נספח 6</a></p>
+      <ul class="annex">
+        <li><b>6.1</b><span>שאלון הפניה לדיון בצוות רב-מקצועי או לוועדה, לגן</span></li>
+        <li><b>6.2</b><span>שאלון הפניה לתלמידים בבית הספר</span></li>
+        <li><b>6.3</b><span>שאלון להורים לקראת הדיון<small>בחירה</small></span></li>
+        <li><b>6.4</b><span>שאלון לתלמיד לקראת הדיון<small>בחירה</small></span></li>
+        <li><b>6.5</b><span>סיכום הדיון במסגרת והסכמת ההורים לוועדה בהשתתפות חברי ועדה בלבד</span></li>
+        <li><b>6.11</b><span>חידוש זכאות בשנה האחרונה, ביסודי, או לתלמיד העולה לחטיבה העליונה עם זכאות בתוקף</span></li>
+        <li><b>6.12</b><span>המלצת הפסיכולוג על שינוי אפיון מעיכוב התפתחותי ללקות למידה</span></li>
+      </ul>
+    </div>
+    <div class="tp" data-l="קישורים שימושיים">
+      <ul class="links">
+        <li><a href="https://apps.education.gov.il/mankal/Horaa.aspx?siduri=359">חוזר המנכ"ל: ועדות זכאות ואפיון והשגה</a></li>
+        <li><a href="https://parents.education.gov.il/special-education/committees/">פורטל ההורים: ועדות בחינוך המיוחד</a></li>
+        <li><a href="https://parents.education.gov.il/prhnet/special-education/committees/entitlement-committee-chairman">רשימת יושבי ראש ועדות הזכאות</a></li>
+        <li><a href="https://parents.education.gov.il/prhnet/special-education/committees/appeals-committee">ועדת ערר</a></li>
+        <li><a href="https://mosdot.education.gov.il/students/special-edu/appeal-questionnaire/">שאלון ערר</a></li>
+        <li><a href="https://pop.education.gov.il/hahala-hishtalvot/important-information/">מידע חשוב על הכלה והשתלבות</a></li>
+        <li><a href="https://meyda.education.gov.il/files/ChinuchMukar/change_law_11.pdf">תיקון 11 לחוק החינוך המיוחד</a></li>
+        <li><a href="https://www.gov.il/he/departments/Units/public-inquiries-complaints">פניות הציבור</a></li>
+        <li><a href="https://view.genially.com/61c9886e2375540d4f32bba0">המצגת המקורית של המחוז</a></li>
+      </ul>
+      <p class="mute" style="margin-top:16px">אגף חינוך מיוחד: 073-3931564</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" style="--vc:var(--cY)" id="v-search" data-t="חיפוש" hidden>
+  <div class="vh"><h1>חיפוש</h1><p id="sq"></p></div>
+  <ul class="res" id="res"></ul>
+</section>
+</main>
+</div>
+
+<script>
+{
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hl=s=>s.replace(/(\d{1,2}\/\d{1,2})/g,'<span class="dl">$1</span>');
+
+/* ---- נספחים ---- */
+const U='https://meyda.education.gov.il/files/hozermankal/';
+const A=[
+ ['1','לוח זמנים מוסדי','לאורך השנה: הדרכה, הפניות, דיוני צוות ופילוח תמיכות',null],
+ ['2','טופסי ויתור סודיות','להעברת מידע לוועדת זכאות ואפיון (2.1) ולוועדת השגה (2.2)','hm-2.docx'],
+ ['3','הצהרת סודיות','לחברי הוועדה ולמשתתפים','hm-3.docx'],
+ ['4','טפסים לצוות הרב-מקצועי','בקשה, זימון וסיכום דיון','hm-4.docx'],
+ ['5','טפסים לוועדה ביושבה כהשגה','על החלטת הצוות הרב-מקצועי','hm-5.docx'],
+ ['6','טפסים לוועדת זכאות ואפיון','6.1 עד 6.12, ראו במחיצה הבאה','hm-6.11.docx'],
+ ['7','טפסים לוועדת השגה','','hinm-7.docx'],
+ ['8','המלצת פסיכולוג לצוות הרב-מקצועי','מסמך קביל ללקות למידה, הפרעות התנהגות ועיכוב התפתחותי','hm-8.docx'],
+ ['9','הגורמים שאבחנתם קבילה','התוספת הראשונה לחוק','hm-9.docx'],
+ ['10','הנחיות לקבלת החלטות','דף עזר לוועדה','hm-10.docx'],
+ ['11','מחלות ותסמונות נדירות ואבחנות פסיכיאטריות','','hm-11.docx'],
+ ['12','מענה לפי מוגבלות ורמת תפקוד','','hm-12.2.docx'],
+ ['13','חומרת המוגבלות','13.1 פיזית ומחלות נדירות, 13.2 שמיעה, 13.3 ראייה','hm-13.docx'],
+ ['14','בחירת ההורים את סוג המסגרת','14.2 שינוי בחירה מופק מהמערכת הממוחשבת',null],
+ ['15','סוגי תמיכות לצוות','','hm-15.docx'],
+ ['16','הסכמה לקבלת מידע בדואר אלקטרוני','',null]];
+const dlIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+document.getElementById('annexList').innerHTML=A.map(a=>`<li><b>${a[0]}</b><span>${esc(a[1])}${a[2]?`<small>${esc(a[2])}</small>`:''}</span>${a[3]?`<a class="dlb" href="${U+a[3]}" aria-label="הורדת נספח ${a[0]}">${dlIcon}הורדה</a>`:`<span class="nolink">${a[0]==='14'?'מופק מהמערכת':'בתוך החוזר, ללא קובץ נפרד'}</span>`}</li>`).join('');
+
+/* ---- לוח שנה ---- */
+const M=[
+ ['ספט׳–אוק׳','ספטמבר – אוקטובר',['בשפ"ח, ספטמבר עד דצמבר: איתור ומיפוי. תהליך RTI מלא בשיתוף ההורים, מתועד בטופס מעקב התערבויות ובדוח תפקוד נוכחי.','בשפ"ח: לפחות שני דיונים בין-מקצועיים בשנה, בנוכחות פסיכולוג/ית המסגרת. רק פסיכולוג/ית המסגרת מחליט/ה על אבחון.','חשיפה של החוק והחוזר לצוותים, והדרכה על תהליך ההפניה וניהול תיק התלמיד במערכת.','איתור תלמידים שזקוקים לחידוש זכאות: בחינוך מיוחד או עם סל אישי.','מפגשים עם צוותי בתי הספר, יו"ר, נציג רשות ונציג שפ"ח לבחינת תוכנית ההכלה וההשתלבות.','דיון צוות קולט לתלמידים שעברו מסגרת, עד סוף אוקטובר.']],
+ ['נוב׳–ינו׳','נובמבר – ינואר',['בשפ"ח: המסגרות מעבירות לפסיכולוג/ית המסגרת טבלה מרוכזת של התלמידים המופנים לאבחון עד 15/1. בקשות שיגיעו אחר כך ייבחנו לפי הזמינות.','בשפ"ח: עד 31/1 עוברים לפסיכולוג/ית המסגרת שאלוני ההפניה (מסגרת והורים), טופס מעקב ההתערבויות, ההסכמה לאבחון וויתור הסודיות. הפסיכולוגים ממלאים את קישור ההפניה לאבחון.','מתחילות ועדות הזכאות.','ועדות למחדשי זכאות.','דיוני צוות רב-מקצועי למחדשים: האם נדרש שינוי, האם נדרש אבחון, ואיזה סוג דיון (מוזמנים, חברי ועדה בלבד, או בלי ועדה).','מנהל בית הספר מודיע ליו"ר על סוג הדיון שנקבע.']],
+ ['פבר׳','פברואר',['בשפ"ח: מתחילים את האבחונים. הפניות שיאובחנו על ידי פסיכולוג אחר מחולקות עד סוף פברואר.','המשך ועדות למחדשים.','דיוני טרום זכאות לתלמידים חדשים, עם המפקח הכולל.','בית הספר מעביר ליו"ר את רשימת התלמידים החדשים.','הכנת התלמידים וההורים לוועדות.']],
+ ['מרץ','מרץ',['מתחילים דיוני הצוות הרב-מקצועי במוסד: 1/3.','ועדות לתלמידים חדשים.','מועד אחרון להפניה, לשאלוני ההפניה ולבקשות לדיון בצוות: 31/3.','מקרים מסופקים מעלים לדיון מוקדם עד 31/3.']],
+ ['אפר׳–מאי','אפריל – מאי',['דיוני המשך אחרי השלמת מסמכים.','המשך ועדות לחדשים ולמחדשים.','מועד אחרון לכל ועדות הזכאות ולכל דיוני הצוות: 31/5.']],
+ ['יוני','יוני',['בחירת הורים תוך 14 יום מקבלת ההחלטה.','פילוח התמיכות בסל האישי והקלדתן במערכת: 15/6.','מועד אחרון לשינוי בחירה ולהודעה על ויתור על זכאות: 25/6.','תכנון השיבוץ של כוח האדם לתמיכות.']],
+ ['יולי','יולי',['ועדות לתלמידים שהמסמך הקביל שלהם הגיע אחרי אבחון: עד 15/7.','השלמת מקור נוסף לעיכוב התפתחותי תפקודי בנספח 8: עד 15/7.','בניית תוכניות אישיות לשנה הבאה.']],
+ ['אוגוסט','אוגוסט',['שיבוץ תלמידים מוועדות מאוחרות או בשל מעבר דירה.','הכנת קליטה רכה: העברת מקל לפסיכולוג הקולט.']]];
+document.getElementById('gts').innerHTML=M.map(m=>`<div class="tp" data-l="${m[0]}"><h2>${m[1]}</h2><ol class="steps">${m[2].map(s=>`<li>${hl(esc(s))}</li>`).join('')}</ol></div>`).join('');
+const mo=new Date().getMonth(),gIdx=mo>=8&&mo<=9?0:mo>=10||mo==0?1:mo==1?2:mo==2?3:mo<=4?4:mo==5?5:mo==6?6:7;
+
+/* ---- תחנות המסע ---- */
+const S=[
+ {n:'איתור קושי',s:'זיהוי מוקדם ושיח רגיש',
+  d:['איתור מגוון קשיים וחששות הוריים, כולל הערכת סיכון לאובדנות.'],
+  b:['המוסד מתעד את מה שנעשה. בהמשך זה נכנס לטופס מיצוי אפשרויות (מומלץ)','מקרה שאולי יגיע לוועדה: להעלות לדיון מוקדם בצוות הרב-מקצועי עד 31/3'],
+  g:[['לוח זמנים של הצוות','team:2']]},
+ {n:'התערבות משותפת',s:'תוכנית תמיכה במעגל הקרוב',
+  d:['מיפוי כוחות הילד ובניית מענים מיידיים בכיתה ובבית, יחד עם ההורים.'],
+  b:['תהליך RTI מלא בשיתוף ההורים, מתועד בטופס מעקב התערבויות','בלי דיון מקדים בנוכחות פסיכולוג/ית המסגרת, הפניה לאבחון לא תתקבל','דיון בצוות הרב-מקצועי (1/3–31/5) קובע סל שילוב והכלה','להורים ולתלמיד יחד קול אחד בהרכב הסל','זימון 14 יום מראש, החלטה תוך 14 יום, השגה תוך 21 יום'],
+  g:[['מה הצוות מחליט','team:0'],['מי משתתף','team:1']]},
+ {n:'הסכמה לאבחון',s:'הסרת חששות ובחירה מושכלת',
+  d:['הסרת החשש מתיוג, והסבר ברור על מטרת ההערכה.'],
+  b:['הפניה לאבחון בשפ"ח: רשימה עד 15/1, מסמכים מלאים עד 31/1. בקשה בלי מסמכים מלאים חוזרת למסגרת','לפני הפניה: האם מוצו ההתערבויות, והאם גורם מאבחן אחר (רופא, קלינאית תקשורת) עונה טוב יותר על השאלה','מסמך קביל מגורם מאבחן לפי נספח 9 (אפשר גם באנגלית)','או נספח 8: המלצת פסיכולוג השפ"ח במקום אבחון, כשהפסיכולוג מכיר את התלמיד','ממתינים לאבחון? הוועדה יכולה להתקיים עד 15/7'],
+  g:[['נספח 8','team:3'],['נספחים להורדה','annex:0']]},
+ {n:'החזר להורים וויתור סודיות',s:'משוב אישי ואישור שיתוף',o:'הבעלות על הסיפור נשארת בידי ההורים.',
+  d:['מפגש אישי שממשיג את החוזקות והצרכים של הילד בשפה נגישה.','ההורים בוחרים איזה מידע יועבר לצוות, ונשארים בשליטה.','הידע של ההורים משתלב בממצאי האבחון המקצועי.','גבולות השיתוף מול המסגרת מוגדרים מראש.','נוצרת שפה משותפת לקראת המפגש עם הצוות.'],
+  b:['נספח 2.1: ויתור סודיות. ההורים מסמנים איזה מידע עובר','הורים גרושים: כל הורה חותם בנפרד'],
+  g:[['ויתור סודיות להורדה','annex:0'],['סטטוס משפחתי','family:1']]},
+ {n:'החזר לצוות החינוכי',s:'תרגום הממצאים לשפת הכיתה',o:'תרגום הדו"ח הפסיכולוגי לעשייה יומיומית.',
+  d:['הארת מוקדי החוזק של הילד לצד אתגרי הלמידה והוויסות.','המלצות ישימות לצוות ההוראה ולסביבת הכיתה.','תיאום ציפיות אחיד בין הבית למסגרת, שמפחית עומס מהילד.'],
+  b:['הצוות הרב-מקצועי דן בממצאים וקובע סל שילוב והכלה','תלמיד שזקוק לבחינה מעבר לסמכות הצוות מופנה לוועדה: שאלון הפניה 6.1 או 6.2 עד 31/3'],
+  fork:true,
+  g:[['מה הצוות מחליט','team:0'],['ועדות חדשים','new:0']]},
+ {n:'הכנה לוועדה',s:'מיצוי זכויות וגיבוש קול הורי',lane:1,
+  d:['היכרות מראש עם הרכב הוועדה וסדר היום, כדי להפיג עמימות.','שאלון ההורים מאפשר ניסוח חופשי של החלומות והחששות.','סקירת סל השירותים ואפשרויות השיבוץ, למיצוי הזכויות.'],
+  b:['שאלון הורים 6.3 ושאלון תלמיד 6.4','עותק משאלון ההפניה מגיע להורים 14 יום לפני הוועדה','נספח 16: הסכמה לקבלת מידע בדואר אלקטרוני','הוועדה מתקיימת עד 31/5'],
+  g:[['מה מכינים','new:1'],['איזה דיון צריך','renew:0']]},
+ {n:'הוועדה עצמה',s:'דיון שותף וקבלת החלטה',lane:1,o:'המעבר מהחלטה פורמלית לבניית עתיד מותאם.',
+  d:['הדיון נפתח בהצגת הילד דרך עיני ההורה.','הפסיכולוג והצוות המוכר מלווים את ההורים בחדר.','ההורים בוחרים את סוג המענה תוך 14 יום.','אחרי הוועדה יש מקום לתחושות ההורים, וחיבור בין אנשי המקצוע בקהילה.'],
+  b:['ההחלטה נשלחת להורים בדואר אלקטרוני','ההורים בוחרים סוג מסגרת תוך 14 יום, ויכולים לשנות עד 25/6','המענה יכול להיות סל אישי בחינוך הרגיל, או גן, כיתה או בית ספר של החינוך המיוחד'],
+  g:[['הצגת התלמיד','present'],['בחירת הורים','choice:0']]},
+ {n:'כניסה למענה מותאם',s:'המענה שנקבע בוועדה מתחיל לפעול',lane:1,
+  d:['המענה יכול להיות סל אישי במסגרת הנוכחית, או גן, כיתה או בית ספר של החינוך המיוחד.','סיפור החוזקות של הילד והמשפחה עובר לצוות שמפעיל את המענה.','כשהילד עובר מסגרת: מפגש חפיפה משולש של ההורים, הפסיכולוג המלווה והפסיכולוג הקולט, והיכרות מוקדמת עם הצוות החדש.','סגירת התהליך: מיצוי התוכנית, או העברה לפסיכולוג אחר.'],
+  b:['פילוח התמיכות בסל האישי עד 15/6','תלמיד שעובר מסגרת: הצוות הרב-מקצועי של המסגרת הקולטת דן בו עד סוף אוקטובר'],
+  g:[['לוח שנה','gantt']]}];
+const goLinks=g=>g.map(([t,p])=>{const [v,...r]=p.split(':');const path=r.length?`${v}:${r[0]}`:v;return `<a class="go" href="#${v}" data-go="${path}">${esc(t)}</a>`}).join(' &nbsp; ');
+const PC=n=>n<2?'Y':n<5?'P':n<7?'B':'G';
+const PH=[
+ {from:0,c:'Y',n:'איתור והתערבות',x:'אי-ודאות וחיפוש תשובות',m:'הקשבה פעילה ומיפוי כוחות'},
+ {from:2,c:'P',n:'אבחון והחזר תוצאות',x:'חשש מתיוג וצורך בהמשגה',m:'תיווך מקצועי ובניית אמון'},
+ {from:5,c:'B',n:'הכנה וועדת זכאות',x:'עומס בירוקרטי וקבלת החלטות',m:'סנגור, הנגשת זכויות וייצוג',fork:true},
+ {from:7,c:'G',n:'מימוש המענה',x:'התרגשות וחשש מהתחלה חדשה',m:'חיבור בין-מערכתי והעברת מקל'}];
+/* ציורי גיר: קווים בלבד, viewBox 0 0 100 100 */
+const RIM='<path class="rim" d="M50 6C74 5 94 24 94 49S76 95 51 94 6 77 6 51 25 7 50 6"/>';
+const ICO=[
+ /* 1 זכוכית מגדלת */ '<circle cx="44" cy="43" r="18"/><path d="M57 56l16 16M36 38c2-5 6-7 10-7"/><path class="acc" d="M44 50c-6-4-8-7-8-10 0-3 4-5 8-1 4-4 8-2 8 1 0 3-2 6-8 10z"/>',
+ /* 2 שתי דמויות יד ביד */ '<circle cx="35" cy="32" r="8"/><circle cx="65" cy="32" r="8"/><path d="M24 72V54c0-8 5-12 11-12s11 4 11 12v18M54 72V54c0-8 5-12 11-12s11 4 11 12v18"/><path class="acc" d="M44 56h12"/>',
+ /* 3 לוח כתיבה עם וי */ '<path d="M31 22h38v58H31z"/><path d="M42 18h16v9H42z"/><path d="M39 40h22M39 50h22M39 60h12"/><path class="acc" d="M52 64l6 6 12-16"/>',
+ /* 4 שתי בועות דיבור ומנעול פתוח */ '<path d="M18 26h38v24H33l-9 8v-8h-6z"/><path d="M48 54h34v22h-6v8l-9-8H48z"/><path class="acc" d="M27 38h20M57 65h16"/>',
+ /* 5 לוח כיתה */ '<path d="M16 24h68v44H16z"/><path d="M40 68l-8 14M60 68l8 14"/><path class="acc" d="M26 38c6-4 10 4 16 0s10 4 16 0M26 52h22"/><path d="M66 50l8 8M74 50l-8 8"/>',
+ /* 6 עיפרון ודף */ '<path d="M24 20h34l12 12v48H24z"/><path d="M58 20v12h12"/><path d="M32 44h28M32 54h28M32 64h16"/><path class="acc" d="M60 76l18-30 6 4-18 30-8 4z"/>',
+ /* 7 שולחן עגול */ '<ellipse cx="50" cy="54" rx="22" ry="11"/><circle cx="50" cy="30" r="6"/><circle cx="22" cy="44" r="6"/><circle cx="78" cy="44" r="6"/><circle cx="28" cy="74" r="6"/><circle cx="72" cy="74" r="6"/><path class="acc" d="M44 54h12"/>',
+ /* 8 בית ספר ושביל */ '<path d="M24 46l26-20 26 20M30 42v32h40V42"/><path d="M44 74V60h12v14"/><path d="M50 26V14l10 4-10 4"/><path class="acc" d="M14 86c10-6 20-6 30-2s22 4 32-2"/>'];
+const FOLDER='<svg class="mini-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg>';
+const HEART='<svg class="mini-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-6-4-9-7-9-11 0-3 4-5 9 0 5-5 9-3 9 0 0 4-3 7-9 11z"/></svg>';
+const STEPS='<svg class="mini-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM7 16v3M17 8c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM17 20v1"/></svg>';
+const FORK=`<div class="j-fork">
+  <p class="fork-q">אחרי ההחזר לצוות החינוכי: איזה מענה נדרש?</p>
+  <svg class="fork-svg" viewBox="0 0 600 120" aria-hidden="true"><path d="M300 0V30C300 64 150 56 150 108M300 30C300 64 450 56 450 108"/><path class="arw" d="M140 100l10 12 10-12M440 100l10 12 10-12"/></svg>
+  <div class="fork-ways">
+    <div style="--c:var(--cO)">${`<svg class="chalk-ico sm" viewBox="0 0 100 100" aria-hidden="true">${RIM}<g><path d="M22 44h56l-8 34H30z"/><path d="M36 44l10-20M64 44l-10-20"/><path class="acc" d="M38 56v12M50 56v12M62 56v12"/></g></svg>`}
+      <h3>סל שילוב והכלה במוסד</h3><p>הצוות הרב-מקצועי קובע את הסל, והתוכנית מופעלת בכיתה ובבית. התהליך נסגר במוסד: מיצוי התוכנית, או העברה לפסיכולוג אחר.</p><a class="go" href="#team" data-go="team:0">מה הצוות מחליט</a></div>
+    <div style="--c:var(--cB)">${`<svg class="chalk-ico sm" viewBox="0 0 100 100" aria-hidden="true">${RIM}<g><ellipse cx="50" cy="56" rx="22" ry="10"/><circle cx="50" cy="34" r="6"/><circle cx="24" cy="46" r="5"/><circle cx="76" cy="46" r="5"/><path class="acc" d="M44 56h12"/></g></svg>`}
+      <h3>ועדת זכאות ואפיון</h3><p>כשנדרשת בחינה מעבר לסמכות הצוות. המסע ממשיך בתחנות 6–8.</p><a class="go" href="#new" data-go="new:0">ועדות חדשים</a></div>
+  </div>
+</div>`;
+const drawn=(inner,c)=>`<svg class="chalk-ico" viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--c${c})">${RIM}<g>${inner}</g></svg>`;
+document.getElementById('journeyList').innerHTML=S.map((x,i)=>{const ph=PH.find(p=>p.from===i);
+  return `${ph?`${ph.fork?FORK:''}<div class="j-phase" style="--c:var(--c${ph.c})"><h2>${esc(ph.n)}</h2><p>${HEART}<span>ההורה</span>${esc(ph.x)}</p><p>${STEPS}<span>הליווי</span>${esc(ph.m)}</p></div>`:''}
+  <article class="stn dr" id="st-${i}" style="--c:var(--c${PC(i)})">
+    <div class="stn-mark">${drawn(ICO[i],PC(i))}<span class="stn-n">${i+1}</span></div>
+    <div class="stn-main">
+      <h3>${esc(x.n)}</h3><p class="stn-sub">${esc(x.s)}</p>
+      <ul class="stn-do">${x.d.map(t=>`<li>${hl(esc(t))}</li>`).join('')}</ul>
+      <div class="stn-file"><p class="stn-fh">${FOLDER}בתיק</p><ul>${x.b.map(t=>`<li>${hl(esc(t))}</li>`).join('')}</ul><p class="stn-go">${goLinks(x.g)}</p></div>
+    </div>
+  </article>`}).join('');
+const openStation=i=>{const d=document.getElementById('st-'+i);if(!d)return;requestAnimationFrame(()=>{d.scrollIntoView({block:'start',behavior:'smooth'});d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash')})};
+/* ציורי גיר לכותרות ולכרטיסים */
+const VICO={
+ home:'<path d="M30 66c0-22 8-38 20-38s20 16 20 38z"/><path d="M24 66h52"/><path class="acc" d="M50 28v-8M44 74a6 6 0 0012 0"/>',
+ journey:ICO[1],
+ team:ICO[6],
+ new:'<circle cx="46" cy="32" r="9"/><path d="M30 80V62c0-10 7-16 16-16s16 6 16 16v18"/><path class="acc" d="M74 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+ renew:'<path d="M74 44a25 25 0 00-45-10"/><path d="M26 56a25 25 0 0045 10"/><path class="acc" d="M28 22v13h13M72 78V65H59"/>',
+ except:'<circle cx="48" cy="54" r="26"/><path d="M48 38v18l10 8"/><path class="acc" d="M80 18v16M80 41v1"/>',
+ present:'<path d="M24 22h52v40H24z"/><path d="M40 62l-8 20M60 62l8 20"/><circle class="acc" cx="50" cy="36" r="6"/><path class="acc" d="M40 54c2-7 6-10 10-10s8 3 10 10"/>',
+ family:'<path d="M20 48l30-24 30 24M26 44v36h48V44"/><circle cx="42" cy="58" r="5"/><circle cx="58" cy="58" r="5"/><path class="acc" d="M34 80c0-8 4-12 8-12s8 4 8 12M50 80c0-8 4-12 8-12s8 4 8 12"/>',
+ choice:'<path d="M50 20v64"/><path d="M50 28h26l8 8-8 8H50"/><path d="M50 52H24l-8 8 8 8h26"/><path class="acc" d="M40 86h20"/>',
+ gantt:'<path d="M22 28h56v50H22z"/><path d="M22 40h56M36 20v14M64 20v14"/><path class="acc" d="M32 52h9v9h-9zM56 64l5 5 9-11"/>',
+ annex:'<path d="M28 24h30l12 12v44H28z"/><path d="M58 24v12h12"/><path class="acc" d="M49 44v24M40 60l9 9 9-9"/>',
+ search:'<circle cx="44" cy="43" r="18"/><path d="M57 56l16 16"/><path class="acc" d="M36 38c2-5 6-7 10-7"/>'};
+const vdraw=(k,cls)=>`<svg class="chalk-ico ${cls}" viewBox="0 0 100 100" aria-hidden="true" style="--c:var(--vc)">${RIM}<g>${VICO[k]}</g></svg>`;
+document.querySelectorAll('.view').forEach(v=>{const k=v.id.slice(2),vh=v.querySelector(':scope>.vh');if(!VICO[k]||!vh)return;vh.classList.add('has-ico','dr');vh.insertAdjacentHTML('afterbegin',vdraw(k,'vh-ico'))});
+document.querySelectorAll('#v-home .cards>a').forEach(a=>{const k=a.getAttribute('href').slice(1);if(VICO[k]){a.classList.add('dr');a.insertAdjacentHTML('afterbegin',vdraw(k,''))}});
+/* חשיפה הדרגתית בגלילה */
+(()=>{document.querySelectorAll('.chalk-ico :is(path,circle,ellipse)').forEach(e=>e.setAttribute('pathLength','1'));
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll('.rv').forEach(r=>r.classList.add('in'));io.unobserve(t)}),{rootMargin:'0px 0px -8% 0px',threshold:.01});
+  document.querySelectorAll('#journeyList .stn').forEach(s=>{[...s.querySelectorAll('.stn-main h3,.stn-sub,.stn-do li,.stn-file')].forEach((e,i)=>{e.classList.add('rv');e.style.setProperty('--d',i+2)})});
+  document.body.classList.add('rv-on');
+  document.querySelectorAll('.dr,#journeyList .j-phase,#journeyList .j-fork').forEach(x=>io.observe(x));
+})();
+
+/* ---- לשוניות ---- */
+const tabState=store.get('vz3-tabs',{});
+const panesOf=ts=>[...ts.children].filter(c=>c.classList.contains('tp'));
+const byId=id=>document.querySelector(`.ts[data-id="${id}"]`);
+const selectPane=(ts,i,save=true)=>{const panes=panesOf(ts),btns=[...ts.querySelector(':scope>.tb').children];
+  panes.forEach((p,j)=>p.hidden=j!==i);btns.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+  if(save){tabState[ts.dataset.id]=i;store.set('vz3-tabs',tabState)}};
+document.querySelectorAll('.ts').forEach(ts=>{const panes=panesOf(ts);
+  const tb=document.createElement('div');tb.className='tb';tb.setAttribute('role','tablist');
+  panes.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=p.dataset.l;p.setAttribute('role','tabpanel');
+    b.addEventListener('click',()=>{selectPane(ts,i);b.scrollIntoView({block:'nearest',inline:'nearest'})});
+    b.addEventListener('keydown',e=>{const k=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!k)return;const n=(i+k+panes.length)%panes.length;selectPane(ts,n);tb.children[n].focus()});
+    tb.append(b)});
+  ts.prepend(tb);
+  let start=tabState[ts.dataset.id];if(ts.dataset.id==='gantt')start=gIdx;
+  selectPane(ts,start>=0&&start<panes.length?start:0,false)});
+
+/* ---- רשימות סימון ---- */
+document.querySelectorAll('ul.check').forEach(ul=>{
+  const key='vz-chk-'+ul.dataset.k,items=[...ul.children];
+  const head=document.createElement('div');head.className='ckh';
+  const h=document.createElement('h3');h.textContent='מה כבר יש בתיק';const cnt=document.createElement('span');cnt.className='cnt';
+  const clr=document.createElement('button');clr.type='button';clr.textContent='מחיקת הסימונים';head.append(h,cnt,clr);
+  const bar=document.createElement('div');bar.className='bar';bar.innerHTML='<i></i>';
+  ul.before(head,bar);
+  const upd=()=>{const n=ul.querySelectorAll('input:checked').length;cnt.textContent=n+'/'+items.length;bar.firstChild.style.width=(n/items.length*100)+'%'};
+  const st=store.get(key,{});
+  items.forEach((li,i)=>{const t=li.textContent;li.textContent='';const lb=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span');
+    cb.type='checkbox';cb.checked=!!st[i];sp.textContent=t;lb.append(cb,sp);li.append(lb);
+    cb.addEventListener('change',()=>{const s=store.get(key,{});s[i]=cb.checked;store.set(key,s);upd()})});
+  clr.addEventListener('click',()=>{ul.querySelectorAll('input').forEach(c=>c.checked=false);store.set(key,{});upd()});
+  upd()});
+
+/* ---- ניווט ---- */
+const q=document.getElementById('q');
+const views=[...document.querySelectorAll('.view')],links=[...document.querySelectorAll('nav.menu a')],tbt=document.getElementById('tbt');
+const show=id=>{if(!document.getElementById('v-'+id)||id==='search')id='home';
+  views.forEach(v=>{v.hidden=v.id!=='v-'+id;v.classList.remove('anim')});
+  const cur=document.getElementById('v-'+id);void cur.offsetWidth;cur.classList.add('anim');
+  links.forEach(a=>{if(a.dataset.v===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  tbt.textContent=cur.dataset.t;document.body.classList.remove('open');window.scrollTo(0,0)};
+const route=()=>{q.value='';show(location.hash.slice(1)||'home')};
+window.addEventListener('hashchange',route);
+document.getElementById('mnu').addEventListener('click',()=>document.body.classList.add('open'));
+document.getElementById('scrim').addEventListener('click',()=>document.body.classList.remove('open'));
+const resetView=id=>{const v=document.getElementById('v-'+id);if(!v)return;v.querySelectorAll('.ts').forEach(ts=>selectPane(ts,ts.dataset.id==='gantt'?gIdx:0))};
+links.forEach(a=>a.addEventListener('click',()=>{resetView(a.dataset.v);if(a.getAttribute('href')===location.hash)route();else window.scrollTo(0,0)}));
+document.querySelectorAll('#v-home .cards>a,#v-home .heartcard').forEach(a=>a.addEventListener('click',()=>resetView(a.getAttribute('href').slice(1))));
+/* data-go="view:idx|tabsetId:idx" — first part uses the view's own top tabset */
+const go=spec=>{const parts=spec.split('|');const [v,i]=parts[0].split(':');
+  history.replaceState(null,'','#'+v);q.value='';show(v);
+  const top=document.querySelector(`#v-${v} > .ts`);if(top&&i!==undefined)selectPane(top,+i);
+  window.scrollTo(0,0);
+  parts.slice(1).forEach(p=>{const [id,j]=p.split(':');if(id==='st'){openStation(+j);return}const ts=byId(id);if(ts)selectPane(ts,+j)})};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();go(a.dataset.go)});
+
+/* ---- חיפוש ---- */
+const leaves=[...document.querySelectorAll('.view .tp')].filter(p=>!p.querySelector('.tp'));
+leaves.push(document.getElementById('v-home'),document.getElementById('v-present'),...document.querySelectorAll('#journeyList .stn'));
+const pathOf=p=>{const v=p.closest('.view'),chain=[];let x=p;while(x&&x.classList.contains('tp')){chain.unshift(x);x=x.parentElement.closest('.tp')}
+  const st=p.matches('.stn')?p:null;
+  return{v,chain,st,label:[v.dataset.t,...chain.map(c=>c.dataset.l),...(st?[st.querySelector('.stn-n').textContent+'. '+st.querySelector('h3').textContent]:[])].join(' › ')}};
+const openPath=(v,chain)=>{history.replaceState(null,'','#'+v.id.slice(2));q.value='';show(v.id.slice(2));chain.forEach(c=>selectPane(c.parentElement,panesOf(c.parentElement).indexOf(c)))};
+const res=document.getElementById('res'),sq=document.getElementById('sq');let hits=[];
+q.addEventListener('input',()=>{const v=q.value.trim();
+  if(!v){show(location.hash.slice(1)||'home');return}
+  views.forEach(x=>x.hidden=x.id!=='v-search');links.forEach(a=>a.removeAttribute('aria-current'));tbt.textContent='חיפוש';
+  hits=[];leaves.forEach(p=>{const txt=p.textContent.replace(/\s+/g,' ').trim(),i=txt.indexOf(v);if(i<0)return;
+    const a=Math.max(0,i-60),b=Math.min(txt.length,i+v.length+80);
+    hits.push({p,snip:(a?'…':'')+esc(txt.slice(a,i))+'<mark>'+esc(txt.slice(i,i+v.length))+'</mark>'+esc(txt.slice(i+v.length,b))+(b<txt.length?'…':'')})});
+  sq.textContent=hits.length?`נמצא ב-${hits.length} מקומות`:`לא נמצא "${v}". נסו מילה אחרת.`;
+  res.innerHTML=hits.map((h,i)=>`<li><button type="button" data-i="${i}"><small>${esc(pathOf(h.p).label)}</small>${h.snip}</button></li>`).join('')});
+res.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {v,chain,st}=pathOf(hits[+b.dataset.i].p);openPath(v,chain);if(st)openStation(+st.id.slice(3))});
+
+
+route();
+}
+</script>
+</body>
+</html>
