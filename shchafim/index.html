@@ -84,11 +84,18 @@ aside{display:none}
 
 /* topic tiles */
 .zs{padding:6px 0 4px}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{display:flex;flex-direction:column;gap:4px;width:100%;text-align:start;padding:13px 14px 14px;border-radius:18px;min-height:104px;background:var(--card);box-shadow:var(--sh);border-top:5px solid var(--d);transition:transform .15s}
+.tiles{display:flex;flex-wrap:wrap;gap:12px}
+.tile{flex:1 1 calc(50% - 6px);display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:start;padding:14px;border-radius:18px;background:var(--card);box-shadow:var(--sh);transition:transform .15s}
 .tile:active{transform:scale(.97)}
+.tile .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--d) 18%,var(--card));color:var(--dk)}
+.tile .ti svg{width:22px;height:22px}
+.tile span{display:flex;flex-direction:column;gap:2px;flex:1}
 .tile b{font-size:16.5px;line-height:1.25;font-weight:700}
 .tile small{font-size:14px;line-height:1.35;color:var(--mute)}
+.tile .chev{display:none}
+.tile:last-child:nth-child(odd){flex-direction:row;align-items:center;gap:14px}
+.tile:last-child:nth-child(odd) .chev{display:block}
+.z1{--d:#79adbb;--dk:light-dark(#3a7484,#9fd0dc)}.z2{--d:#2c6577;--dk:light-dark(#2c6577,#8cc7d4)}.z3{--d:light-dark(#143847,#4d8ea0);--dk:light-dark(#143847,#a6cfda)}.z4{--d:#e9c27a;--dk:light-dark(#8a6418,#e9c27a)}
 .foot{display:block;width:100%;height:96px;margin-top:40px;margin-bottom:calc(-1*(var(--tabh) + env(safe-area-inset-bottom)))}
 
 /* page header (faq/admin/topic) */
@@ -167,9 +174,12 @@ ol.steps b.req{background:none;box-shadow:none;color:var(--red);padding:0}
 
 @media(min-width:620px){
  .places{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
- .tile{min-height:100px;padding:15px 16px 16px}
+ .tiles{gap:14px}
+ .tile{flex:1 1 250px;flex-direction:row;align-items:center;gap:14px;padding:16px 18px}
+ .tile .ti{width:46px;height:46px;border-radius:14px}
+ .tile .ti svg{width:24px;height:24px}
  .tile b{font-size:17.5px}
+ .tile .chev{display:block}
  .kv div{grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:18px}
  .tips{grid-template-columns:repeat(2,minmax(0,1fr))}
  .rlist{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -241,7 +251,6 @@ ol.steps b.req{background:none;box-shadow:none;color:var(--red);padding:0}
  .sec{font-size:24px;margin-top:32px}
 }
 @media(min-width:1300px){
- .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
  .tips{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -1722,7 +1731,8 @@ const TABS=[['','guide','מדריך'],['faq','faq','שאלות'],['admin','admin
 /* nautical chart: depth contours + soundings */
 const ZW='<svg class="zw" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 8 Q6.5 2 11 8 T20 8 T29 8"/></svg>';
 const hw=z=>`<svg class="hw" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C220 4 430 30 650 16 S1030 4 1200 20 V60 H0Z" fill="var(--s2)"/><path d="M0 32 C240 18 470 44 720 30 S1070 20 1200 34 V60 H0Z" fill="var(--b${z})" opacity=".55"/><path d="M0 44 C260 32 520 56 780 42 S1090 34 1200 46 V60 H0Z" fill="var(--bg)"/></svg>`;
-const rowB=x=>`<button class="tile" data-go="${x.id}" style="--d:var(--b${zone(x)})"><b>${x.t}</b><small>${x.s}</small></button>`;
+const TI={login:'M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3',desk:'M3 4h18v16H3zM3 9h18M9 9v11',sheet:'M6 3h9l4 4v14H6zM14 3v5h5M12.5 14.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9 19c.5-1.7 1.9-2.6 3.5-2.6s3 .9 3.5 2.6',inquiry:'M4 5h16v11H9l-5 4zM8 9h8M8 12.5h5',consent:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM9 12l2 2 4-4',kinds:'M12 3 2 8l10 5 10-5zM2 13l10 5 10-5',docs:'M21 3 3 10.5l7 2.5 2.5 7zM10 13 21 3',open:'M4 4h16v16H4zM12 8v8M8 12h8',series:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',school:'M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6',committee:'M4 10h16M6 10v9M18 10v9M3 19h18M12 3l8 4H4z',group:'M12 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM5.5 14a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18.5 14a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 21a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',emergency:'M5 21V4M5 4h11l-2 4 2 4H5',system:'M3 21h18M6 21V5h12v16M9.5 9h1M13.5 9h1M9.5 13h1M13.5 13h1M10 21v-4h4v4',mdesk:'M3 4h18v16H3zM3 9h18M9 9v11',approvals:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6',newuser:'M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM3 21c.6-4 3.4-6 7-6 1.5 0 2.8.3 3.9 1M18 14v6M15 17h6',frame:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5',external:'M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM3 21c.6-4 3.4-6 7-6M15 18h6M18 15l3 3-3 3',special:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2'};
+const rowB=x=>`<button class="tile z${zone(x)}" data-go="${x.id}"><i class="ti">${svgI(TI[x.id]||IC.guide,1.8)}</i><span><b>${x.t}</b><small>${x.s}</small></span>${CH}</button>`;
 const CH='<i class="chev" aria-hidden="true"></i>';
 const prow=r=>`<button class="prow" data-go="${r[2]}"><span><b>${r[0]}</b>${r[1]}</span>${CH}</button>`;
 const placeC=p=>`<article class="pl ${p.k}"><header class="pl-top"><h3 class="disp">${p.h}</h3><p>${p.w}</p></header><svg class="pl-w" viewBox="0 0 600 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H600 V5 C470 16 330 0 200 9 S50 14 0 6Z"/></svg><p class="pl-tag">${p.tag}</p><div class="pl-body">${p.rows.map(prow).join('')}</div></article>`;
