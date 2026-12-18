@@ -41,10 +41,13 @@ aside{display:none}
 /* hero: sky, gulls, then the sea in layers like the deck cover */
 .hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));padding:24px 0 0;overflow:hidden}
 .brandrow{display:flex;align-items:center;gap:12px}
+.hero .in{z-index:1}
 .brandrow svg{width:38px;color:var(--teal)}
 .hero h1{font-size:40px;color:var(--ink)}
-.gull{position:absolute;color:var(--ink);opacity:.75;animation:glide 22s ease-in-out infinite alternate}
-@keyframes glide{50%{transform:translate(-18px,7px)}100%{transform:translate(-34px,-3px)}}
+.gull{position:absolute;left:0;color:var(--ink);opacity:.8;animation:fly 15s linear infinite}
+@keyframes fly{from{left:104%}to{left:-8%}}
+.gull svg{animation:bob 2.2s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(12px)}}
 .sbox{display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border-radius:18px;padding:0 16px;max-width:560px;box-shadow:var(--sh)}
 .sbox svg{width:21px;height:21px;color:var(--mute)}
 .sbox input{flex:1;height:52px;border:0;background:none;color:inherit;font:inherit;font-size:17px;outline:none}
@@ -57,8 +60,10 @@ aside{display:none}
 .glint{position:absolute;left:30px;top:52px;width:62px;display:grid;justify-items:center;gap:5px}
 .glint i{display:block;height:3px;border-radius:3px;background:var(--sun);opacity:.8}
 .glint i:nth-child(1){width:46px}.glint i:nth-child(2){width:30px}.glint i:nth-child(3){width:14px}
-.boat{position:absolute;top:2px;left:46%;width:38px;color:var(--ink);animation:sail 46s ease-in-out infinite alternate}
-@keyframes sail{to{transform:translateX(70px)}}
+.boat{position:absolute;top:2px;left:6%;width:38px;color:var(--ink);animation:sail 26s ease-in-out infinite}
+@keyframes sail{0%{left:6%;transform:scaleX(1)}47%{left:82%;transform:scaleX(1)}50%{left:82%;transform:scaleX(-1)}97%{left:6%;transform:scaleX(-1)}100%{left:6%;transform:scaleX(1)}}
+.boat svg{transform-origin:50% 85%;animation:rock 2.4s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(2px)}}
 
 /* section heads */
 .sh2{font-size:26px;margin:30px 0 16px;display:flex;align-items:center;gap:10px}
@@ -1744,8 +1749,8 @@ const gull=(w,d)=>`<svg viewBox="0 0 48 20" class="ln" style="stroke-width:${48/
 /* screens */
 let q='';
 function home(){
- const G=[[40,'22px','12%',2.8,0],[26,'50px','25%',2.2,-5],[20,'14px','35%',1.9,-9]];
- main.innerHTML=`<section class="hero">${G.map(g=>`<div class="gull" style="width:${g[0]}px;top:${g[1]};left:${g[2]};animation-delay:${g[4]}s" aria-hidden="true">${gull(g[0],g[3])}</div>`).join('')}
+ const G=[[26,'24px',14,.9,-2],[18,'56px',18,.75,-9],[14,'12px',22,.7,-15],[21,'40px',16,.8,-6]];
+ main.innerHTML=`<section class="hero">${G.map(g=>`<div class="gull" style="width:${g[0]}px;top:${g[1]};animation-duration:${g[2]}s;animation-delay:${g[4]}s" aria-hidden="true">${gull(g[0],g[3])}</div>`).join('')}
  <div class="in"><div class="brandrow"><svg viewBox="0 0 48 20" class="ln" style="stroke-width:3" aria-hidden="true"><path d="M2 12 Q12 0 24 12 Q36 0 46 12"/></svg><h1 class="disp">שחפים</h1></div>
  <label class="sbox hs">${svgI(IC.search,2.2)}<span class="vh">חיפוש</span><input id="q" type="search" enterkeyhint="search" placeholder="מה מחפשים? הסכמה, ועדה, חירום…" value="${esc(q)}" autocomplete="off"></label></div>
  <div class="horizon" aria-hidden="true"><div class="hsun"></div><svg class="hsea" viewBox="0 0 1200 84" preserveAspectRatio="none"><path d="M0 0 H1200 V84 H0z" fill="var(--s2)"/><path d="M0 1 H1200" stroke="var(--s3)" stroke-width="2"/><path d="M0 34 C220 20 440 46 660 32 S1040 20 1200 36 V84 H0Z" fill="var(--s3)"/><path d="M0 54 C240 42 480 66 740 52 S1070 44 1200 56 V84 H0Z" fill="var(--teal)" opacity=".35"/><path d="M0 64 C260 52 520 76 780 62 S1090 54 1200 66 V84 H0Z" fill="var(--bg)"/></svg><div class="glint"><i></i><i></i><i></i></div>
