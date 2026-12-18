@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light dark;
---bg:light-dark(#f3f7f8,#0b171c);--card:light-dark(#ffffff,#13252c);--ink:light-dark(#163038,#e4eef1);--ink2:light-dark(#2e4a53,#c3d6dc);--mute:light-dark(#566e77,#93abb4);--line:light-dark(#d5e2e6,#22383f);
+--bg:light-dark(#f1f8fa,#0b171c);--card:light-dark(#ffffff,#13252c);--ink:light-dark(#18414e,#e4eef1);--ink2:light-dark(#2f5a68,#c3d6dc);--mute:light-dark(#4f7c89,#93abb4);--line:light-dark(#cfe4eb,#22383f);
 --sky1:light-dark(#d6e9ee,#0f222a);--sky2:light-dark(#f3ead9,#1b2a2e);--sun:light-dark(#e9c27a,#cfae70);--sandl:light-dark(#f3ead9,#2a2619);--sandi:light-dark(#3d2f15,#eadcbd);--cream:light-dark(#fff6e2,#2b2618);
---teal:light-dark(#2c6577,#3b7f93);--deep:light-dark(#143847,#081419);--s1:light-dark(#d9ebef,#14303a);--s2:light-dark(#b7d7df,#1a3c47);--s3:light-dark(#79adbb,#2a5a68);
+--teal:light-dark(#2c6577,#3b7f93);--deep:light-dark(#1f5566,#0d2a33);--s1:light-dark(#d9ebef,#14303a);--s2:light-dark(#b7d7df,#1a3c47);--s3:light-dark(#79adbb,#2a5a68);
 --acc:light-dark(#2a6476,#8cc7d4);--red:light-dark(#c0392b,#ff8a80);
---b1:#79adbb;--b2:#2c6577;--b3:light-dark(#143847,#4d8ea0);--b4:#e9c27a;--b5:#143847;
+--b1:#5aa6b8;--b2:#2c6577;--b3:#3a9886;--b4:#e2b55f;--b5:#1f5566;
 --sh:0 3px 0 var(--line);--tabh:68px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,7 +30,7 @@ main{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
 aside{display:none}
 .in{max-width:1180px;margin-inline:auto;padding-inline:18px;position:relative}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.chev{flex:none;width:8px;height:8px;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.45}
+.chev{flex:none;width:8px;height:8px;border-inline-start:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg);opacity:.6}
 .tabbar{position:fixed;inset-inline:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--tabh);font-size:12.5px;font-weight:600;color:var(--mute)}
 .tab i{display:grid;place-items:center;width:56px;height:30px;border-radius:15px;transition:background .25s}
@@ -74,7 +74,7 @@ aside{display:none}
 .pl-w path{fill:var(--pc)}
 .pl-tag{background:var(--tc);color:var(--tt);font-weight:800;font-size:19px;padding:2px 22px 14px}
 .pr{--pc:var(--teal);--pt:#f3f7f8;--tc:var(--deep);--tt:#e9c27a}
-.ms{--pc:#e9c27a;--pt:#163038;--tc:var(--sandl);--tt:var(--ink)}
+.ms{--pc:#e9c27a;--pt:#18414e;--tc:var(--sandl);--tt:var(--ink)}
 .pl-body{padding:4px 20px 6px;display:flex;flex-direction:column;flex:1}
 .prow{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--ink2)}
 .prow:last-child{border:0}
@@ -87,7 +87,7 @@ aside{display:none}
 .tiles{display:flex;flex-wrap:wrap;gap:12px}
 .tile{flex:1 1 calc(50% - 6px);display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:start;padding:14px;border-radius:18px;background:var(--card);box-shadow:var(--sh);transition:transform .15s}
 .tile:active{transform:scale(.97)}
-.tile .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--d) 18%,var(--card));color:var(--dk)}
+.tile .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--tn);color:var(--dk)}
 .tile .ti svg{width:22px;height:22px}
 .tile span{display:flex;flex-direction:column;gap:2px;flex:1}
 .tile b{font-size:16.5px;line-height:1.25;font-weight:700}
@@ -95,7 +95,7 @@ aside{display:none}
 .tile .chev{display:none}
 .tile:last-child:nth-child(odd){flex-direction:row;align-items:center;gap:14px}
 .tile:last-child:nth-child(odd) .chev{display:block}
-.z1{--d:#79adbb;--dk:light-dark(#3a7484,#9fd0dc)}.z2{--d:#2c6577;--dk:light-dark(#2c6577,#8cc7d4)}.z3{--d:light-dark(#143847,#4d8ea0);--dk:light-dark(#143847,#a6cfda)}.z4{--d:#e9c27a;--dk:light-dark(#8a6418,#e9c27a)}
+.z1{--d:#5aa6b8;--dk:light-dark(#2b7b8f,#9fd0dc);--tn:light-dark(#e1f1f5,#17323b)}.z2{--d:#2c6577;--dk:light-dark(#2c6577,#8cc7d4);--tn:light-dark(#dcebf0,#173039)}.z3{--d:#3a9886;--dk:light-dark(#257564,#8fd6c6);--tn:light-dark(#dcf1eb,#14332d)}.z4{--d:#e2b55f;--dk:light-dark(#8f6516,#e9c27a);--tn:light-dark(#f8edd6,#2e2716)}
 .foot{display:block;width:100%;height:96px;margin-top:40px;margin-bottom:calc(-1*(var(--tabh) + env(safe-area-inset-bottom)))}
 
 /* page header (faq/admin/topic) */
@@ -156,7 +156,7 @@ ol.steps b.req{background:none;box-shadow:none;color:var(--red);padding:0}
 .q summary{list-style:none;display:flex;align-items:center;gap:14px;padding:13px 0;min-height:56px;cursor:pointer;font-weight:700;font-size:17px;line-height:1.35}
 .q summary::-webkit-details-marker{display:none}
 .q summary span{flex:1}
-.q summary::after{content:"";flex:none;width:8px;height:8px;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.45;transition:transform .2s}
+.q summary::after{content:"";flex:none;width:8px;height:8px;border-inline-start:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg);opacity:.6;transition:transform .2s}
 .q[open] summary::after{transform:rotate(135deg)}
 .q div{padding:0 0 15px;color:var(--ink2);font-size:16.5px}
 .q a{color:var(--acc);font-weight:700;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap}
