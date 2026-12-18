@@ -75,29 +75,12 @@ aside{display:none}
 .pl-tag{background:var(--tc);color:var(--tt);font-weight:800;font-size:19px;padding:2px 22px 14px}
 .pr{--pc:var(--teal);--pt:#f3f7f8;--tc:var(--deep);--tt:#e9c27a}
 .ms{--pc:#e9c27a;--pt:#163038;--tc:var(--sandl);--tt:var(--ink)}
-.pl-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
-.psteps{list-style:none;margin:0;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:12px}
-.psteps li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;line-height:1.45;font-size:16.5px;color:var(--ink2)}
-.psteps li::before{content:counter(p);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font:600 17px/1 Fredoka,sans-serif}
-.psteps li:last-child::before{background:#e9c27a;color:#163038}
-.psteps b,.use b{display:block;color:var(--ink);font-size:17px}
-.uses{display:grid;gap:12px}
-.use{background:var(--bg);border-radius:16px;padding:14px 16px;border-top:5px solid #e9c27a;font-size:16.5px;line-height:1.45;color:var(--ink2)}
-.pnote,.exc,.pnext{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.45}
-.pnote{background:var(--sandl);color:var(--sandi)}
-.pnote b,.exc b{display:block;font-size:17px;color:var(--ink)}
-.pnote span,.exc span{flex:1}
-.exc{background:color-mix(in srgb,var(--red) 8%,var(--card));border-inline-start:5px solid var(--red)}
-.exc i:not(.chev){width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
-.exc i:not(.chev) svg{width:19px;height:19px}
-.plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
-.plinks button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:15.5px;color:var(--acc);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 35%,transparent)}
-.plinks .chev{width:7px;height:7px;opacity:.8}
-.save{display:flex;align-items:center;gap:14px;width:100%;text-align:start;margin-top:18px;background:var(--cream);border-radius:20px;padding:16px 18px;box-shadow:inset 0 0 0 2px #e9c27a;line-height:1.45}
-.save i:not(.chev){width:40px;height:40px;border-radius:50%;background:#e9c27a;color:#163038;display:grid;place-items:center;flex:none}
-.save i:not(.chev) svg{width:21px;height:21px}
-.save span{flex:1;font-size:16px;color:var(--ink2)}
-.save b{display:block;font-size:18px;color:var(--ink)}
+.pl-body{padding:4px 20px 6px;display:flex;flex-direction:column;flex:1}
+.prow{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.45;color:var(--ink2)}
+.prow:last-child{border:0}
+.prow span{flex:1}
+.prow b{display:block;font-size:17.5px;line-height:1.3;color:var(--ink);margin-bottom:2px}
+.save{margin-top:18px;background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:0 20px}
 
 /* topic tiles */
 .zs{padding:6px 0 4px}
@@ -244,8 +227,8 @@ ol.steps b.req{background:none;box-shadow:none;color:var(--red);padding:0}
  .pl-top{padding:28px 30px 16px}
  .pl-top h3{font-size:42px}
  .pl-tag{padding:2px 30px 16px;font-size:20px}
- .pl-body{padding:22px 28px 26px}
- .save{padding:18px 24px}
+ .pl-body{padding:6px 28px 10px}
+ .save{padding:0 28px}
  .ph{padding-top:42px}
  .ph h1{font-size:44px}
  .hw{height:60px}
@@ -281,18 +264,14 @@ const CATS=[
 const AG=['שולחנות עבודה ואישורים','משתמשים','שיוכים והרשאות'];
 
 const PLACES=[
- {k:'pr',h:'אצל הפרט',w:'בגיליון התלמיד',tag:'דורש הסכמה מדעת',
-  steps:[['לפני או בפגישה','שולחים ליועצת את הטופס הדיגיטלי של השפ"ח, שתשלח להורים לחתימה, או מראים להורים QR בפגישה.'],
-   ['בפגישה','אם החתימה מגיעה רק אחרי הפגישה, מתעדים לעצמכם, לא בהכרח בשחפים.'],
-   ['אחרי החתימה','מעלים את הקובץ החתום לשחפים כ"העלאת קובץ", ואז מתעדים בגיליון התלמיד.']],
-  note:['כל סוג התערבות דורש הסכמה משלו','הסכמה להתערבות במערכת לא מאפשרת לתעד אבחון או טיפול.','kinds'],
-  exc:['יוצא הדופן היחיד: חירום','כשיש תיק פתוח, אפשר לתעד חירום גם בלי הסכמת הורים מפורשת.','emergency'],
-  links:[['person','סדר הפעולות'],['consent','שליחת הסכמה']]},
- {k:'ms',h:'אצל המערכת',w:'בגיליון המסגרת',tag:'פתוח, בלי הסכמה',
-  uses:[['התערבות מערכתית','ייעוץ למנהל, ליווי צוות, סדנה, ישיבת צוות טיפולי ועוד.'],
-   ['תיעוד פרטני ראשוני','התייעצות עם הצוות על ילד, לפני שנדרשת הסכמת הורים.']],
-  note:['שם הילד רק בתרשומת האישית','סיכום הרשומה פתוח לכל השפ"ח.','system'],
-  links:[['system','עבודה מערכתית']]}];
+ {k:'pr',h:'אצל הפרט',w:'בגיליון התלמיד',tag:'דורש הסכמה מדעת',rows:[
+  ['הסכמה לכל סוג התערבות','אבחון וטיפול צריכים טופס משלהם. הסכמה להתערבות במערכת לא מספיקה להם.','kinds'],
+  ['טופס השפ"ח, ואז העלאת קובץ','ההורה חותם על הטופס הדיגיטלי, ומעלים אותו לשחפים כ"העלאת קובץ".','person'],
+  ['חריג אחד: חירום','כשיש תיק פתוח, אפשר לתעד חירום גם בלי הסכמת הורים מפורשת.','emergency']]},
+ {k:'ms',h:'אצל המערכת',w:'בגיליון המסגרת',tag:'פתוח, בלי הסכמה',rows:[
+  ['התערבות מערכתית','ייעוץ למנהל, ליווי צוות, סדנה, ישיבת צוות טיפולי ועוד.','system'],
+  ['תיעוד פרטני ראשוני','התייעצות עם הצוות על ילד, לפני שנדרשת הסכמת הורים.','system'],
+  ['מעבר לגיליון התלמיד','כשהעבודה מבשילה להתערבות עם הילד, שולחים הסכמה ועוברים לגיליון התלמיד.','consent']]}];
 const SAVE=['שומרים תוך כדי, אין שמירה אוטומטית','בגיליון התלמיד לוחצים בסוף "סגירת מפגש". בגיליון המסגרת מעבירים לסטטוס "בוצע". רק כך זה נספר.','open'];
 
 const LINK='<a href="https://pob.education.gov.il/municipal-services/shefi-psichologists/shchafim-system" target="_blank" rel="noopener">דף הבית של שחפים</a>';
@@ -788,15 +767,8 @@ const ZW='<svg class="zw" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 8 Q
 const hw=z=>`<svg class="hw" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C220 4 430 30 650 16 S1030 4 1200 20 V60 H0Z" fill="var(--s2)"/><path d="M0 32 C240 18 470 44 720 30 S1070 20 1200 34 V60 H0Z" fill="var(--b${z})" opacity=".55"/><path d="M0 44 C260 32 520 56 780 42 S1090 34 1200 46 V60 H0Z" fill="var(--bg)"/></svg>`;
 const rowB=x=>`<button class="tile" data-go="${x.id}" style="--d:var(--b${zone(x)})"><b>${x.t}</b><small>${x.s}</small></button>`;
 const CH='<i class="chev" aria-hidden="true"></i>';
-const placeC=p=>{
- let b='';
- if(p.steps) b+=`<ol class="psteps">${p.steps.map(r=>`<li><span><b>${r[0]}</b>${r[1]}</span></li>`).join('')}</ol>`;
- if(p.uses) b+=`<div class="uses">${p.uses.map(r=>`<div class="use"><b>${r[0]}</b>${r[1]}</div>`).join('')}</div>`;
- b+=`<button class="pnote" data-go="${p.note[2]}"><span><b>${p.note[0]}</b>${p.note[1]}</span>${CH}</button>`;
- if(p.exc) b+=`<button class="exc" data-go="${p.exc[2]}"><i>${svgI('M12 4 2.5 20h19zM12 10v4.5M12 17.2v.1',2.2)}</i><span><b>${p.exc[0]}</b>${p.exc[1]}</span>${CH}</button>`;
- b+=`<div class="plinks">${p.links.map(l=>`<button data-go="${l[0]}">${l[1]}${CH}</button>`).join('')}</div>`;
- return `<article class="pl ${p.k}"><header class="pl-top"><h3 class="disp">${p.h}</h3><p>${p.w}</p></header><svg class="pl-w" viewBox="0 0 600 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H600 V5 C470 16 330 0 200 9 S50 14 0 6Z"/></svg><p class="pl-tag">${p.tag}</p><div class="pl-body">${b}</div></article>`;
-};
+const prow=r=>`<button class="prow" data-go="${r[2]}"><span><b>${r[0]}</b>${r[1]}</span>${CH}</button>`;
+const placeC=p=>`<article class="pl ${p.k}"><header class="pl-top"><h3 class="disp">${p.h}</h3><p>${p.w}</p></header><svg class="pl-w" viewBox="0 0 600 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H600 V5 C470 16 330 0 200 9 S50 14 0 6Z"/></svg><p class="pl-tag">${p.tag}</p><div class="pl-body">${p.rows.map(prow).join('')}</div></article>`;
 const zoneSec=(z,title,body)=>`<section class="zs"><div class="in"><h2 class="sh2 disp" style="--d:var(--b${z})">${ZW}${title}</h2>${body}</div></section>`;
 const foot='<svg class="foot" viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C220 6 440 36 660 20 S1040 8 1200 24 V96 H0Z" fill="var(--s2)"/><path d="M0 44 C240 30 480 58 740 42 S1070 32 1200 46 V96 H0Z" fill="var(--s3)"/><path d="M0 64 C260 52 520 78 780 62 S1090 54 1200 66 V96 H0Z" fill="var(--teal)"/><path d="M0 82 C300 72 600 94 900 80 S1120 76 1200 84 V96 H0Z" fill="var(--deep)"/></svg>';
 const FL='M2 12 Q12 0 24 12 Q36 0 46 12;M2 7 Q12 9 24 12 Q36 9 46 7;M2 12 Q12 0 24 12 Q36 0 46 12';
@@ -819,7 +791,7 @@ function res(){
  const n=norm(q.trim());
  if(!n){
   $('#res').innerHTML=`<section class="zs"><div class="in"><h2 class="sh2 disp">${ZW}שני מקומות לתיעוד</h2><div class="places">${PLACES.map(placeC).join('')}</div>
-  <button class="save" data-go="${SAVE[2]}"><i>${svgI('M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6',2)}</i><span><b>${SAVE[0]}</b>${SAVE[1]}</span>${CH}</button></div></section>`+
+  <div class="save">${prow(SAVE)}</div></div></section>`+
   CATS.filter(c=>c.k<5).map(c=>zoneSec(c.k,c.n,`<div class="tiles">${GUIDE.filter(x=>x.c==c.k).map(rowB).join('')}</div>`)).join('')+foot;
   return;}
  const segs=x=>[x.s,x.d,...x.b.flatMap(b=>[...(b.ol||[]),...(b.kv||[]).map(r=>r.join(': ')),...(b.tips||[]).map(r=>r.join(': '))])];
