@@ -45,7 +45,7 @@ aside{display:none}
 .brandrow svg{width:38px;color:var(--teal)}
 .hero h1{font-size:40px;color:var(--ink)}
 .gull{position:absolute;left:0;color:var(--ink);opacity:.8;animation:fly 15s linear infinite}
-@keyframes fly{from{left:104%}to{left:-8%}}
+@keyframes fly{0%{left:58%;opacity:0}12%{opacity:.8}88%{opacity:.8}100%{left:-8%;opacity:0}}
 .gull svg{animation:bob 2.2s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(12px)}}
 .sbox{display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border-radius:18px;padding:0 16px;max-width:560px;box-shadow:var(--sh)}
@@ -60,7 +60,7 @@ aside{display:none}
 .glint{position:absolute;left:30px;top:52px;width:62px;display:grid;justify-items:center;gap:5px}
 .glint i{display:block;height:3px;border-radius:3px;background:var(--sun);opacity:.8}
 .glint i:nth-child(1){width:46px}.glint i:nth-child(2){width:30px}.glint i:nth-child(3){width:14px}
-.boat{position:absolute;top:2px;left:6%;width:38px;color:var(--ink);animation:sail 26s ease-in-out infinite}
+.boat{position:absolute;top:5px;left:6%;width:38px;color:var(--ink);animation:sail 26s ease-in-out infinite}
 @keyframes sail{0%{left:6%;transform:scaleX(1)}47%{left:82%;transform:scaleX(1)}50%{left:82%;transform:scaleX(-1)}97%{left:6%;transform:scaleX(-1)}100%{left:6%;transform:scaleX(1)}}
 .boat svg{transform-origin:50% 85%;animation:rock 2.4s ease-in-out infinite alternate}
 @keyframes rock{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(2px)}}
@@ -104,11 +104,15 @@ aside{display:none}
 .foot{display:block;width:100%;height:96px;margin-top:40px;margin-bottom:calc(-1*(var(--tabh) + env(safe-area-inset-bottom)))}
 
 /* page header (faq/admin/topic) */
-.ph{position:relative;background:linear-gradient(var(--sky1),var(--sky2));padding:26px 0 0}
+.ph{position:relative;background:linear-gradient(var(--sky1),var(--sky2));padding:26px 0 0;overflow:hidden}
+.ph .in>*{animation:fadeup .6s ease-out both}.ph .in>:nth-child(2){animation-delay:.08s}.ph .in>:nth-child(3){animation-delay:.16s}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+.hw{overflow:visible}.hw path{animation:drift 7s ease-in-out infinite alternate}.hw path:nth-child(2){animation-duration:9s;animation-delay:-3s}.hw path:nth-child(3){animation-duration:11s;animation-delay:-6s}
+@keyframes drift{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
 .ph h1{font-size:32px;max-width:22ch}
 .ph p{margin-top:8px;font-size:17.5px;line-height:1.5;max-width:52ch;color:var(--ink2)}
 .ph p b{color:var(--ink)}
-.hw{display:block;width:100%;height:46px;margin-top:10px}
+.hw{display:block;width:calc(100% + 60px);margin-inline:-30px;height:46px;margin-top:10px}
 
 /* topic top bar */
 .tbar{position:sticky;top:0;z-index:20;background:var(--sky1);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
@@ -236,6 +240,9 @@ ol.steps b.req{background:none;box-shadow:none;color:var(--red);padding:0}
  .brandrow svg{width:48px}
  .hs{display:none}
  .horizon{height:140px}
+ .boat{top:14px;animation-duration:70s}
+ @keyframes fly{0%{left:66%;opacity:0}8%{opacity:.8}92%{opacity:.8}100%{left:-6%;opacity:0}}
+ .gull{animation-duration:30s!important}
  .hsea{height:100px}
  .hsun{width:80px;height:80px;left:80px;top:4px}.glint{left:80px;width:80px;top:66px}
  .sh2{font-size:30px;margin:40px 0 18px}
