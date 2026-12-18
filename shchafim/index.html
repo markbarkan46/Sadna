@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>שחפים</title>
+<meta name="claude:search" content="מדריך בעברית לעבודה יומיומית במערכת שחפים לפסיכולוגים חינוכיים, למנהלים ולמזכירות: כניסה, איתור תלמיד, הסכמה מדעת, תיעוד, ועדות, חירום, שליחת והפקת מסמכים, משתמשים והרשאות. עיצוב ים: שמיים עם שחפים ומפרשית, גלים בשכבות, וכרטיסים לבנים: שני מקומות לתיעוד (אצל הפרט ואצל המערכת) ואריחי נושאים. בנייד סרגל לשוניות תחתון, במחשב תפריט צד.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;
+--bg:light-dark(#f3f7f8,#0b171c);--card:light-dark(#ffffff,#13252c);--ink:light-dark(#163038,#e4eef1);--ink2:light-dark(#2e4a53,#c3d6dc);--mute:light-dark(#566e77,#93abb4);--line:light-dark(#d5e2e6,#22383f);
+--sky1:light-dark(#d6e9ee,#0f222a);--sky2:light-dark(#f3ead9,#1b2a2e);--sun:light-dark(#e9c27a,#cfae70);--sandl:light-dark(#f3ead9,#2a2619);--sandi:light-dark(#3d2f15,#eadcbd);--cream:light-dark(#fff6e2,#2b2618);
+--teal:light-dark(#2c6577,#3b7f93);--deep:light-dark(#143847,#081419);--s1:light-dark(#d9ebef,#14303a);--s2:light-dark(#b7d7df,#1a3c47);--s3:light-dark(#79adbb,#2a5a68);
+--acc:light-dark(#2a6476,#8cc7d4);--red:light-dark(#c0392b,#ff8a80);
+--b1:#79adbb;--b2:#2c6577;--b3:light-dark(#143847,#4d8ea0);--b4:#e9c27a;--b5:#143847;
+--sh:0 3px 0 var(--line);--tabh:68px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+.disp{font-family:Fredoka,Assistant,sans-serif;font-weight:600;line-height:1.12;letter-spacing:-.005em}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:8px}
+svg{display:block}
+.ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+main{padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}
+aside{display:none}
+.in{max-width:1180px;margin-inline:auto;padding-inline:18px;position:relative}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chev{flex:none;width:8px;height:8px;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.45}
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--tabh);font-size:12.5px;font-weight:600;color:var(--mute)}
+.tab i{display:grid;place-items:center;width:56px;height:30px;border-radius:15px;transition:background .25s}
+.tab svg{width:23px;height:23px}
+.tab.on{color:var(--acc)}
+.tab.on i{background:color-mix(in srgb,var(--acc) 15%,transparent)}
+
+/* hero: sky, gulls, then the sea in layers like the deck cover */
+.hero{position:relative;background:linear-gradient(var(--sky1),var(--sky2));padding:24px 0 0;overflow:hidden}
+.brandrow{display:flex;align-items:center;gap:12px}
+.brandrow svg{width:38px;color:var(--teal)}
+.hero h1{font-size:40px;color:var(--ink)}
+.gull{position:absolute;color:var(--ink);opacity:.75;animation:glide 22s ease-in-out infinite alternate}
+@keyframes glide{50%{transform:translate(-18px,7px)}100%{transform:translate(-34px,-3px)}}
+.sbox{display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border-radius:18px;padding:0 16px;max-width:560px;box-shadow:var(--sh)}
+.sbox svg{width:21px;height:21px;color:var(--mute)}
+.sbox input{flex:1;height:52px;border:0;background:none;color:inherit;font:inherit;font-size:17px;outline:none}
+.sbox input::placeholder{color:var(--mute)}
+.sbox:focus-within{box-shadow:0 0 0 3px var(--sun)}
+.hs{margin:16px 0 0}
+.horizon{position:relative;height:118px;margin-top:4px}
+.hsun{position:absolute;left:30px;top:6px;width:62px;height:62px;border-radius:50%;background:var(--sun)}
+.hsea{position:absolute;left:0;bottom:0;width:100%;height:84px}
+.glint{position:absolute;left:30px;top:52px;width:62px;display:grid;justify-items:center;gap:5px}
+.glint i{display:block;height:3px;border-radius:3px;background:var(--sun);opacity:.8}
+.glint i:nth-child(1){width:46px}.glint i:nth-child(2){width:30px}.glint i:nth-child(3){width:14px}
+.boat{position:absolute;top:2px;left:46%;width:38px;color:var(--ink);animation:sail 46s ease-in-out infinite alternate}
+@keyframes sail{to{transform:translateX(70px)}}
+
+/* section heads */
+.sh2{font-size:26px;margin:30px 0 16px;display:flex;align-items:center;gap:10px}
+.zw{width:34px;height:12px;flex:none;fill:none;stroke:var(--d,var(--teal));stroke-width:3;stroke-linecap:round}
+
+/* two places (from the deck) */
+.places{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.pl{background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.pl-top{padding:22px 22px 14px;background:var(--pc);color:var(--pt)}
+.pl-top h3{font-size:34px}
+.pl-top p{font-size:18px;font-weight:600;opacity:.9;margin-top:4px}
+.pl-w{display:block;width:100%;height:16px;background:var(--tc)}
+.pl-w path{fill:var(--pc)}
+.pl-tag{background:var(--tc);color:var(--tt);font-weight:800;font-size:19px;padding:2px 22px 14px}
+.pr{--pc:var(--teal);--pt:#f3f7f8;--tc:var(--deep);--tt:#e9c27a}
+.ms{--pc:#e9c27a;--pt:#163038;--tc:var(--sandl);--tt:var(--ink)}
+.pl-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.psteps{list-style:none;margin:0;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:12px}
+.psteps li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;line-height:1.45;font-size:16.5px;color:var(--ink2)}
+.psteps li::before{content:counter(p);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font:600 17px/1 Fredoka,sans-serif}
+.psteps li:last-child::before{background:#e9c27a;color:#163038}
+.psteps b,.use b{display:block;color:var(--ink);font-size:17px}
+.uses{display:grid;gap:12px}
+.use{background:var(--bg);border-radius:16px;padding:14px 16px;border-top:5px solid #e9c27a;font-size:16.5px;line-height:1.45;color:var(--ink2)}
+.pnote,.exc,.pnext{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.45}
+.pnote{background:var(--sandl);color:var(--sandi)}
+.pnote b,.exc b{display:block;font-size:17px;color:var(--ink)}
+.pnote span,.exc span{flex:1}
+.exc{background:color-mix(in srgb,var(--red) 8%,var(--card));border-inline-start:5px solid var(--red)}
+.exc i:not(.chev){width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.exc i:not(.chev) svg{width:19px;height:19px}
+.plinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.plinks button{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:15.5px;color:var(--acc);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 35%,transparent)}
+.plinks .chev{width:7px;height:7px;opacity:.8}
+.save{display:flex;align-items:center;gap:14px;width:100%;text-align:start;margin-top:18px;background:var(--cream);border-radius:20px;padding:16px 18px;box-shadow:inset 0 0 0 2px #e9c27a;line-height:1.45}
+.save i:not(.chev){width:40px;height:40px;border-radius:50%;background:#e9c27a;color:#163038;display:grid;place-items:center;flex:none}
+.save i:not(.chev) svg{width:21px;height:21px}
+.save span{flex:1;font-size:16px;color:var(--ink2)}
+.save b{display:block;font-size:18px;color:var(--ink)}
+
+/* topic tiles */
+.zs{padding:6px 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:4px;width:100%;text-align:start;padding:13px 14px 14px;border-radius:18px;min-height:104px;background:var(--card);box-shadow:var(--sh);border-top:5px solid var(--d);transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile b{font-size:16.5px;line-height:1.25;font-weight:700}
+.tile small{font-size:14px;line-height:1.35;color:var(--mute)}
+.foot{display:block;width:100%;height:96px;margin-top:40px;margin-bottom:calc(-1*(var(--tabh) + env(safe-area-inset-bottom)))}
+
+/* page header (faq/admin/topic) */
+.ph{position:relative;background:linear-gradient(var(--sky1),var(--sky2));padding:26px 0 0}
+.ph h1{font-size:32px;max-width:22ch}
+.ph p{margin-top:8px;font-size:17.5px;line-height:1.5;max-width:52ch;color:var(--ink2)}
+.ph p b{color:var(--ink)}
+.hw{display:block;width:100%;height:46px;margin-top:10px}
+
+/* topic top bar */
+.tbar{position:sticky;top:0;z-index:20;background:var(--sky1);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
+.tbar.sc{background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.tbar .in{display:flex;align-items:center;gap:8px;height:54px}
+.back{display:inline-flex;align-items:center;gap:8px;height:44px;padding-inline:6px 12px;margin-inline-start:-6px;border-radius:22px;font-weight:700;font-size:16px;color:var(--acc)}
+.back svg{width:20px;height:20px}
+.tbar .tt{flex:1;font-weight:700;font-size:16px;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:end}
+.tbar.sc .tt{opacity:1}
+.tph{padding-top:2px}
+.zname{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.zname .zw{width:26px;height:10px}
+
+/* topic body */
+.doc{max-width:860px;padding-bottom:10px}
+.sec{font-size:22px;margin:26px 0 12px;color:var(--ink)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px 16px;line-height:1.5;animation:up .4s both;animation-delay:calc(var(--i)*50ms)}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+ol.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 17px/1 Fredoka,sans-serif;background:var(--teal);color:#fff}
+ol.steps a,.kv a,.tips a{color:var(--acc);font-weight:700}
+ol.steps b,.tips span b,.kv span b{--cb:color-mix(in srgb,var(--acc) 11%,transparent);background:var(--cb);box-shadow:0 0 0 2.5px var(--cb);padding:0 1px;border-radius:4px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+ol.steps b.req{background:none;box-shadow:none;color:var(--red);padding:0}
+.nw{white-space:nowrap}
+.kv{margin:0;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:4px 16px}
+.kv div{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;padding:12px 0;border-bottom:1px solid var(--line)}
+.kv div:last-child{border:0}
+.kv dt{font-weight:700;color:var(--acc)}
+.kv dd{margin:0;line-height:1.5;color:var(--ink2)}
+.tips{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.tips li{background:var(--card);border-radius:16px;box-shadow:var(--sh);border-top:4px solid #e9c27a;padding:12px 16px 14px;line-height:1.5}
+.tips strong{display:block;font-weight:700;color:var(--ink)}
+.tips span{color:var(--ink2)}
+.ico{display:inline-block;vertical-align:-3px;width:15px;height:15px;border-radius:4px;margin-inline:2px}
+.nbs{display:flex;flex-direction:column;gap:10px;margin:36px 0 44px}
+.nb{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:18px;min-height:64px;text-align:start;transition:transform .15s}
+.nb:active{transform:scale(.985)}
+.nb span{flex:1;display:flex;flex-direction:column;gap:1px}
+.nb small{font-size:13.5px;font-weight:600;opacity:.8}
+.nb b{font-size:16.5px;line-height:1.3}
+.nb svg{width:20px;height:20px;flex:none}
+.nb.nx{background:var(--teal);color:#fff;order:-1;box-shadow:0 3px 0 var(--deep)}
+.nb.pv{background:var(--card);box-shadow:var(--sh);color:var(--ink)}
+.nb.pv small{color:var(--mute);opacity:1}
+
+/* faq */
+.qcard{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:2px 16px;border-top:5px solid var(--d)}
+.q{border-bottom:1px solid var(--line)}
+.q:last-child{border:0}
+.q summary{list-style:none;display:flex;align-items:center;gap:14px;padding:13px 0;min-height:56px;cursor:pointer;font-weight:700;font-size:17px;line-height:1.35}
+.q summary::-webkit-details-marker{display:none}
+.q summary span{flex:1}
+.q summary::after{content:"";flex:none;width:8px;height:8px;border-inline-start:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.45;transition:transform .2s}
+.q[open] summary::after{transform:rotate(135deg)}
+.q div{padding:0 0 15px;color:var(--ink2);font-size:16.5px}
+.q a{color:var(--acc);font-weight:700;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap}
+
+/* search results */
+.sres{padding:20px 0 40px}
+.sres h2{font-size:15px;color:var(--mute);margin:14px 0 8px;font-weight:700}
+.rlist{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px 14px;background:var(--card);border-radius:16px;box-shadow:var(--sh);border-inline-start:5px solid var(--d)}
+.row div{flex:1}
+.row b{display:block;font-size:17px;line-height:1.3}
+.row small{display:block;font-size:14.5px;line-height:1.4;color:var(--mute)}
+.sres .qcard{--d:var(--line)}
+.empty{padding:20px 0;color:var(--mute)}
+
+@media(min-width:620px){
+ .places{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .tile{min-height:100px;padding:15px 16px 16px}
+ .tile b{font-size:17.5px}
+ .kv div{grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:18px}
+ .tips{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nbs{flex-direction:row;align-items:stretch}
+ .nb{flex:1}
+ .nb.nx{order:0}
+ .nb.nx span{text-align:end}
+ .nbs .nb:only-child.nx{margin-inline-start:auto;max-width:50%}
+ .nbs .nb:only-child.pv{max-width:50%}
+ .faql{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+ .faql .q:nth-last-child(2):nth-child(odd){border:0}
+}
+@media(min-width:960px){
+ .tabbar{display:none}
+ main{padding-bottom:0}
+ .foot{margin-bottom:0}
+ .app{grid-template-columns:272px minmax(0,1fr)}
+ aside{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--deep);color:#d9e9ed;padding:26px 14px 24px}
+ aside .brand{display:flex;align-items:center;gap:10px;font-size:27px;color:#fff;padding-inline:10px;margin-bottom:18px}
+ aside .brand svg{width:36px;color:var(--sun)}
+ #tree{display:flex;flex-direction:column;gap:2px}
+ .mn,.grp summary{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border-radius:11px;font-size:16px;font-weight:600;color:#d9e9ed;cursor:pointer;text-align:start}
+ .mn svg,.grp summary svg{width:19px;height:19px;opacity:.85;flex:none}
+ .mn:hover,.grp summary:hover{background:rgba(255,255,255,.06)}
+ .mn.on{background:rgba(255,255,255,.12);color:#fff}
+ .nl{font-size:12.5px;font-weight:600;color:#8fb0b8;margin:16px 10px 4px}
+ .sep{height:1px;background:rgba(255,255,255,.1);margin:12px 4px}
+ .grp summary{list-style:none}
+ .grp summary::-webkit-details-marker{display:none}
+ .grp summary span{flex:1}
+ .grp summary small{font-size:12.5px;color:#8fb0b8;font-weight:600}
+ .grp summary::after{content:"";width:7px;height:7px;border-inline-start:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);opacity:.55;transition:transform .2s;margin-inline-start:4px}
+ .grp[open] summary::after{transform:rotate(-135deg)}
+ .grp.has>summary{color:#fff}
+ .zd{width:10px;height:10px;border-radius:50%;background:var(--d);box-shadow:0 0 0 1.5px rgba(255,255,255,.25);flex:none;margin-inline:4px 3px}
+ .gb{padding:2px 0 8px;margin-inline-start:20px;border-inline-start:1px solid rgba(255,255,255,.1)}
+ .gb .gl{font-size:12.5px;font-weight:600;color:var(--sun);margin:10px 12px 2px}
+ .navb{display:block;width:100%;text-align:start;padding:6px 12px;border-radius:9px;font-size:15px;line-height:1.3;color:#c3d8de}
+ .navb:hover{color:#fff;background:rgba(255,255,255,.05)}
+ .navb.on{background:rgba(255,255,255,.12);color:#fff;font-weight:700}
+ aside .sbox{margin:0 0 14px;background:rgba(255,255,255,.08);color:#fff;box-shadow:none;padding:0 12px}
+ aside .sbox svg{color:#a9c4cb;width:18px;height:18px}
+ aside .sbox input{height:42px;font-size:16px}
+ aside .sbox input::placeholder{color:#a9c4cb}
+ aside .sbox:focus-within{box-shadow:0 0 0 2px var(--sun)}
+ .in{padding-inline:44px}
+ .hero{padding-top:36px}
+ .hero h1{font-size:52px}
+ .brandrow svg{width:48px}
+ .hs{display:none}
+ .horizon{height:140px}
+ .hsea{height:100px}
+ .hsun{width:80px;height:80px;left:80px;top:4px}.glint{left:80px;width:80px;top:66px}
+ .sh2{font-size:30px;margin:40px 0 18px}
+ .pl-top{padding:28px 30px 16px}
+ .pl-top h3{font-size:42px}
+ .pl-tag{padding:2px 30px 16px;font-size:20px}
+ .pl-body{padding:22px 28px 26px}
+ .save{padding:18px 24px}
+ .ph{padding-top:42px}
+ .ph h1{font-size:44px}
+ .hw{height:60px}
+ .tbar{position:static;background:var(--sky1)}
+ .tbar .in{height:auto;padding-top:22px}
+ .tbar .tt{display:none}
+ .doc{max-width:980px}
+ ol.steps{max-width:860px}
+ .kv div{grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:28px}
+ .sec{font-size:24px;margin-top:32px}
+}
+@media(min-width:1300px){
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tips{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside aria-label="ניווט"><button class="brand disp" data-go=""><svg viewBox="0 0 48 20" class="ln" style="stroke-width:3"><path d="M2 12 Q12 0 24 12 Q36 0 46 12"/></svg>שחפים</button><label class="sbox ss"><svg viewBox="0 0 24 24" class="ln" style="stroke-width:2.2" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg><span class="vh">חיפוש</span><input id="sq" type="search" placeholder="חיפוש" autocomplete="off"></label><nav id="tree" aria-label="תפריט"></nav></aside>
+<main id="main"></main>
+</div>
+<nav class="tabbar" id="tabs" aria-label="ניווט ראשי"></nav>
+<script>
+{
+const CATS=[
+ {k:1,n:'המערכת שלי'},
+ {k:2,n:'תלמיד והסכמה'},
+ {k:3,n:'תיעוד'},
+ {k:4,n:'מסמכים ועזרה'},
+ {k:5,n:'ניהול ומזכירות'}];
+const AG=['שולחנות עבודה ואישורים','משתמשים','שיוכים והרשאות'];
+
+const PLACES=[
+ {k:'pr',h:'אצל הפרט',w:'בגיליון התלמיד',tag:'דורש הסכמה מדעת',
+  steps:[['לפני או בפגישה','שולחים ליועצת את הטופס הדיגיטלי של השפ"ח, שתשלח להורים לחתימה, או מראים להורים QR בפגישה.'],
+   ['בפגישה','אם החתימה מגיעה רק אחרי הפגישה, מתעדים לעצמכם, לא בהכרח בשחפים.'],
+   ['אחרי החתימה','מעלים את הקובץ החתום לשחפים כ"העלאת קובץ", ואז מתעדים בגיליון התלמיד.']],
+  note:['כל סוג התערבות דורש הסכמה משלו','הסכמה להתערבות במערכת לא מאפשרת לתעד אבחון או טיפול.','kinds'],
+  exc:['יוצא הדופן היחיד: חירום','כשיש תיק פתוח, אפשר לתעד חירום גם בלי הסכמת הורים מפורשת.','emergency'],
+  links:[['person','סדר הפעולות'],['consent','שליחת הסכמה']]},
+ {k:'ms',h:'אצל המערכת',w:'בגיליון המסגרת',tag:'פתוח, בלי הסכמה',
+  uses:[['התערבות מערכתית','ייעוץ למנהל, ליווי צוות, סדנה, ישיבת צוות טיפולי ועוד.'],
+   ['תיעוד פרטני ראשוני','התייעצות עם הצוות על ילד, לפני שנדרשת הסכמת הורים.']],
+  note:['שם הילד רק בתרשומת האישית','סיכום הרשומה פתוח לכל השפ"ח.','system'],
+  links:[['system','עבודה מערכתית']]}];
+const SAVE=['שומרים תוך כדי, אין שמירה אוטומטית','בגיליון התלמיד לוחצים בסוף "סגירת מפגש". בגיליון המסגרת מעבירים לסטטוס "בוצע". רק כך זה נספר.','open'];
+
+const LINK='<a href="https://pob.education.gov.il/municipal-services/shefi-psichologists/shchafim-system" target="_blank" rel="noopener">דף הבית של שחפים</a>';
+const ICO=c=>`<span class="ico" style="background:${c}"></span>`;
+
+const T=[
+/* ---------- להתחיל ---------- */
+{id:'login',c:1,t:'כניסה למערכת',s:'במחשב ובטלפון',d:'אותו קישור ואותה כניסה בכל מכשיר.',b:[
+ {h:'איך נכנסים',ol:[
+  `נכנסים ל${LINK} ולוחצים <b>למערכת שחפים</b>`,
+  'מזינים <b>תעודת זהות</b> ו<b>טלפון</b>, ואז את הקוד שמגיע ב-SMS',
+  'בכניסה הראשונה בוחרים <b>התמחות עיקרית</b>. לא בטוחים? חינוכית',
+  'עובדים ביותר מתחנה אחת? בוחרים את התחנה של היום']},
+ {h:'מה עושים מהטלפון',kv:[
+  ['איתור ותיעוד','כל סוגי ההתערבויות בגיליון תלמיד. הכי טוב מיד בסוף הפגישה.'],
+  ['הסכמה מדעת','אפשר לשלוח גם להורה שיושב מולכם.'],
+  ['משימות, שולחן עבודה, אזור אישי','כמו במחשב.']]},
+ {h:'כדאי לדעת',tips:[
+  ['מעבר תחנה','יוצאים מהמערכת, נכנסים שוב ובוחרים תחנה אחרת.'],
+  ['לא הגיע קוד','קודם בודקים מול המזכירות שהטלפון והמייל רשומים נכון. רק אחר כך פונים למוקד.'],
+  ['קיצור דרך','במחשב: כוכב בשורת הכתובת. בטלפון: הוספה למסך הבית.']]}]},
+
+{id:'desk',c:1,t:'שולחן העבודה',s:'מה מחכה לי היום',d:'המסך הראשון אחרי הכניסה. גרפים למעלה, עבודה שוטפת בלשוניות למטה.',b:[
+ {h:'הלשוניות',kv:[
+  ['ממתין לטיפולי','פגישות שהתאריך שלהן עבר ולא סוכמו, או שסוכמו ולא נסגרו.'],
+  ['פניות','מה שהעבירו אליכם ומה ששלחתם. פנייה שסומנה "טופל" יורדת מכאן.'],
+  ['תלמידים','התלמידים שבטיפולכם. קיצור דרך במקום איתור.'],
+  ['משימות','התזכורות שלכם. מה שבוצע נשאר חודש ב"משימות שבוצעו".'],
+  ['אישורים','מה ההורים חתמו ומה עוד מחכה לחתימה.'],
+  ['מערכות','המסגרות שאתם משויכים אליהן.']]},
+ {h:'כדאי לדעת',tips:[
+  ['הגרפים','כמה פגשתם כל מסגרת, כמה סיכמתם, ומעקב התמחות.'],
+  ['איך קוראים את המסכים','כותרת כחולה נלחצת. חץ בתחילת שורה פותח אותה. על <b>!</b> או <b>?</b> עומדים ומקבלים הסבר. בראש עמודה יש מיון וסינון.'],
+  ['חסרה מסגרת','רק המזכירות משייכת מסגרות.']]}]},
+
+/* ---------- תלמיד והסכמה ---------- */
+{id:'person',c:2,t:'פגישה על ילד: סדר פעולות',s:'מהפגישה ועד הגיליון',d:'תיעוד אצל הפרט דורש הסכמה. כך זה נראה סביב פגישה בבית ספר.',b:[
+ {h:'איך עושים',ol:[
+  '<b>לפני או בפגישה:</b> שולחים ליועצת את הטופס הדיגיטלי של השפ"ח, שתשלח להורים לחתימה. או מראים להורים QR בפגישה',
+  '<b>בפגישה:</b> אם החתימה תגיע רק אחר כך, מתעדים לעצמכם, לא בהכרח בשחפים',
+  '<b>אחרי החתימה:</b> בגיליון התלמיד ← <b>אישורים</b> ← <b>הוספת הסכמה מדעת</b>, ובאופן החתימה בוחרים <b>העלאת קובץ</b>',
+  'הגיליון "פעיל", ומתעדים ב<b>התערבות פרטנית במערכת</b>']},
+ {h:'עוד לא הבשיל להסכמה?',tips:[
+  ['התייעצות עם הצוות','שיחה עם מחנכת או יועצת על ילד, לפני שצריך הסכמת הורים, נרשמת ב<a href="#system">גיליון המסגרת</a>. השם רק בתרשומת האישית.'],
+  ['כל סוג בנפרד','הסכמה לפרטנית במערכת לא פותחת אבחון או טיפול. ראו <a href="#kinds">סוגי הסכמה ותוקף</a>.']]}]},
+
+{id:'find',c:2,t:'איתור תלמיד',s:'וסטטוס הגיליון',d:'כל תלמיד שגר ברשות או לומד בה.',b:[
+ {h:'איך עושים',ol:[
+  'לוחצים <b>תלמידים</b> בסרגל העליון',
+  'מקלידים שם, תעודת זהות או סמל מוסד, ולוחצים <b>איתור</b>',
+  'החץ ליד השם מראה טלפון וכתובת בלי להיכנס לגיליון. ככה מוודאים שזה התלמיד הנכון',
+  'שם בכחול? לוחצים ונכנסים לגיליון']},
+ {h:'מה הסטטוס אומר',kv:[
+  ['ריק','מעולם לא נפתח גיליון.'],
+  ['מוגבל','יש רק פנייה, חירום או הסכמה בעל פה. אי אפשר לתעד התערבות.'],
+  ['בהמתנה','נשלחה הסכמה ועוד לא נחתמה.'],
+  ['פעיל','יש הסכמה חתומה ותקפה. אפשר לעבוד.'],
+  ['מושהה','היה פעיל, ועכשיו אין אף הסכמה בתוקף.']]},
+ {h:'כדאי לדעת',tips:[
+  ['לא מוצאים','נסו איות אחר. סמל מוסד לבד מחזיר את כל התלמידים בו.'],
+  ['שלושה אייקונים בסוף השורה',`${ICO('#3d7bd9')} הסכמה מדעת, ${ICO('#e05a9a')} פנייה, ${ICO('#d33')} חירום. מתחילים מהם גם בלי גיליון.`]]}]},
+
+{id:'sheet',c:2,t:'גיליון התלמיד',s:'מה יש בו ואיך מוצאים',d:'כל מה שנעשה עם התלמיד, במקום אחד.',b:[
+ {h:'האזורים',kv:[
+  ['התערבויות','כפתור צבעוני: יש הסכמה. אפור: אין הסכמה לסוג הזה.'],
+  ['אישורים','הסכמות מדעת וויתורי סודיות.'],
+  ['מסמכים','קבצים, ושליחה מאובטחת להורים.'],
+  ['לפרטים נוספים','כתובת, טלפון, בני משפחה ומוסדות לימוד.'],
+  ['הפקת גיליון','בטבלה התחתונה. רק באישור מנהל.']]},
+ {h:'כדאי לדעת',tips:[
+  ['חיפוש בגיליון','זכוכית המגדלת מחפשת בכל מה שנכתב, גם בתרשומות שלכם. לחיצה על תוצאה קופצת למקום.'],
+  ['דגל אדום','חירום או חשד לאובדנות.'],
+  ['ויתור סודיות','<b>אישורים</b> ← <b>הוספת ויתור סודיות</b> ← ממלאים ← <b>אישור</b>.'],
+  ['מסמכים מהעבר','מעלים רק אם ההורה הסכים לכך בפורטל. הודעה ירוקה באזור המסמכים: הסכים. כתומה: לא.'],
+  ['מי רואה סיכומי טיפול','רק המטפל, המדריך והמנהל. השאר רואים שהיה טיפול ואת הסיכום הסופי.']]}]},
+
+{id:'details',c:2,t:'פרטי תלמיד ומשפחה',s:'כתובת, טלפון, בני משפחה',d:'נתוני משרד החינוך לא משתנים. אפשר רק להוסיף.',b:[
+ {h:'איך עושים',ol:[
+  'בגיליון: <b>לפרטים נוספים</b> ← <b>העט</b> ← כתובת או טלפון חדשים. הישן נשאר באפור',
+  '<b>בני משפחה</b> ← <b>הוספה</b>: קרוב משמעותי, או פרטים מעודכנים להורה',
+  '<b>הערה בעניין המצב המשפחתי</b>: מה שחשוב ולא רשום במשרד']},
+ {h:'כדאי לדעת',tips:[
+  ['ילדי גן','למשרד אין פרטי הורים, אלא אם יש אח בבית ספר. מוסיפים אותם כאן לפני ששולחים הסכמה.'],
+  ['מעברים','<b>מוסדות לימוד</b> ← <b>הוספת תיאור היסטוריה חינוכית</b>.']]}]},
+
+{id:'inquiry',c:2,t:'פתיחת פנייה',s:'הורה או גורם פונה אלינו',d:'אפשר לתעד כל פנייה, גם בלי הסכמה ובלי גיליון.',b:[
+ {h:'איך עושים',ol:[
+  'מאתרים את התלמיד ולוחצים על <b>האייקון הוורוד</b>',
+  'ממלאים פונה, אופן פנייה, נושא ותיאור קצר',
+  'בוחרים למי מעבירים. אפשר לכמה אנשים',
+  'לוחצים <b>שמירה</b>',
+  'כשהטיפול נגמר: כותבים מה נעשה ומעבירים לסטטוס <b>טופל</b>']},
+ {h:'כדאי לדעת',tips:[
+  ['רק מידע כללי','הפנייה נשמרת לפני שיש הסכמה. בלי פרטים ובלי מסמכים רגישים.'],
+  ['ומה הלאה','אחרי פנייה הגיליון "מוגבל". כדי לעבוד שולחים הסכמה.']]}]},
+
+{id:'consent',c:2,t:'שליחת הסכמה מדעת',s:'טופס השפ"ח + העלאת קובץ',d:'הדרך המומלצת: ההורה חותם על הטופס הדיגיטלי של השפ"ח, ואתם מעלים אותו לשחפים.',b:[
+ {h:'איך עושים',ol:[
+  'ממלאים עם ההורה את <a href="https://spoo.me/a7sraF" target="_blank" rel="noopener">טופס ההסכמה באפליקציית השפ"ח</a>, ומורידים PDF',
+  'בגיליון: <b>אישורים</b> ← <b>הוספת הסכמה מדעת</b>. או במסך האיתור: <b>האייקון הכחול</b>',
+  'מסמנים סוגי התערבות, אפשר כמה. "קשר ישיר" רק אם תפגשו את הילד עצמו',
+  'נמענים: ההורים נשלפים ממצבת התלמידים. לכל הורה: <b>אופן החתימה</b> ← <b>העלאת קובץ</b>, ומצרפים את ה-PDF',
+  'לוחצים <b>אישור</b>. הגיליון עובר ל"פעיל"']},
+ {h:'אופן החתימה',kv:[
+  ['העלאת קובץ','המומלץ. הטופס של השפ"ח, חתום. בלי סיסמה על הקובץ.'],
+  ['פורטל הורים','ההורה חותם לבד מהטלפון. לא קיבל? <b>העתקת קישור</b> ושולחים בוואטסאפ.'],
+  ['חתימה דיגיטלית מזוהה','חדש. כשההורה מולכם: מאשרים שזיהיתם אותו, והוא מקבל קישור וקוד לנייד או למייל. הקישור תקף 4 שעות.'],
+  ['הסכמה זמנית בעל פה','תיבת סימון בחלון. רק במקרה חריג: <a href="#kinds">סוגי הסכמה ותוקף</a>.']]},
+ {h:'חתימה דיגיטלית מזוהה',ol:[
+  '<b>אופן החתימה</b> ← <b>חתימה דיגיטלית מזוהה</b>. לכל נמען נייד או מייל',
+  'לוחצים <b>אישור</b>, ומסמנים בחלון שזיהיתם את ההורה בעצמכם. האחריות לזיהוי שלכם',
+  'ההורה לוחץ על הקישור, מזין את הקוד, קורא, מסמן וחותם. בלי הזדהות לאומית',
+  'כשכל הנמענים חתמו, הגיליון "פעיל" והטופס החתום נשמר כ-PDF במסמכים']},
+ {h:'כשמשהו נתקע',tips:[
+  ['תוקף הקישור פג','אחרי 4 שעות. שולחים קישור חדש מתוך האישור הממתין, בלשונית <b>אישורים</b>.'],
+  ['ההורה לא חותם בפורטל','תזכורת יוצאת לבד. אפשר גם להיכנס להסכמה וללחוץ <b>שליחת תזכורת חתימה לנמענים</b>.'],
+  ['שני הורים','ההתערבות נפתחת רק כשכל הנמענים חתמו. נמען מיותר מוחקים עם העט בטבלת ההסכמות.'],
+  ['ילדי גן','למשרד אין פרטי הורים, אלא אם יש אח בבית ספר. מוסיפים ב<a href="#details">פרטי תלמיד ומשפחה</a>.'],
+  ['באחריות השפ"ח','לקבוע אילו חתימות נדרשות, ולוודא שהקבצים תקינים.']]}]},
+
+{id:'kinds',c:2,t:'סוגי הסכמה ותוקף',s:'סוגים, תוקף וביטול',d:'כל סוג התערבות צריך הסכמה משלו. הסכמה לפרטנית במערכת לא מאפשרת לתעד אבחון או טיפול. כל הסכמה פותחת גם אינטייק.',b:[
+ {h:'כמה זמן ההסכמה תקפה',kv:[
+  ['טיפול ואבחון','עד שסוגרים את הסדרה.'],
+  ['ועדה','שלוש שנים.'],
+  ['פרטנית במערכת','כל עוד התלמיד באותה מסגרת, ועד שלוש שנים מההתערבות האחרונה.'],
+  ['בעל פה','שבועיים, ועד שתי פגישות.']]},
+ {h:'מה לסמן',tips:[
+  ['סוג נוסף','בגיליון: <b>אישורים</b> ← <b>הוספת הסכמה מדעת</b>. טופס לכל סוג.'],
+  ['החריג: חירום','מרגע שיש תיק פתוח, אפשר לפתוח חירום גם בלי הסכמה לו. ראו <a href="#emergency">חירום</a>.'],
+  ['הערכת סיכון אובדני','צריך הסכמה נפרדת: מסמנים פסיכודיאגנוסטיקה, ו-V בשדה הסיכון.'],
+  ['פרטנית במערכת','מסמנים "קשר ישיר" רק אם תפגשו את התלמיד עצמו.'],
+  ['ועדה','ההורה מסמן שהוא מסכים לייבוא ממערכת הוועדות. כדאי להוסיף גם פרטנית במערכת.'],
+  ['טיפול בהורות','ההורה מקבל טיפול לעצמו, גם כשההורה השני מסרב. הדרכת הורים לצד טיפול בילד נרשמת בפסיכותרפיה.'],
+  ['בעל פה','רק במקרה חריג ורק במסגרת החינוך. לא לאבחון ולא לטיפול, וחובה לנמק.']]},
+ {h:'ההורים חוזרים בהם',ol:[
+  'הסכמה שעוד לא נחתמה, או שלא תועד בה כלום: מבטלים, והיא עוברת ל<b>לא בתוקף</b>',
+  'הסכמה שכבר תועד בה: אי אפשר לבטל. לוחצים <b>X</b> בשמאל השורה, וההסכמה נגמרת מהיום והלאה']}]},
+
+/* ---------- תיעוד ---------- */
+{id:'open',c:3,t:'פתיחת התערבות',s:'מה משותף לכל התיעוד',d:'הסכמה, כפתור צבעוני, שמירה, ובסוף סגירה.',b:[
+ {h:'איך עושים',ol:[
+  'בגיליון לוחצים על הכפתור הצבעוני. אפור? חסרה הסכמה, הולכים ל<b>אישורים</b>',
+  'ממלאים רק שדות עם <b class="req">*</b> אדומה. הרבה מתמלא לבד',
+  'לוחצים <b>שמירה</b>, ורק אז מוסיפים פגישות',
+  'אחרי כל פגישה כותבים סיכום ולוחצים <b>שמירה</b>. סיימתם לכתוב? <b>סגירת מפגש</b>']},
+ {h:'שדות שממלאים פעם אחת',kv:[
+  ['סיבת פנייה','למה התלמיד הגיע דווקא עכשיו: רגשי, התנהגותי, התפתחותי, משברי, קוגניטיבי-לימודי, חברתי, חשד לאובדנות, נפשי או נוכחות.'],
+  ['רקע מצבי','הנסיבות מבחוץ, למשל גירושים או מלחמה. אין רקע מיוחד? "ללא רקע מצבי ייחודי".'],
+  ['מקור תקציבי','נשאר "שפ"ח בתקן", אלא אם הפעילות ממומנת מתקציב אחר.'],
+  ['שייך ליחידה','לפי ההתמחות. ביחידה הקלינית גם אבחנה וסטטוס מנטלי הם חובה.']]},
+ {h:'סטטוס פגישה',kv:[
+  ['בשלבי סיכום','נשמר. אפשר להמשיך לערוך.'],
+  ['בוצע','נסגר ונעול. נספר בסטטיסטיקה.'],
+  ['לא התקיים','ביטול שרוצים שיישאר בגיליון.'],
+  ['בוטל','נקבע בטעות. נעלם מהגיליון.']]},
+ {h:'כדאי לדעת',tips:[
+  ['סיכום או תרשומת','<b>סיכום רשומה</b> כתבו כך שגם מי שאינו פסיכולוג יבין. <b>תרשומת אישית</b> רואים רק אתם.'],
+  ['שעות','פגישה חדשה נקבעת לשעה הנוכחית, לשעה אחת. רוצים יומן מסודר? מעדכנים לשעות האמיתיות.'],
+  ['תיקון אחרי סגירה','רק המנהל.'],
+  ['יציאה בלי שמירה','המערכת מתריעה "קיימים שינויים שלא נשמרו". בוחרים "לא" ושומרים קודם.']]}]},
+
+{id:'series',c:3,t:'טיפול ואבחון',s:'פסיכותרפיה ופסיכודיאגנוסטיקה',d:'סדרה של פגישות. מה שממלאים בסדרה עובר לכל הפגישות.',b:[
+ {h:'איך עושים',ol:[
+  'פותחים את הסדרה וממלאים את פרטיה',
+  'מוסיפים <b>פגישה בודדת</b> או <b>פגישה מחזורית</b>',
+  'אחרי כל פגישה מסכמים ולוחצים <b>סגירת מפגש</b>',
+  'בסוף התהליך מצרפים דוח בלשונית <b>מסמכים</b>, ואז <b>תיעוד וסיכום סדרה</b> ← <b>סיכום סדרה</b>']},
+ {h:'כדאי לדעת',tips:[
+  ['הרחבה','מציג את כל סיכומי הפגישות ברצף. נוח לפני פגישה ולפני סיכום.'],
+  ['פגישה מחזורית','ממלאים מה שנכון לרוב הפגישות, ומשנים רק בפגישה עצמה. פגישה שלא התקיימה מסמנים "לא התקיים".'],
+  ['הערכת סיכון אובדני','נרשמת כאן, ב"סוג ההערכה". מופיעה רק אם ההורים אישרו.'],
+  ['אבחון שנפסק','אין דוח? כותבים למה, ומסכמים מה היה.'],
+  ['צירפתם קובץ','בשדה הסיכום מספיק "מצ"ב קובץ".'],
+  ['סגירת הסדרה','סוגרת גם את ההסכמה. טיפול חדש צריך הסכמה חדשה. פתוחה עוד סדרה מאותו סוג? ההסכמה נשארת.']]}]},
+
+{id:'intake',c:3,t:'אינטייק',s:'איסוף מידע ראשוני',d:'התערבות בפני עצמה, או חלק מתהליך. נפתח עם כל הסכמה.',b:[
+ {h:'איך עושים',ol:[
+  'בגיליון לוחצים <b>אינטייק</b> וממלאים את הרקע',
+  'מוסיפים מפגשים. אין חובה לסכם כל מפגש',
+  '<b>תיעוד וסיכום סדרה</b>: ממלאים את השדות המובנים, או מצרפים קובץ וכותבים "מצ"ב קובץ"',
+  'סוגרים את הסדרה']},
+ {h:'כדאי לדעת',tips:[
+  ['ייבוא','מביא מידע מאינטייקים קודמים שנסגרו. סיכום והמלצות לא מיובאים.'],
+  ['שווה למלא בשדות','מידע קבוע, כמו אבני דרך התפתחותיות, נכתב פעם אחת ומחכה בכל אינטייק הבא.']]}]},
+
+{id:'school',c:3,t:'התערבות פרטנית במערכת',s:'ישיבה, תצפית, שיחה',d:'עבודה בבית הספר סביב תלמיד אחד. אין סדרה: כל פגישה עומדת לבד.',b:[
+ {h:'איך עושים',ol:[
+  'בגיליון לוחצים <b>התערבות פרטנית במערכת</b>. אפשר מהטלפון',
+  'ממלאים את השדות, כותבים סיכום ולוחצים <b>שמירה</b>. בסיום: <b>סגירת מפגש</b>',
+  'נקבעה פגישת המשך? <b>שכפול מפגש</b> ובוחרים תאריך. הפגישה החדשה מחכה מוכנה']},
+ {h:'כדאי לדעת',tips:[
+  ['מה נרשם כאן','ישיבה בינמקצועית, שיחה עם התלמיד שאינה טיפול, תצפית, התייעצות עם הורים.'],
+  ['שכפול','הכל עובר חוץ מהסיכום והתרשומת. עדכנו משתתפים ופרטים שהשתנו.'],
+  ['הבאנר הכתום','"אינה כוללת אפשרות לקשר ישיר עם התלמיד": ההסכמה לא כוללת פגישה עם הילד. רוצים לפגוש? מעדכנים את ההסכמה.'],
+  ['אין הסכמה','לא כותבים בגיליון התלמיד. רושמים בגיליון המסגרת.']]}]},
+
+{id:'committee',c:3,t:'ועדות',s:'מתי ואיך מתעדים',d:'להשתתף מותר בלי הסכמה. לתעד בגיליון התלמיד מותר רק עם הסכמה.',b:[
+ {h:'איך עושים',ol:[
+  'בגיליון לוחצים <b>ועדה</b>',
+  '<b>זכאות ואפיון</b>: בוחרים ועדה מהרשימה. הפרטים נשאבים לבד',
+  '<b>ועדות אחרות</b>: בוחרים סוג, ממלאים ושומרים',
+  'סיכום ותרשומת רק אם יש מה להוסיף']},
+ {h:'ועדות אחרות',kv:[
+  ['רב-מקצועית','הבנה משותפת והמלצות.'],
+  ['השגה','בחינה מחודשת של החלטה בעקבות ערעור.'],
+  ['התמדה','סיכון לנשירה או היעדרות ממושכת.'],
+  ['תכנון טיפול','תוכנית אישית לתלמיד.']]},
+ {h:'כדאי לדעת',tips:[
+  ['זכאות ואפיון','אין חובה לתעד. הפרוטוקול במערכת הוועדות מספיק.'],
+  ['ישיבה שאינה ועדה','ישיבה בינמקצועית רגילה היא התערבות פרטנית במערכת.'],
+  ['ההורים מסרבים','משתתפים כייעוץ למסגרת, ורושמים עבודה מערכתית.']]}]},
+
+{id:'group',c:3,t:'טיפול קבוצתי',s:'קבוצה טיפולית',d:'טיפול לכל דבר: הסכמה ותיעוד לכל משתתף.',b:[
+ {h:'איך עושים',ol:[
+  'סרגל עליון ← <b>טיפול קבוצתי</b> ← <b>הוספה</b>',
+  'ממלאים פרטים (אפשר מנחה שני) ולוחצים <b>שמירה</b>',
+  'מוסיפים משתתפים. מופיעים רק מי שיש לו הסכמה לטיפול קבוצתי',
+  'בלשונית <b>תיעוד מפגשים</b> מוסיפים תאריכים',
+  'אחרי כל מפגש לוחצים על <b>העט</b> וכותבים סיכום כללי, בלי שמות. <b>העתקה לכל המשתתפים</b> מכניסה אותו לכל הגיליונות',
+  'מסמנים נוכחות, מוסיפים משפט לכל ילד ולוחצים <b>שמירה</b>',
+  'בסוף: <b>סיכום התהליך</b>. הכפתור <b>ייבוא סיכומי מפגשים</b> אוסף לכל ילד את מה שנכתב עליו']},
+ {h:'כדאי לדעת',tips:[
+  ['הסכמה','שולחים לכל משתתף בנפרד.'],
+  ['מפגש שבוטל','מוחקים לפני סיכום התהליך.'],
+  ['מסמכים','אישי נשמר אצל הילד. כללי זמין לכל הקבוצה.'],
+  ['מנחה שני','מנחה מהשפ"ח יכול לתעד גם הוא. מנחה חיצוני בלי הרשאה רק נרשם בשמו.'],
+  ['לא כל קבוצה','כניסה לכיתה שלמה היא עבודה מערכתית.']]}]},
+
+{id:'emergency',c:3,t:'חירום',s:'כשאין זמן להסכמה',d:'החריג היחיד: מרגע שיש תיק פתוח, אפשר לתעד חירום גם בלי הסכמה מפורשת לו. אתם מחליטים מה חירום.',b:[
+ {h:'איך עושים',ol:[
+  'מאתרים את התלמיד ולוחצים על <b>הדגל האדום</b>',
+  'יש הסכמה קשורה? מסמנים אותה. אין? כותבים למה',
+  'ממלאים ושומרים. בגיליון יופיע דגל אדום',
+  'רוצים להמשיך לעבוד עם התלמיד? שולחים הסכמה מוקדם ככל האפשר']},
+ {h:'כדאי לדעת',tips:[
+  ['דורש אישור קודם','חירום נפתח רק כשיש תיק פתוח, כלומר אישור קודם כלשהו. זו פשרה שמאפשרת לתעד כשאין זמן להסכמה.'],
+  ['תיק לא נגיש','ידוע שזה בעייתי כשהתיק לא נגיש בגלל סיבות עבר.'],
+  ['פעם אחת','התערבות חירום בלי הסכמה מותרת פעם אחת לכל תלמיד, לאורך כל השנים. פעם נוספת רק באישור המנהל.'],
+  ['חירום בתוך תהליך','בטיפול, אבחון או פרטנית במערכת אפשר לסמן מפגש <b>חירום</b>. נפתחים שדות חירום ודגל אדום.'],
+  ['חשד לאובדנות','נפתחים שדות ייעודיים. הערכת סיכון מלאה נרשמת באבחון.'],
+  ['חירום במסגרת','ייעוץ למסגרת בחירום מסמנים בגיליון המסגרת.']]}]},
+
+{id:'system',c:3,t:'עבודה מערכתית',s:'גיליון המסגרת',d:'פתוח, בלי הסכמה. לעבודה עם המסגרת, וגם לתיעוד על ילד שעוד לא הבשיל להסכמת הורים, כמו התייעצות עם הצוות.',b:[
+ {h:'איך עושים',ol:[
+  'שולחן העבודה ← <b>מערכות</b>. מסגרת שאינה שלכם: סרגל עליון ← <b>עבודה מערכתית</b> ← שם או סמל מוסד',
+  'בגיליון המסגרת: <b>חד פעמית</b>, או <b>סדרה</b> לפגישות קבועות',
+  '<b>סיכום רשומה</b> ענייני. פרטים רגישים רק ב<b>תרשומת אישית</b>',
+  'לוחצים <b>שמירה</b> ומעבירים לסטטוס <b>בוצע</b>. רק כך זה נספר בגרפים']},
+ {h:'כדאי לדעת',tips:[
+  ['התייעצות על תלמיד בלי הסכמה','כותבים כאן. השם רק בתרשומת האישית, שרק אתם רואים.'],
+  ['מי רואה','סיכום הרשומה פתוח לכל השפ"ח. בלי שמות ובלי פרטים מזהים.'],
+  ['בלי סגירה','אין סגירת מפגש, ואפשר לערוך גם אחר כך. הסטטוס באחריותכם.'],
+  ['מעבר פסיכולוג','התרשומת האישית לא עוברת. מעבירים בעל פה.']]},
+ {h:'מה בוחרים',kv:[
+  ['אופן ההתערבות','תכניות והרצאות לצוות, ייעוץ למנהל, ליווי צוותים, אבחון מערכת, התערבות עם תלמידים, עם הורים, בקהילה או ברשות, ייעוץ לבעלי תפקידים.'],
+  ['תחום ההתערבות','אקלים, אובדנות, אלימות וקשיי התנהגות, טראומה או אסון, צרכים ייחודיים, היערכות לחירום, מניעת סיכון, מיניות, חוסן, משבר ארגוני, מעקב שוטף, פסיכופדגוגיה.'],
+  ['דוגמה','ישיבת צוות על התפרצויות בכיתות: ליווי צוותים, בתחום אלימות וקשיי התנהגות.']]}]},
+
+/* ---------- כלים ---------- */
+{id:'signing',c:4,t:'סבב חתימות',s:'כמה אנשים חותמים על מסמך',d:'חדש. במקום להדפיס ולסרוק: כמה חותמים על מסמך של תלמיד, והוא נשמר בגיליון.',b:[
+ {h:'איך שולחים',ol:[
+  'בגיליון התלמיד, באזור המסמכים: לשונית <b>סבב חתימות</b> ← <b>שליחת מסמך לחתימה</b>',
+  'בוחרים <b>טורית</b> (לפי סדר) או <b>מקבילה</b> (כולם יחד), ומוסיפים חותמים',
+  'מעלים קובץ וורד בגרסתו הסופית. אי אפשר לערוך אותו במהלך הסבב',
+  'כשכולם חתמו: "נחתם", ונשמר בגיליון כ-PDF סגור']},
+ {h:'איך חותמים',ol:[
+  'שולחן העבודה ← <b>סבב חתימות</b>. סימן קריאה צהוב: בקשה חדשה',
+  '<b>חתימה על מסמך</b>, גוללים עד הסוף ומסמנים "קראתי את המסמך"',
+  'מציירים חתימה ולוחצים <b>שליחת חתימה</b>']},
+ {h:'כדאי לדעת',tips:[
+  ['מיקום טבלת החותמים','בסוף המסמך. רוצים במקום אחר? מדביקים במסמך <b>*****טבלת חותמים*****</b> לפני ההעלאה.'],
+  ['חותם בלי שחפים','אפשר להוסיף ולמלא את פרטיו ידנית.'],
+  ['מעקב','בלשונית של השולח רואים מי כבר חתם. מסמך חתום יורד מהשולחן אחרי חודש ונשאר בגיליון.'],
+  ['רק מסמכי תלמידים','וההורדה מהגיליון דורשת סיסמה.']]}]},
+
+{id:'send',c:4,t:'שליחת מסמכים',s:'הורה מבקש עותק',d:'דרך מאובטחת שנרשמת בגיליון, במקום מייל פרטי או וואטסאפ.',b:[
+ {h:'איך עושים',ol:[
+  'בגיליון: <b>מסמכים</b> ← <b>שליחת מסמכים</b>',
+  'בוחרים מייל או SMS וממלאים נמען',
+  'מסמנים מסמך ולוחצים <b>שליחה</b>',
+  'הנמען מקבל קוד, ויש לו 72 שעות להוריד']},
+ {h:'כדאי לדעת',tips:[
+  ['למי שאינו הורה','רק עם ויתור סודיות. הבדיקה עליכם.'],
+  ['מסרתם ביד','מתעדים באותו מסך.'],
+  ['סוג המסמך','בהעלאה בוחרים סוג נכון. חומרי גלם ומסמכים מגורמי חוץ לא נשלחים.']]}]},
+
+{id:'export',c:4,t:'הפקת גיליון',s:'כשמבקשים את כל התיק',d:'לבקשה כתובה של ההורים או של גורם מוסמך. רק באישור מנהל השפ"ח.',b:[
+ {h:'איך עושים',ol:[
+  'מבקשים אישור מהמנהל',
+  'בגיליון, בטבלה התחתונה: <b>הפקת גיליון</b>',
+  'בוחרים התערבויות ופניות, שורה שורה או הכל',
+  'מסמנים שהמנהל אישר, ומפיקים']},
+ {h:'כדאי לדעת',tips:[
+  ['שיקול דעת','זה מידע רגיש בבת אחת. מוציאים רק מה שנדרש, ורק למי שמותר.']]}]},
+
+{id:'tasks',c:1,t:'משימות',s:'תזכורות מתוך העבודה',d:'משימה שנוצרת בפגישה נשמרת בגיליון ומחכה לכם בשולחן העבודה.',b:[
+ {h:'איך עושים',ol:[
+  'בתחתית פגישה: <b>משימות המשך</b>, עם תאריך יעד',
+  'המשימה מופיעה בשולחן העבודה, בלשונית <b>משימות</b>',
+  'סיימתם? מסמנים <b>V</b>. המשימה יורדת מהשולחן ונשארת בגיליון']},
+ {h:'כדאי לדעת',tips:[
+  ['משימה כללית','אפשר גם משולחן העבודה, בלי תלמיד.']]}]},
+
+{id:'calendar',c:1,t:'יומן עבודה',s:'כל הפגישות במבט אחד',d:'מציג רק מה שתיעדתם. לא מסונכרן עם גוגל או אאוטלוק.',b:[
+ {h:'איך עושים',ol:[
+  'פותחים <b>יומן עבודה</b> ובוחרים תצוגה חודשית או שבועית',
+  'לוחצים על פגישה כדי לראות פרטים. <b>עריכה</b> פותחת אותה לתיעוד',
+  'מחפשים לפי שם תלמיד או סוג התערבות']},
+ {h:'כדאי לדעת',tips:[
+  ['לסכם את אתמול','עוברים ביומן פגישה אחרי פגישה, בלי לחפש.'],
+  ['שעות אמיתיות','בלי שעות מדויקות היומן לא מסודר, בעיקר בפגישות מחזוריות.'],
+  ['חגים','בוחרים לוח שנה לפי דת.']]}]},
+
+{id:'personal',c:1,t:'אזור אישי',s:'הדרכות, השתלמויות, שיבוצים',d:'לוחצים על השם שלכם בפינה העליונה.',b:[
+ {h:'מה יש שם',kv:[
+  ['פרטים ותפקיד','התפקיד קובע מה מותר לכם. פרט שגוי? המזכירות מתקנת במערכת התקן.'],
+  ['הדרכות','פגישה או סדרה עם המדריך. כרגע רק המודרך מתעד.'],
+  ['השתלמויות','מתעדים ומצרפים תעודה.'],
+  ['היסטוריית שיבוצים','באילו מסגרות הייתם, ומה תחום האחריות.']]},
+ {h:'כדאי לדעת',tips:[
+  ['המדריך לא מופיע','המזכירות צריכה לשייך אתכם אליו.']]}]},
+
+{id:'help',c:4,t:'עזרה ותמיכה',s:'מוקד, פנייה מקוונת, רכזים',d:'בתוך המערכת יש גם עזרה שמובילה צעד אחר צעד (Walkme).',b:[
+ {h:'למי פונים',kv:[
+  ['מוביל שחפים בשפ"ח','שאלות על העבודה היומיומית. הוא פונה לרכזי המחוז.'],
+  ['מוקד שפ"י','<span dir="ltr">*6552</span>, שלוחה 1, אחר כך 1, 3 ו-5. א׳–ה׳ 7:30–17:00, ו׳ 7:30–14:00.'],
+  ['פנייה מקוונת','לתקלה טכנית. הצעדים למטה.'],
+  ['כלי עזר',`ב${LINK}: מדריך כתוב, מצגות, הקלטות ומדריך להורים.`]]},
+ {h:'פנייה מקוונת',ol:[
+  'בדף הבית של שחפים לוחצים <b>הזדהות</b>',
+  'פותחים פנייה בתחתית העמוד',
+  'בוחרים <b>הבעלות / הרשות שלי</b>, ואז את הנושא <b>מערכת שחפים</b>. לא "מערכת שפ"י"',
+  'כותבים באיזה מסך הבעיה, ממתי, והאם היא בתלמיד אחד או בכולם',
+  'מוסיפים ימים ושעות שאפשר לחזור אליכם בטלפון']}]},
+
+/* ---------- ניהול ומזכירות ---------- */
+{id:'mdesk',c:5,g:0,t:'שולחן העבודה של המנהל',s:'מנהל וסגן',d:'לסגן יש אותו מסך. הכפתור <b>שולחן העבודה</b> מעביר לתצוגת פסיכולוג.',b:[
+ {h:'הלשוניות',kv:[
+  ['פניות','מה שהועבר אליכם.'],
+  ['חירום','כל אירועי החירום השנה. ליד סמל העין: מספר האירועים החדשים. <b>ראיתי</b> מוריד אירוע מהספירה.'],
+  ['משימות','התזכורות שלכם.'],
+  ['שיוך מודרכים','מדריך ומודרכים, פעם בשנה.'],
+  ['איש מקצוע חיצוני','אילו תלמידים הוא רואה.'],
+  ['הרשאות מיוחדות','רק למנהל. גיליונות רגישים.']]},
+ {h:'כדאי לדעת',tips:[
+  ['הגרפים','פעולות לפי סוג (כהה: נסגר, בהיר: פתוח), לפי סעיף תקציבי ולפי פסיכולוג. מסננים לפי חודש או פסיכולוג.']]}]},
+
+{id:'adesk',c:5,g:0,t:'שולחן העבודה של המזכירות',s:'פעולות נפוצות',d:'קיצורי דרך למעלה, לשוניות למטה.',b:[
+ {h:'פעולות נפוצות',kv:[
+  ['הרשאות לאיש מקצוע','הקמת משתמש חדש.'],
+  ['שיוך פסיכולוג למסגרות','אחרי שהמשתמש אושר.'],
+  ['פנייה והסכמה','דרך תלמידים, כמו אצל הפסיכולוגים.']]},
+ {h:'הלשוניות',kv:[
+  ['פניות','כשהטיפול נגמר כותבים מה נעשה ומסמנים <b>טופל</b>. הפנייה יורדת מהשולחן.'],
+  ['כוח אדם','איתור עובדים, פרטים והרשאות.']]}]},
+
+{id:'newuser',c:5,g:1,t:'הוספת משתמש',s:'המזכירות מקימה, המנהל מאשר',d:'כך מקבלים גישה עובדים חדשים ואנשי מקצוע חיצוניים.',b:[
+ {h:'איך עושים',ol:[
+  '<b>כוח אדם</b> ← <b>הוספת משתמש חדש</b>',
+  'מזינים תעודת זהות. פרטי פסיכולוג נמשכים ממערכת התקן. לעובד מינהלה מקלידים את הפרטים, כולל מייל',
+  'בודקים שהטלפון והמייל מדויקים. בלעדיהם אי אפשר להיכנס',
+  'בוחרים <b>הרשאה לפי תפקיד</b>',
+  'מעלים <b>טופס שמירה על סודיות</b> חתום',
+  'לוחצים <b>העבר לאישור מנהל</b>']},
+ {h:'התפקידים',kv:[
+  ['מנהל, סגן','הכל, כולל אישור משתמשים והרשאות מיוחדות.'],
+  ['עובד מינהלה','הקמת משתמשים, שיוכים, פניות והסכמות.'],
+  ['פסיכולוג','כל התלמידים ברשות.'],
+  ['עובד חיצוני','רק התלמידים ששויכו לו.']]},
+ {h:'כדאי לדעת',tips:[
+  ['הטופס','המערכת לא בודקת מה הועלה. האחריות עליכם.']]}]},
+
+{id:'approve',c:5,g:1,t:'אישור משתמש',s:'מנהל או סגן',d:'משתמש חדש פעיל רק אחרי אישור. התוקף עד 1.9 בשנה הבאה.',b:[
+ {h:'איך עושים',ol:[
+  '<b>כוח אדם</b> ← מסננים סטטוס <b>ממתין לאישור</b>',
+  'לוחצים על <b>העט</b> בשורה',
+  'לוחצים <b>אישור והקמת משתמש</b>, או <b>דחיית בקשה</b>']},
+ {h:'סטטוס משתמש',kv:[
+  ['פעיל','נכנס ועובד.'],
+  ['ממתין לאישור','מחכה למנהל.'],
+  ['לא אושר','המנהל דחה.'],
+  ['נכשל באימות','בדרך כלל תעודת זהות או טלפון שגויים.'],
+  ['לא פעיל','אין לו גישה.']]},
+ {h:'כדאי לדעת',tips:[
+  ['למה כל שנה','המאגר רגיש, ולכן כל הרשאה פגה ב-1.9. מי שלא אושר לא נכנס עד שיאושר.']]},
+ {h:'אישור שנתי (מ-1.7)',ol:[
+  '<b>כח-אדם</b> ← לשונית <b>תוקף הרשאות שנתי</b>',
+  'מסמנים את מי שממשיך. אפשר את כולם',
+  '<b>הארכת תוקף הרשאה</b>. התוקף עד 1.9 בשנה הבאה, ואפשר לשנות אותו בעמודה "תאריך תוקף עד"']}]},
+
+{id:'frame',c:5,g:2,t:'שיוך פסיכולוג למסגרת',s:'מי הפסיכולוג של הגן',d:'ככה כולם יודעים מי אחראי, והמסגרת מופיעה בשולחן העבודה של הפסיכולוג.',b:[
+ {h:'איך עושים',ol:[
+  'שולחן העבודה ← <b>איתור ושיוך פסיכולוג למסגרות</b>',
+  'מוצאים את המסגרת ולוחצים על השם בכחול',
+  '<b>הוספה</b> ← בוחרים פסיכולוג',
+  'הפסיכולוג אחראי רק על חלק מהמסגרת? כותבים <b>תחום אחריות</b>, למשל שכבות י-יב',
+  'קובעים תאריך סיום. ברירת המחדל: 1.9 בשנה הבאה']},
+ {h:'כדאי לדעת',tips:[
+  ['היסטוריה','השיוכים נשמרים, והפסיכולוג רואה אותם באזור האישי.']]}]},
+
+{id:'external',c:5,g:2,t:'איש מקצוע חיצוני',s:'פסיכיאטר, מטפל באמנות, סטודנט',d:'רואה רק את התלמידים ששויכו לו.',b:[
+ {h:'פותחים הרשאה',ol:[
+  'מקימים משתמש בתפקיד <b>עובד חיצוני</b>',
+  'שולחן העבודה ← <b>שיוך תלמידים לאיש מקצוע חיצוני</b>',
+  'בוחרים את איש המקצוע ← <b>הוספת תלמיד</b> ← מחפשים את התלמיד',
+  'לוחצים <b>הקמת הרשאה</b>. תאריך ההתחלה נכנס לבד',
+  'בהתערבות מגדירים אותו <b>פסיכולוג מטפל</b>, והתלמיד מופיע אצלו']},
+ {h:'סוגרים הרשאה',ol:[
+  'לוחצים <b>סגירת הרשאה</b>',
+  'יש לו התערבויות פתוחות? אי אפשר לסגור עד שייסגרו',
+  'יש פנייה, הסכמה או משימה פתוחה? תופיע אזהרה. עדיף שהוא יסגור אותן קודם']},
+ {h:'כדאי לדעת',tips:[
+  ['את מי אפשר לשייך','רק תלמיד שכבר התחיל אצלו תהליך פתיחת גיליון.']]}]},
+
+{id:'supervise',c:5,g:2,t:'שיוך מודרכים למדריך',s:'פעם בשנה',d:'המדריך יראה סיכומים של המודרכים, והמודרך יוכל לבחור בו בהדרכות.',b:[
+ {h:'איך עושים',ol:[
+  'שולחן העבודה ← <b>שיוך מודרכים למדריך</b>',
+  '<b>הוספת שיוך מודרכים</b> ← בוחרים מדריך',
+  'בוחרים מודרכים. אפשר להוסיף ולהסיר בכל שלב',
+  'בודקים באזור האישי של המודרך, ב<b>הדרכות</b>, שהמדריך מופיע']},
+ {h:'כדאי לדעת',tips:[
+  ['תחילת שנה','השיוכים מתאפסים. מעדכנים כל שנה.'],
+  ['שנים קודמות','<b>חיפוש שיוכים משנים קודמות</b>.']]}]},
+
+{id:'special',c:5,g:2,t:'הרשאות מיוחדות',s:'גיליון רגיש במיוחד',d:'כל פסיכולוג רואה כל גיליון. במקרה רגיש המנהל מגביל מי רואה.',b:[
+ {h:'איך עושים',ol:[
+  'שולחן העבודה ← <b>הרשאות מיוחדות</b>',
+  'מוסיפים את התלמיד, ובוחרים מי רשאי לראות',
+  'כותבים סיבה. זו חובה',
+  'כשכבר אין צורך: <b>סיום החרגה</b>, והגיליון חוזר להיות פתוח לכולם']},
+ {h:'כדאי לדעת',tips:[
+  ['מה רואים האחרים','את שם התלמיד ברשימות, לא את הגיליון.'],
+  ['רק המנהל','מגביל ומשחרר.'],
+  ['היסטוריה','<b>הצגת הרשאות שנסגרו</b>.']]}]},
+
+{id:'approvals',c:5,g:0,t:'אישורי מנהל',s:'הכל במקום אחד',d:'כל אלה עוברים דרך מנהל השפ"ח.',b:[
+ {h:'הרשימה',kv:[
+  ['תיקון פגישה שנסגרה','רק המנהל עורך התערבות בסטטוס בוצע.'],
+  ['חירום שני בלי הסכמה','כרגע הפסיכולוג מסמן שקיבל אישור.'],
+  ['הפקת גיליון','לגורם חוץ.'],
+  ['משתמש חדש וחידוש שנתי','מנהל או סגן.'],
+  ['שינוי תפקיד','רק המנהל.'],
+  ['הרשאות מיוחדות','רק המנהל.']]}]}
+];
+
+const FG=['תלמיד והסכמה','תיעוד','מסמכים, משתמשים ועזרה'];
+const FAQ=[
+ [0,'הורה מתקשר לשפ"ח בפעם הראשונה','פותחים פנייה.','inquiry'],
+ [0,'רוצה להתחיל לעבוד עם תלמיד','טופס ההסכמה של השפ"ח, ומעלים לשחפים כקובץ.','consent'],
+ [0,'יש הסכמה לפרטנית במערכת, ורוצה לאבחן','צריך הסכמה נוספת, לאבחון.','kinds'],
+ [0,'פגישה בבית ספר על ילד, עוד בלי הסכמה','סדר הפעולות מהפגישה ועד הגיליון.','person'],
+ [0,'ההורים רוצים לבטל הסכמה','לא תועד בה כלום? מבטלים. תועד? מסיימים מהיום והלאה.','kinds'],
+ [0,'הורה גרוש רוצה הדרכה, וההורה השני מסרב','הסכמה ל"טיפול בהורות".','kinds'],
+ [0,'הסטטוס "מוגבל" ואין כפתורי התערבות','חסרה הסכמה חתומה.','find'],
+ [1,'מורה מתייעצת על תלמיד, ואין הסכמה','בגיליון המסגרת. השם רק בתרשומת האישית.','system'],
+ [1,'ישבתי בוועדת זכאות ואפיון','לא חובה לתעד. רוצים? צריך הסכמה לוועדה.','committee'],
+ [1,'אמירה אובדנית, ואין הורים זמינים','פותחים חירום. צריך תיק פתוח.','emergency'],
+ [1,'נכנסתי לכיתה שלמה אחרי אירוע','עבודה מערכתית, בלי גיליונות לתלמידים.','system'],
+ [1,'פגישה לא התקיימה','"לא התקיים". נקבעה בטעות? "בוטל".','open'],
+ [1,'צריך לתקן פגישה שכבר נסגרה','רק המנהל יכול.','approvals'],
+ [1,'קבענו פגישת המשך דומה','שכפול מפגש.','school'],
+ [2,'הורה מבקש עותק של דוח','שליחת מסמכים מתוך הגיליון.','send'],
+ [2,'כמה אנשים צריכים לחתום על מסמך','סבב חתימות, בלי להדפיס.','signing'],
+ [0,'ההורה יושב מולי ואין טופס מוכן','חתימה דיגיטלית מזוהה: קישור וקוד לנייד שלו.','consent'],
+ [2,'גורם חוץ מבקש את כל התיק','הפקת גיליון, באישור המנהל.','export'],
+ [2,'לא רואה את המסגרות שלי','המזכירות משייכת.','frame'],
+ [2,'פסיכולוג חדש מצטרף לשפ"ח','המזכירות מקימה משתמש, המנהל מאשר.','newuser'],
+ [2,'מטפל חיצוני צריך לראות תלמיד','שיוך לאיש מקצוע חיצוני.','external'],
+ [2,'לא הגיע קוד כניסה','בודקים טלפון ומייל מול המזכירות, ואז המוקד.','login']];
+
+const $=s=>document.querySelector(s);
+const main=$('#main');
+const byId=Object.fromEntries(T.map(x=>[x.id,x]));
+const GUIDE=T.filter(x=>x.c<5).sort((a,b)=>a.c-b.c), ADMIN=T.filter(x=>x.c==5).sort((a,b)=>a.g-b.g);
+const strip=h=>h.replace(/<[^>]+>/g,' ');
+const norm=s=>strip(s).replace(/["'״׳׳״]/g,'').toLowerCase();
+const text=x=>norm([x.t,x.s,x.d,...x.b.flatMap(b=>[b.h,...(b.ol||[]),...(b.kv||[]).flat(),...(b.tips||[]).flat()])].join(' '));
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const zone=x=>x.c<5?x.c:x.g+1;
+
+const IC={
+ guide:'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20',
+ faq:'M12 21a9 9 0 1 0-9-9c0 1.6.4 3.1 1.1 4.4L3 21l4.6-1.1A9 9 0 0 0 12 21zM9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.6v.1',
+ admin:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2',
+ search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
+ back:'M9 6l6 6-6 6'};
+const svgI=(p,w=2)=>`<svg viewBox="0 0 24 24" class="ln" style="stroke-width:${w}" aria-hidden="true"><path d="${p}"/></svg>`;
+const TABS=[['','guide','מדריך'],['faq','faq','שאלות'],['admin','admin','ניהול']];
+
+/* nautical chart: depth contours + soundings */
+const ZW='<svg class="zw" viewBox="0 0 34 12" aria-hidden="true"><path d="M2 8 Q6.5 2 11 8 T20 8 T29 8"/></svg>';
+const hw=z=>`<svg class="hw" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C220 4 430 30 650 16 S1030 4 1200 20 V60 H0Z" fill="var(--s2)"/><path d="M0 32 C240 18 470 44 720 30 S1070 20 1200 34 V60 H0Z" fill="var(--b${z})" opacity=".55"/><path d="M0 44 C260 32 520 56 780 42 S1090 34 1200 46 V60 H0Z" fill="var(--bg)"/></svg>`;
+const rowB=x=>`<button class="tile" data-go="${x.id}" style="--d:var(--b${zone(x)})"><b>${x.t}</b><small>${x.s}</small></button>`;
+const CH='<i class="chev" aria-hidden="true"></i>';
+const placeC=p=>{
+ let b='';
+ if(p.steps) b+=`<ol class="psteps">${p.steps.map(r=>`<li><span><b>${r[0]}</b>${r[1]}</span></li>`).join('')}</ol>`;
+ if(p.uses) b+=`<div class="uses">${p.uses.map(r=>`<div class="use"><b>${r[0]}</b>${r[1]}</div>`).join('')}</div>`;
+ b+=`<button class="pnote" data-go="${p.note[2]}"><span><b>${p.note[0]}</b>${p.note[1]}</span>${CH}</button>`;
+ if(p.exc) b+=`<button class="exc" data-go="${p.exc[2]}"><i>${svgI('M12 4 2.5 20h19zM12 10v4.5M12 17.2v.1',2.2)}</i><span><b>${p.exc[0]}</b>${p.exc[1]}</span>${CH}</button>`;
+ b+=`<div class="plinks">${p.links.map(l=>`<button data-go="${l[0]}">${l[1]}${CH}</button>`).join('')}</div>`;
+ return `<article class="pl ${p.k}"><header class="pl-top"><h3 class="disp">${p.h}</h3><p>${p.w}</p></header><svg class="pl-w" viewBox="0 0 600 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H600 V5 C470 16 330 0 200 9 S50 14 0 6Z"/></svg><p class="pl-tag">${p.tag}</p><div class="pl-body">${b}</div></article>`;
+};
+const zoneSec=(z,title,body)=>`<section class="zs"><div class="in"><h2 class="sh2 disp" style="--d:var(--b${z})">${ZW}${title}</h2>${body}</div></section>`;
+const foot='<svg class="foot" viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C220 6 440 36 660 20 S1040 8 1200 24 V96 H0Z" fill="var(--s2)"/><path d="M0 44 C240 30 480 58 740 42 S1070 32 1200 46 V96 H0Z" fill="var(--s3)"/><path d="M0 64 C260 52 520 78 780 62 S1090 54 1200 66 V96 H0Z" fill="var(--teal)"/><path d="M0 82 C300 72 600 94 900 80 S1120 76 1200 84 V96 H0Z" fill="var(--deep)"/></svg>';
+const FL='M2 12 Q12 0 24 12 Q36 0 46 12;M2 7 Q12 9 24 12 Q36 9 46 7;M2 12 Q12 0 24 12 Q36 0 46 12';
+const gull=(w,d)=>`<svg viewBox="0 0 48 20" class="ln" style="stroke-width:${48/w*2}"><path d="M2 12 Q12 0 24 12 Q36 0 46 12">${RM?'':`<animate attributeName="d" dur="${d}s" repeatCount="indefinite" values="${FL}"/>`}</path></svg>`;
+
+/* screens */
+let q='';
+function home(){
+ const G=[[40,'22px','12%',2.8,0],[26,'50px','25%',2.2,-5],[20,'14px','35%',1.9,-9]];
+ main.innerHTML=`<section class="hero">${G.map(g=>`<div class="gull" style="width:${g[0]}px;top:${g[1]};left:${g[2]};animation-delay:${g[4]}s" aria-hidden="true">${gull(g[0],g[3])}</div>`).join('')}
+ <div class="in"><div class="brandrow"><svg viewBox="0 0 48 20" class="ln" style="stroke-width:3" aria-hidden="true"><path d="M2 12 Q12 0 24 12 Q36 0 46 12"/></svg><h1 class="disp">שחפים</h1></div>
+ <label class="sbox hs">${svgI(IC.search,2.2)}<span class="vh">חיפוש</span><input id="q" type="search" enterkeyhint="search" placeholder="מה מחפשים? הסכמה, ועדה, חירום…" value="${esc(q)}" autocomplete="off"></label></div>
+ <div class="horizon" aria-hidden="true"><div class="hsun"></div><svg class="hsea" viewBox="0 0 1200 84" preserveAspectRatio="none"><path d="M0 0 H1200 V84 H0z" fill="var(--s2)"/><path d="M0 1 H1200" stroke="var(--s3)" stroke-width="2"/><path d="M0 34 C220 20 440 46 660 32 S1040 20 1200 36 V84 H0Z" fill="var(--s3)"/><path d="M0 54 C240 42 480 66 740 52 S1070 44 1200 56 V84 H0Z" fill="var(--teal)" opacity=".35"/><path d="M0 64 C260 52 520 76 780 62 S1090 54 1200 66 V84 H0Z" fill="var(--bg)"/></svg><div class="glint"><i></i><i></i><i></i></div>
+ <div class="boat"><svg viewBox="0 0 64 54" class="ln" style="stroke-width:2.2"><path d="M8 40 H58 L50 50 H16 Z" fill="var(--s1)"/><path d="M34 40 V6 L54 36 H34" fill="var(--sky2)"/><path d="M31 12 L14 36 H31" fill="var(--sky2)"/></svg></div></div></section>
+ <div id="res"></div>`;
+ $('#q').addEventListener('input',e=>{q=e.target.value;$('#sq').value=q;res();});
+ res();
+}
+function res(){
+ const n=norm(q.trim());
+ if(!n){
+  $('#res').innerHTML=`<section class="zs"><div class="in"><h2 class="sh2 disp">${ZW}שני מקומות לתיעוד</h2><div class="places">${PLACES.map(placeC).join('')}</div>
+  <button class="save" data-go="${SAVE[2]}"><i>${svgI('M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6',2)}</i><span><b>${SAVE[0]}</b>${SAVE[1]}</span>${CH}</button></div></section>`+
+  CATS.filter(c=>c.k<5).map(c=>zoneSec(c.k,c.n,`<div class="tiles">${GUIDE.filter(x=>x.c==c.k).map(rowB).join('')}</div>`)).join('')+foot;
+  return;}
+ const segs=x=>[x.s,x.d,...x.b.flatMap(b=>[...(b.ol||[]),...(b.kv||[]).map(r=>r.join(': ')),...(b.tips||[]).map(r=>r.join(': '))])];
+ const score=x=>norm(x.t).includes(n)?0:norm(x.s).includes(n)?1:2;
+ const snip=x=>{if(score(x)<2)return x.c<5?CATS[x.c-1].n:AG[x.g];const s=strip(segs(x).find(s=>norm(s).includes(n))||'').replace(/\s+/g,' ').trim();return s.length>90?s.slice(0,88)+'…':s};
+ const hit=T.filter(x=>text(x).includes(n)).sort((a,b)=>score(a)-score(b));
+ const fh=FAQ.filter(f=>norm(f[1]+' '+f[2]).includes(n));
+ let h='';
+ if(hit.length) h+=`<h2>נושאים</h2><div class="rlist">`+hit.map(x=>`<button class="row" data-go="${x.id}" style="--d:var(--b${zone(x)})"><div><b>${x.t}</b><small>${esc(snip(x))}</small></div>${CH}</button>`).join('')+'</div>';
+ if(fh.length) h+=`<h2>שאלות</h2><div class="qcard"><div class="faql">`+fh.map(qa).join('')+'</div></div>';
+ if(!h) h=`<p class="empty">אין תוצאות ל"${esc(q.trim())}". נסו מילה קצרה יותר.</p>`;
+ $('#res').innerHTML=`<div class="in"><div class="sres" aria-live="polite">${h}</div></div>`;
+}
+function admin(){
+ main.innerHTML=`<header class="ph"><div class="in"><h1 class="disp">ניהול ומזכירות</h1><p>למנהלים, לסגנים ולמזכירות.</p></div>${hw(2)}</header>`+
+ AG.map((g,i)=>zoneSec(i+1,g,`<div class="tiles">${ADMIN.filter(x=>x.g==i).map(rowB).join('')}</div>`)).join('')+foot;
+}
+const qa=f=>`<details class="q"><summary><span>${f[1]}</span></summary><div>${f[2]} <a href="#${f[3]}">${byId[f[3]].t}</a></div></details>`;
+function faq(){
+ main.innerHTML=`<header class="ph"><div class="in"><h1 class="disp">מה עושים כש…?</h1></div>${hw(1)}</header>`+
+ FG.map((g,i)=>zoneSec(i+1,g,`<div class="qcard" style="--d:var(--b${i+1})"><div class="faql">${FAQ.filter(f=>f[0]==i).map(qa).join('')}</div></div>`)).join('')+foot;
+}
+
+const fmt=s=>s.replace(/\.$/,'').replace(/(<b[^>]*>[^<]*<\/b>)([.,:?)])/g,'<span class="nw">$1$2</span>');
+function topic(x){
+ const z=zone(x), sec=x.c<5?'':'admin', list=x.c<5?GUIDE:ADMIN;
+ const backTo=from&&from!==x.id&&!byId[from]?from:sec;
+ const backL={'' :q.trim()?'תוצאות':'מדריך',admin:'ניהול',faq:'שאלות'}[backTo];
+ const blocks=x.b.map(b=>{
+  let c='';
+  if(b.ol) c=`<ol class="steps">${b.ol.map((s,i)=>`<li style="--i:${i}"><span>${fmt(s)}</span></li>`).join('')}</ol>`;
+  if(b.kv) c=`<dl class="kv">${b.kv.map(r=>`<div><dt>${r[0]}</dt><dd><span>${r[1]}</span></dd></div>`).join('')}</dl>`;
+  if(b.tips) c=`<ul class="tips${b.tips.length>3?' two':''}">${b.tips.map(t=>`<li><strong>${t[0]}</strong><span>${t[1]}</span></li>`).join('')}</ul>`;
+  return `<section><h2 class="sec disp">${b.h}</h2>${c}</section>`}).join('');
+ const i=list.indexOf(x),nx=list[i+1],pv=list[i-1];
+ const nb=(y,nxt)=>`<button class="nb ${nxt?'nx':'pv'}" data-go="${y.id}">${nxt?'':svgI(IC.back,2.2)}<span><small>${nxt?'הבא':'הקודם'}</small><b>${y.t}</b></span>${nxt?svgI('M15 6l-6 6 6 6',2.2):''}</button>`;
+ main.innerHTML=`<div class="tbar" id="tbar"><div class="in"><button class="back" data-go="${backTo}">${svgI(IC.back,2.2)}${backL}</button><span class="tt">${x.t}</span></div></div>
+ <header class="ph tph"><div class="in"><p class="zname" style="--d:var(--b${z})">${ZW}${x.c<5?CATS[x.c-1].n:AG[x.g]}</p><h1 class="disp">${x.t}</h1><p>${x.d}</p></div>${hw(z)}</header>
+ <div class="in"><article class="doc">${blocks}
+ <nav class="nbs" aria-label="נושא קודם והבא">${pv?nb(pv,0):''}${nx?nb(nx,1):''}</nav></article></div>`;
+}
+
+/* nav */
+function secOf(id){return byId[id]?(byId[id].c<5?'':'admin'):(['faq','admin'].includes(id)?id:'');}
+const openG=new Set();
+function renderNav(id){
+ const s=secOf(id);
+ $('#tabs').innerHTML=TABS.map(t=>`<button class="tab${t[0]===s?' on':''}" data-go="${t[0]}"${t[0]===s?' aria-current="page"':''}><i>${svgI(IC[t[1]],1.9)}</i>${t[2]}</button>`).join('');
+ const x=byId[id];
+ if(x) openG.add(x.c<5?'z'+x.c:'adm');
+ if(id==='admin') openG.add('adm');
+ const item=y=>`<button class="navb${id==y.id?' on':''}" data-go="${y.id}"${id==y.id?' aria-current="page"':''}>${y.t}</button>`;
+ const grp=(k,head,body,has)=>`<details class="grp${has?' has':''}" data-k="${k}"${openG.has(k)?' open':''}><summary>${head}</summary><div class="gb">${body}</div></details>`;
+ let h=`<button class="mn${id===''?' on':''}" data-go="">${svgI(IC.guide,1.9)}ראשי</button><div class="nl">מדריך</div>`;
+ h+=CATS.filter(c=>c.k<5).map(c=>{const l=GUIDE.filter(y=>y.c==c.k);return grp('z'+c.k,`<i class="zd" style="--d:var(--b${c.k})"></i><span>${c.n}</span>`,l.map(item).join(''),x&&x.c==c.k)}).join('');
+ h+=`<div class="sep"></div><button class="mn${id==='faq'?' on':''}" data-go="faq">${svgI(IC.faq,1.9)}מה עושים כש…?</button>`;
+ h+=grp('adm',`${svgI(IC.admin,1.9)}<span>ניהול ומזכירות</span>`,`<button class="navb${id==='admin'?' on':''}" data-go="admin">כל הנושאים</button>`+AG.map((g,i)=>`<div class="gl">${g}</div>`+ADMIN.filter(y=>y.g==i).map(item).join('')).join(''),(x&&x.c==5)||id==='admin');
+ $('#tree').innerHTML=h;
+ $('#tree').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{d.open?openG.add(d.dataset.k):openG.delete(d.dataset.k)}));
+ const on=$('#tree .navb.on');on&&on.scrollIntoView({block:'nearest'});
+}
+
+let cur=null, from='';const pos={};
+function route(){
+ const id=location.hash.slice(1);
+ if(cur!==null&&!byId[cur]) pos[cur]=scrollY;
+ const prevWasTopic=cur!==null&&!!byId[cur];
+ if(byId[id]){ if(!byId[cur]&&cur!==null) from=cur; topic(byId[id]); scrollTo(0,0); }
+ else{
+  ({faq,admin}[id]||home)();
+  scrollTo(0,prevWasTopic&&pos[id]?pos[id]:0);
+ }
+ cur=byId[id]||['faq','admin'].includes(id)?id:'';
+ renderNav(cur);
+ document.title=byId[id]?byId[id].t+' · שחפים':'שחפים';
+}
+addEventListener('scroll',()=>{const b=$('#tbar');b&&b.classList.toggle('sc',scrollY>90)},{passive:true});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-go]');
+ if(!b) return; e.preventDefault(); const g=b.dataset.go;
+ if(!g&&q){q='';$('#sq').value='';pos['']=0;}
+ if(('#'+g)===location.hash||(!g&&!location.hash)){ if(!byId[g]) {pos[g]=0;} route(); } else location.hash=g;
+});
+addEventListener('hashchange',route);
+$('#sq').addEventListener('input',e=>{q=e.target.value;
+ if(location.hash.length>1){pos['']=0;location.hash='';}
+ else{const h=$('#q');if(h)h.value=q;res();if(scrollY>150)scrollTo(0,0);}});
+route();
+}
+</script>
+</body>
+</html>
