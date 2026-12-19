@@ -539,15 +539,21 @@ function chapters(qs){
   qs.forEach(q=>{if(q.k==='sec'){if(cur.sec||cur.qs.length)out.push(cur);cur={sec:q,qs:[]}}else cur.qs.push(q)});
   if(cur.sec||cur.qs.length)out.push(cur);return out;
 }
-const tbCell=(r,ri,c,ci)=>`<label class="tb-c"><small>${esc(c)}</small><textarea class="tb-in" rows="1" data-ri="${ri}" data-ci="${ci}" aria-label="${r?esc(r)+', ':`שורה ${ri+1}, `}${esc(c)}"></textarea></label>`;
-const tbRow=(r,ri,cols)=>`<div class="tb-r" data-rn="${esc(r)}"><span class="tb-rn">${r?esc(r):ri+1}</span>${cols.map((c,ci)=>tbCell(r,ri,c,ci)).join('')}</div>`;
+/* table: a real <table>; a column is as wide as its heading needs, and a table wider than
+   the screen scrolls sideways inside its own frame */
+const tbW=c=>{const n=String(c).length;return n>28?170:n>16?136:n>8?100:62};
+const tbTh=c=>`<th scope="col" data-c="${esc(c)}" style="min-width:${tbW(c)}px">${esc(c)}</th>`;
+const tbCell=(r,ri,c,ci)=>`<td class="tb-c"><textarea class="tb-in" rows="1" cols="1" data-ri="${ri}" data-ci="${ci}" aria-label="${r?esc(r)+', ':`שורה ${ri+1}, `}${esc(c)}"></textarea></td>`;
+const tbRow=(r,ri,cols)=>`<tr class="tb-r" data-rn="${esc(r)}"><th scope="row" class="tb-rn">${r?esc(r):ri+1}</th>${cols.map((c,ci)=>tbCell(r,ri,c,ci)).join('')}</tr>`;
+function tbFit(root=document){root.querySelectorAll('.tbw').forEach(w=>{const s=w.querySelector('.tbs'),over=s.scrollWidth>s.clientWidth+2;
+  w.closest('.q')?.classList.toggle('tbover',over);w.classList.toggle('more',over&&Math.abs(s.scrollLeft)+s.clientWidth<s.scrollWidth-2)})}
 function tbAdd(qel,kind,style){
-  const tb=qel.querySelector('.tb'),named=tb.dataset.named==='1',cols=[...tb.querySelectorAll('.tb-h [data-c]')].map(s=>s.dataset.c),n=tb.querySelectorAll('.tb-r').length;
+  const tb=qel.querySelector('.tb'),body=tb.tBodies[0],named=tb.dataset.named==='1',cols=[...tb.querySelectorAll('thead [data-c]')].map(s=>s.dataset.c),n=body.rows.length;
   const btn=k=>qel.querySelector(`[data-tbadd="${k}"]`);
-  const row=name=>{tb.insertAdjacentHTML('beforeend',tbRow(name,n,cols));const r=tb.lastElementChild;r.classList.add('tb-new');if(n+1>=40)btn('row').hidden=true;r.querySelector('.tb-in').focus({preventScroll:true});r.scrollIntoView({block:'nearest',behavior:'smooth'})};
-  const col=name=>{tb.querySelector('.tb-h').insertAdjacentHTML('beforeend',`<span data-c="${esc(name)}">${esc(name)}</span>`);
-    tb.querySelectorAll('.tb-r').forEach((r,ri)=>{r.insertAdjacentHTML('beforeend',tbCell(r.dataset.rn,ri,name,cols.length));r.lastElementChild.classList.add('tb-new')});
-    tb.style.setProperty('--c',cols.length+1);if(cols.length+1>=8)btn('col').hidden=true};
+  const row=name=>{body.insertAdjacentHTML('beforeend',tbRow(name,n,cols));const r=body.lastElementChild;r.classList.add('tb-new');if(n+1>=40)btn('row').hidden=true;r.querySelector('.tb-in').focus({preventScroll:true});r.scrollIntoView({block:'nearest',behavior:'smooth'})};
+  const col=name=>{tb.tHead.rows[0].insertAdjacentHTML('beforeend',tbTh(name));
+    [...body.rows].forEach((r,ri)=>{r.insertAdjacentHTML('beforeend',tbCell(r.dataset.rn,ri,name,cols.length));r.lastElementChild.classList.add('tb-new')});
+    if(cols.length+1>=8)btn('col').hidden=true;tbFit(qel);const s=qel.querySelector('.tbs');s.scrollTo({left:-s.scrollWidth,behavior:'smooth'})};
   if(kind==='row'&&!named)row('');
   else if(kind==='row')nameSheet('שורה חדשה','שם השורה',style,row);
   else nameSheet('עמודה חדשה','שם העמודה',style,col);
@@ -557,7 +563,7 @@ function fieldHTML(q){
   const attrs=`class="q" data-id="${q.id}" data-k="${q.k}" data-req="${q.r?1:0}"${q.show&&q.show.q?` data-show="${esc(q.show.q)}" data-showv="${esc(q.show.v)}"`:''}`;
   if(q.k==='s')return `<div ${attrs}><span class="lab">${lab}</span><div class="sig"><canvas></canvas><span>חותמים כאן באצבע</span><button type="button" class="wipe">ניקוי</button></div></div>`;
   if(q.k==='d')return `<div ${attrs}><label for="${id}">${lab}</label><div class="sel"><select id="${id}"><option value="">בחירה</option>${(q.o||[]).map(o=>`<option>${esc(o)}</option>`).join('')}</select></div></div>`;
-  if(q.k==='c')return `<div ${attrs} data-multi="${q.multi?1:0}"><span class="lab">${lab}${q.multi?'<small class="hint">אפשר לסמן כמה</small>':''}</span><div class="picks">${(q.o||[]).map(o=>`<button type="button" class="pick" aria-pressed="false">${IC.check}<span>${esc(o)}</span></button>`).join('')}</div>${q.more?`<div class="pxs">${(q.o||[]).map(o=>`<input class="px" data-o="${esc(o)}" hidden autocomplete="off" placeholder="אפשר לפרט על „${esc(o)}״" aria-label="פירוט: ${esc(o)}">`).join('')}</div>`:''}</div>`;
+  if(q.k==='c')return `<div ${attrs} data-multi="${q.multi?1:0}"><span class="lab">${lab}${q.multi?'<small class="hint">אפשר לסמן כמה</small>':''}</span><div class="picks">${(q.o||[]).map(o=>`<button type="button" class="pick" aria-pressed="false">${IC.check}<span>${esc(o)}</span></button>`).join('')}</div>${q.more?`<div class="pxs">${(q.o||[]).map(o=>`<label class="pxb" hidden><span class="pxl">${IC.check}<b>${esc(o)}</b><i>אפשר להוסיף פירוט</i></span><textarea class="px" rows="1" cols="1" data-o="${esc(o)}" placeholder="כמה מילים, אם רוצים" aria-label="פירוט: ${esc(o)}"></textarea></label>`).join('')}</div>`:''}</div>`;
   if(q.k==='date')return `<div ${attrs}><label for="${id}">${lab}</label><input id="${id}" type="date"></div>`;
   if(q.k==='scale')return `<div ${attrs}><span class="lab">${lab}</span><div class="scale" style="--n:${q.o.length}">${q.o.map((o,i)=>`<button type="button" class="pt" aria-pressed="false" aria-label="${i+1}, ${esc(o)}"><b>${i+1}</b><small>${esc(o)}</small></button>`).join('')}</div></div>`;
   if(q.k==='grid')return `<div ${attrs}><span class="lab">${lab}</span>
@@ -565,9 +571,10 @@ function fieldHTML(q){
     <div class="gq">${(q.rows||[]).map((r,ri)=>`<div class="grow" data-ri="${ri}"><span class="gname">${esc(r)}</span><div class="gpts" style="--n:${q.o.length}">${q.o.map((o,i)=>`<button type="button" class="gp" aria-pressed="false" aria-label="${esc(r)}: ${i+1}, ${esc(o)}">${i+1}</button>`).join('')}</div>${q.note?`<input class="gnote" placeholder="הערה (לא חובה)" aria-label="הערה: ${esc(r)}">`:''}</div>`).join('')}</div></div>`;
   if(q.k==='tbl'){const rows=q.rows&&q.rows.length?q.rows:[''],named=rows.some(Boolean);
     const more=(q.addRows&&rows.length<40?`<button type="button" class="tb-add" data-tbadd="row">${IC.plus}הוספת שורה</button>`:'')+(q.addCols&&q.cols.length<8?`<button type="button" class="tb-add" data-tbadd="col">${IC.plus}הוספת עמודה</button>`:'');
-    return `<div ${attrs}><span class="lab">${lab}${rows.length>1||q.addRows?'<small class="hint">ממלאים רק את השורות שצריך</small>':''}</span><div class="tb${named?'':' free'}" style="--c:${q.cols.length}" data-named="${named?1:0}">
-    <div class="tb-h" aria-hidden="true"><span></span>${q.cols.map(c=>`<span data-c="${esc(c)}">${esc(c)}</span>`).join('')}</div>
-    ${rows.map((r,ri)=>tbRow(r,ri,q.cols)).join('')}</div>${more?`<div class="tb-more">${more}</div>`:''}</div>`}
+    return `<div ${attrs}><span class="lab">${lab}${rows.length>1||q.addRows?'<small class="hint">ממלאים רק את השורות שצריך</small>':''}</span>
+    <div class="tbw"><div class="tbs"><table class="tb${named?'':' free'}" data-named="${named?1:0}"><thead><tr><td class="tb-n"></td>${q.cols.map(tbTh).join('')}</tr></thead>
+    <tbody>${rows.map((r,ri)=>tbRow(r,ri,q.cols)).join('')}</tbody></table></div></div>
+    <small class="tb-sw">גוללים הצידה לעוד עמודות</small>${more?`<div class="tb-more">${more}</div>`:''}</div>`}
   return `<div ${attrs}><label for="${id}">${lab}</label>${q.long?`<textarea id="${id}" placeholder="אפשר לכתוב בחופשיות"></textarea>`:`<input id="${id}" autocomplete="off">`}</div>`;
 }
 function fillView(){
@@ -589,7 +596,7 @@ function readQ(el,q){
   if(q.k==='c')return [...el.querySelectorAll('.pick[aria-pressed=true]')].map(b=>b.textContent.trim());
   if(q.k==='scale'){const i=[...el.querySelectorAll('.pt')].findIndex(b=>b.getAttribute('aria-pressed')==='true');return i<0?null:i}
   if(q.k==='grid')return{rows:[...el.querySelectorAll('.grow')].map(r=>{const i=[...r.querySelectorAll('.gp')].findIndex(b=>b.getAttribute('aria-pressed')==='true');return i<0?null:i}),notes:[...el.querySelectorAll('.grow')].map(r=>r.querySelector('.gnote')?.value.trim()||'')};
-  if(q.k==='tbl'){const cols=[...el.querySelectorAll('.tb-h [data-c]')].map(s=>s.dataset.c),rows=[...el.querySelectorAll('.tb-r')].map(r=>r.dataset.rn),cells=rows.map(()=>[]);
+  if(q.k==='tbl'){const cols=[...el.querySelectorAll('thead [data-c]')].map(s=>s.dataset.c),rows=[...el.querySelectorAll('.tb-r')].map(r=>r.dataset.rn),cells=rows.map(()=>[]);
     el.querySelectorAll('.tb-in').forEach(t=>{cells[+t.dataset.ri][+t.dataset.ci]=t.value.trim()});return{cells,cols,rows}}
   return el.querySelector('input,textarea,select').value.trim();
 }
@@ -622,11 +629,12 @@ function bindFill(){
       b.querySelector('.meter i').style.width=(qs.length?d/qs.length*100:100)+'%'});
     return vis;
   }
-  fm.addEventListener('input',e=>{if(e.target.classList.contains('tb-in'))grow(e.target);e.target.closest('.q')?.classList.remove('bad');refresh()});
+  tbFit(fm);fm.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('tbs'))tbFit(e.target.closest('.q'))},true);
+  fm.addEventListener('input',e=>{if(e.target.classList.contains('tb-in')||e.target.classList.contains('px'))grow(e.target);e.target.closest('.q')?.classList.remove('bad');refresh()});
   fm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q');
     if(b.dataset.tbadd){tbAdd(q,b.dataset.tbadd,vars(catOf(locate(st.id).cat).p));refresh();return}
     if(b.classList.contains('pick')){const multi=q.dataset.multi==='1',on=b.getAttribute('aria-pressed')!=='true';if(!multi)q.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on);
-      const ps=[...q.querySelectorAll('.pick')];q.querySelectorAll('.px').forEach((x,i)=>{const show=ps[i].getAttribute('aria-pressed')==='true';if(show&&x.hidden){x.hidden=false;x.classList.remove('px-in');void x.offsetWidth;x.classList.add('px-in')}else if(!show)x.hidden=true})}
+      const ps=[...q.querySelectorAll('.pick')];q.querySelectorAll('.pxb').forEach((x,i)=>{const show=ps[i].getAttribute('aria-pressed')==='true';if(show&&x.hidden){x.hidden=false;x.classList.remove('px-in');void x.offsetWidth;x.classList.add('px-in')}else if(!show)x.hidden=true})}
     else if(b.classList.contains('pt'))q.querySelectorAll('.pt').forEach(x=>x.setAttribute('aria-pressed',x===b&&x.getAttribute('aria-pressed')!=='true'));
     else if(b.classList.contains('gp'))b.parentNode.querySelectorAll('.gp').forEach(x=>x.setAttribute('aria-pressed',x===b&&x.getAttribute('aria-pressed')!=='true'));
     else return;
@@ -637,7 +645,7 @@ function bindFill(){
   fm.onsubmit=async e=>{
     e.preventDefault();const vis=refresh();let first=null;const ans={};
     f.qs.forEach(q=>{if(q.k==='sec')return;const el=els[q.id];if(!vis[q.id]){ans[q.id]=undefined;return}const v=readQ(el,q);ans[q.id]=v;
-      if(q.k==='c'&&q.more){const x={};el.querySelectorAll('.px').forEach(p=>{if(!p.hidden&&p.value.trim())x[p.dataset.o]=p.value.trim()});ans['x:'+q.id]=x}
+      if(q.k==='c'&&q.more){const x={};el.querySelectorAll('.px').forEach(p=>{if(!p.closest('.pxb').hidden&&p.value.trim())x[p.dataset.o]=p.value.trim()});ans['x:'+q.id]=x}
       const bad=q.r&&!answered(q,v);el.classList.toggle('bad',bad);if(bad&&!first)first=el});
     if(first){first.scrollIntoView({behavior:'smooth',block:'center'});toast('יש עוד שדות חובה למלא');return}
     const btn=fm.querySelector('.cta'),lbl=btn.querySelector('span');btn.disabled=true;lbl.textContent='מכינים את המסמך…';
@@ -692,7 +700,7 @@ const newQ=k=>fixType({id:nid('q'),k,t:'',r:false});
 const LIMITS=(q,key)=>key==='o'&&(q.k==='scale'||q.k==='grid')?[2,7]:key==='cols'?[1,8]:[1,40];
 const ADD_LABEL={o:'הוספת אפשרות',rows:'הוספת נושא',cols:'הוספת עמודה'};
 const grow=el=>{if(!el)return;el.style.height='auto';el.style.height=el.scrollHeight+'px'};
-addEventListener('resize',()=>document.querySelectorAll('.tb-in').forEach(t=>t.value&&grow(t)));
+addEventListener('resize',()=>{document.querySelectorAll('.tb-in,.px').forEach(t=>t.value&&grow(t));tbFit()});
 
 function builderView(){
   const d=st.draft,c=catOf(st.cat);

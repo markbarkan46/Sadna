@@ -15,7 +15,7 @@ await p.click('#catlist [data-open]:has-text("בדיקת ילדים")');await p.
 const q1=p.locator('.q').first();const ins=q1.locator('.tb-in');
 await ins.nth(0).fill('נועה');await ins.nth(1).fill('7');await ins.nth(2).fill('בית ספר יסודי רמז');await ins.nth(3).fill('איתי');await ins.nth(4).fill('4');
 await q1.screenshot({path:O+'-m1.png'});await p.locator('.q').nth(1).screenshot({path:O+'-m2.png'});
-const g=await q1.evaluate(e=>getComputedStyle(e.querySelector('.tb-r')).display);ok(g==='grid','mobile shows a table grid');
+const g=await q1.evaluate(e=>getComputedStyle(e.querySelector('.tb-r')).display);ok(g==='table-row','mobile shows a real table');
 for(const w of [320,390,1280]){await p.setViewportSize({width:w,height:900});await p.waitForTimeout(300);ok(await p.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth),'no page overflow '+w)}
 await p.setViewportSize({width:390,height:844});
 if(!LIVE)await p.addScriptTag({path:'../node_modules/jspdf/dist/jspdf.umd.min.js'});
