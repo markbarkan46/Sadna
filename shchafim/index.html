@@ -104,7 +104,7 @@ aside{display:none}
 .foot{display:block;width:100%;height:96px;margin-top:40px;margin-bottom:calc(-1*(var(--tabh) + env(safe-area-inset-bottom)))}
 
 /* page header (faq/admin/topic) */
-.ph{position:relative;background:linear-gradient(var(--sky1),var(--sky2));padding:26px 0 0;overflow:hidden}
+.ph{position:relative;background:linear-gradient(var(--sky1),var(--sky2));padding:18px 0 0;overflow:hidden}
 .ph .in>*{animation:fadeup .6s ease-out both}.ph .in>:nth-child(2){animation-delay:.08s}.ph .in>:nth-child(3){animation-delay:.16s}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
 .hw{overflow:visible}.hw path{animation:drift 7s ease-in-out infinite alternate}.hw path:nth-child(2){animation-duration:9s;animation-delay:-3s}.hw path:nth-child(3){animation-duration:11s;animation-delay:-6s}
@@ -250,7 +250,7 @@ ol.steps b.req{background:none;box-shadow:none;color:var(--red);padding:0}
  .pl-tag{padding:1px 24px 10px}
  .pl-body{padding:0 24px 4px}
  .save{padding:0 24px}
- .ph{padding-top:30px}
+ .ph{padding-top:20px}
  .ph.tph{padding-top:0}
  .ph p{max-width:72ch}
  .ph h1{font-size:38px;max-width:none}
@@ -270,6 +270,7 @@ ol.steps b.req{background:none;box-shadow:none;color:var(--red);padding:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #res>.zs:first-child{padding-top:0}#res>.zs:first-child .sh2{margin-top:4px}
 .doc>section:first-child .sec{margin-top:10px}
+.ph+.zs .sh2{margin-top:8px}
 </style>
 </head>
 <body>
@@ -637,37 +638,30 @@ const T=[
   "id": "consent",
   "c": 2,
   "t": "הסכמה מדעת",
-  "s": "טופס השפ\"ח + העלאת קובץ",
-  "d": "בלי הסכמה חתומה גיליון התלמיד חסום לתיעוד. הדרך המומלצת: ההורה חותם על הטופס הדיגיטלי של השפ\"ח, ואתם מעלים אותו לשחפים.",
+  "s": "לפרטנית במערכת, לאבחון ולטיפול",
+  "d": "בלי הסכמה חתומה גיליון התלמיד חסום לתיעוד, בכל סוג עבודה עם הילד: התערבות במערכת, אבחון וטיפול. הדרך המומלצת: ההורה חותם על הטופס הדיגיטלי של השפ\"ח, ואתם מעלים אותו לשחפים.",
   "b": [
    {
-    "h": "לפני ששולחים",
-    "tips": [
+    "h": "מתי שולחים את הטופס",
+    "kv": [
      [
-      "עוד לא הבשיל להסכמה",
-      "התייעצות עם הצוות על ילד, לפני שצריך הסכמת הורים, נרשמת ב<a href=\"#system\">גיליון המסגרת</a>."
+      "לפני אבחון או טיפול",
+      "שולחים להורים את <a href=\"https://spoo.me/a7sraF\" target=\"_blank\" rel=\"noopener\">הטופס הדיגיטלי של השפ\"ח</a> לפני הפגישה הראשונה, ומסמנים בו אבחון או טיפול."
      ],
      [
-      "ילדי גן",
-      "למשרד אין פרטי הורים. מוסיפים ב<b>לפרטים נוספים</b> ← <b>בני משפחה</b>."
+      "סביב פגישה בבית הספר",
+      "שולחים ליועצת את הטופס, שתעביר להורים, או מראים להורים QR בפגישה. עד שהחתימה מגיעה, מתעדים לעצמכם."
      ],
      [
-      "באחריות השפ\"ח",
-      "לקבוע אילו חתימות נדרשות ולוודא שהקבצים תקינים."
+      "ההורה יושב מולכם",
+      "חתימה דיגיטלית מזוהה, ישר מתוך שחפים. השלבים למטה."
      ]
-    ]
-   },
-   {
-    "h": "סדר הפעולות",
-    "ol": [
-     "לפני או בפגישה: שולחים ליועצת את <a href=\"https://spoo.me/a7sraF\" target=\"_blank\" rel=\"noopener\">הטופס הדיגיטלי של השפ\"ח</a>, שתשלח להורים לחתימה, או מראים להורים QR בפגישה",
-     "בפגישה: אם החתימה מגיעה רק אחריה, מתעדים לעצמכם, לא בהכרח בשחפים",
-     "אחרי החתימה: מורידים את הטופס החתום כ-PDF ומעלים אותו לשחפים, כמו שמוסבר כאן למטה"
     ]
    },
    {
     "h": "מעלים לשחפים",
     "ol": [
+     "ההורה חותם, ומורידים את הטופס החתום כ-PDF",
      "בגיליון: <b>אישורים</b> ← <b>הוספת הסכמה מדעת</b>. או במסך האיתור: <b>האייקון הכחול</b>",
      "מסמנים את כל סוגי ההתערבות הצפויים. מה לסמן: <a href=\"#kinds\">סוגי הסכמה ותוקף</a>",
      "נמענים: ההורים נשלפים ממצבת התלמידים. לכל הורה: <b>אופן החתימה</b> ← <b>העלאת קובץ</b>, ומצרפים את ה-PDF",
@@ -702,23 +696,6 @@ const T=[
      "לוחצים <b>אישור</b>, ומסמנים בחלון שזיהיתם את ההורה בעצמכם. האחריות לזיהוי שלכם",
      "ההורה לוחץ על הקישור, מזין את הקוד, קורא, מסמן וחותם. בלי הזדהות לאומית",
      "כשכל הנמענים חתמו, הגיליון \"פעיל\" והטופס החתום נשמר כ-PDF במסמכים"
-    ]
-   },
-   {
-    "h": "כשמשהו נתקע",
-    "tips": [
-     [
-      "תוקף הקישור פג",
-      "אחרי 4 שעות. קישור חדש נשלח מהאישור הממתין, ב<b>אישורים</b>."
-     ],
-     [
-      "ההורה לא חותם בפורטל",
-      "תזכורת יוצאת לבד, או <b>שליחת תזכורת חתימה לנמענים</b>."
-     ],
-     [
-      "שני הורים",
-      "נפתח רק כשכולם חתמו. נמען מיותר מוחקים עם העט."
-     ]
     ]
    }
   ]
