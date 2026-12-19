@@ -279,17 +279,15 @@ svg{display:block;flex:none}
 .q[hidden]{display:none}
 /* choice: a soft box under the chosen answer to say more */
 .pxs{display:flex;flex-direction:column;gap:8px}
-.pxs:has(.pxb:not([hidden])){margin-top:12px}
-.q .pxb{display:block;margin:0;padding:10px 14px 2px;border-radius:16px;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--s1) 30%,transparent);font-weight:400;cursor:text;transition:box-shadow .2s}
-.q .pxb[hidden]{display:none}
-.q .pxb:focus-within{box-shadow:inset 0 0 0 2px var(--s1)}
-.pxl{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.3;color:var(--muted)}
-.pxl svg{width:13px;height:13px;flex:none;color:var(--s2)}
-.pxl b{font-weight:600;color:var(--ink)}
-.pxl i{font-style:normal}
-.q .px{display:block;width:100%;height:42px;min-height:42px;margin:0;padding:8px 0;border:0;border-radius:0;background:transparent;font-size:16px;line-height:1.45;resize:none;overflow:hidden}
-.q .px:focus{outline:none;background:transparent}
-.q .px::placeholder{color:#A3ABB6}
+.picks.col{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px;max-width:640px}
+.pr{display:flex;flex-direction:column;align-items:flex-start;border-radius:22px;transition:background .2s,box-shadow .2s}
+.pr .pick{flex:none;max-width:100%}
+.pr.on{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--s1)}
+.pr.on .pick{border-color:transparent;background:transparent;min-height:36px;padding-bottom:0}
+.q .pr .px{display:block;align-self:stretch;width:auto;height:38px;min-height:38px;margin:0 16px 12px;padding:6px 2px;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--s1) 55%,transparent);border-radius:0;background:transparent;font-size:16px;line-height:1.45;resize:none;overflow:hidden;transition:border-color .2s}
+.q .pr .px[hidden]{display:none}
+.q .pr .px:focus{outline:none;background:transparent;border-bottom-color:var(--s2)}
+.q .pr .px::placeholder{color:#8DA3BA}
 .px-in{animation:pxIn .28s var(--ease)}
 @keyframes pxIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 /* table: add while filling */
@@ -1334,7 +1332,7 @@ function fieldHTML(q){
   const attrs=`class="q" data-id="${q.id}" data-k="${q.k}" data-req="${q.r?1:0}"${q.show&&q.show.q?` data-show="${esc(q.show.q)}" data-showv="${esc(q.show.v)}"`:''}`;
   if(q.k==='s')return `<div ${attrs}><span class="lab">${lab}</span><div class="sig"><canvas></canvas><span>חותמים כאן באצבע</span><button type="button" class="wipe">ניקוי</button></div></div>`;
   if(q.k==='d')return `<div ${attrs}><label for="${id}">${lab}</label><div class="sel"><select id="${id}"><option value="">בחירה</option>${(q.o||[]).map(o=>`<option>${esc(o)}</option>`).join('')}</select></div></div>`;
-  if(q.k==='c')return `<div ${attrs} data-multi="${q.multi?1:0}"><span class="lab">${lab}${q.multi?'<small class="hint">אפשר לסמן כמה</small>':''}</span><div class="picks">${(q.o||[]).map(o=>`<button type="button" class="pick" aria-pressed="false">${IC.check}<span>${esc(o)}</span></button>`).join('')}</div>${q.more?`<div class="pxs">${(q.o||[]).map(o=>`<label class="pxb" hidden><span class="pxl">${IC.check}<b>${esc(o)}</b><i>אפשר להוסיף פירוט</i></span><textarea class="px" rows="1" cols="1" data-o="${esc(o)}" placeholder="כמה מילים, אם רוצים" aria-label="פירוט: ${esc(o)}"></textarea></label>`).join('')}</div>`:''}</div>`;
+  if(q.k==='c'){const pk=o=>`<button type="button" class="pick" aria-pressed="false">${IC.check}<span>${esc(o)}</span></button>`;return `<div ${attrs} data-multi="${q.multi?1:0}"><span class="lab">${lab}${q.multi?'<small class="hint">אפשר לסמן כמה</small>':''}</span>${q.more?`<div class="picks col">${(q.o||[]).map(o=>`<div class="pr">${pk(o)}<textarea class="px" rows="1" cols="1" hidden data-o="${esc(o)}" placeholder="אפשר לפרט כאן" aria-label="פירוט: ${esc(o)}"></textarea></div>`).join('')}</div>`:`<div class="picks">${(q.o||[]).map(pk).join('')}</div>`}</div>`}
   if(q.k==='date')return `<div ${attrs}><label for="${id}">${lab}</label><input id="${id}" type="date"></div>`;
   if(q.k==='scale')return `<div ${attrs}><span class="lab">${lab}</span><div class="scale" style="--n:${q.o.length}">${q.o.map((o,i)=>`<button type="button" class="pt" aria-pressed="false" aria-label="${i+1}, ${esc(o)}"><b>${i+1}</b><small>${esc(o)}</small></button>`).join('')}</div></div>`;
   if(q.k==='grid')return `<div ${attrs}><span class="lab">${lab}</span>
@@ -1405,7 +1403,7 @@ function bindFill(){
   fm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q');
     if(b.dataset.tbadd){tbAdd(q,b.dataset.tbadd,FILL_VARS);refresh();return}
     if(b.classList.contains('pick')){const multi=q.dataset.multi==='1',on=b.getAttribute('aria-pressed')!=='true';if(!multi)q.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on);
-      const ps=[...q.querySelectorAll('.pick')];q.querySelectorAll('.pxb').forEach((x,i)=>{const show=ps[i].getAttribute('aria-pressed')==='true';if(show&&x.hidden){x.hidden=false;x.classList.remove('px-in');void x.offsetWidth;x.classList.add('px-in')}else if(!show)x.hidden=true})}
+      q.querySelectorAll('.pr').forEach(r=>{const x=r.querySelector('.px'),show=r.querySelector('.pick').getAttribute('aria-pressed')==='true';r.classList.toggle('on',show);if(show&&x.hidden){x.hidden=false;x.classList.remove('px-in');void x.offsetWidth;x.classList.add('px-in');grow(x)}else if(!show)x.hidden=true})}
     else if(b.classList.contains('pt'))q.querySelectorAll('.pt').forEach(x=>x.setAttribute('aria-pressed',x===b&&x.getAttribute('aria-pressed')!=='true'));
     else if(b.classList.contains('gp'))b.parentNode.querySelectorAll('.gp').forEach(x=>x.setAttribute('aria-pressed',x===b&&x.getAttribute('aria-pressed')!=='true'));
     else return;
@@ -1416,7 +1414,7 @@ function bindFill(){
   fm.onsubmit=async e=>{
     e.preventDefault();const vis=refresh();let first=null;const ans={};
     f.qs.forEach(q=>{if(q.k==='sec')return;const el=els[q.id];if(!vis[q.id]){ans[q.id]=undefined;return}const v=readQ(el,q);ans[q.id]=v;
-      if(q.k==='c'&&q.more){const x={};el.querySelectorAll('.px').forEach(p=>{if(!p.closest('.pxb').hidden&&p.value.trim())x[p.dataset.o]=p.value.trim()});ans['x:'+q.id]=x}
+      if(q.k==='c'&&q.more){const x={};el.querySelectorAll('.px').forEach(p=>{if(!p.hidden&&p.value.trim())x[p.dataset.o]=p.value.trim()});ans['x:'+q.id]=x}
       const bad=q.r&&!answered(q,v);el.classList.toggle('bad',bad);if(bad&&!first)first=el});
     if(first){first.scrollIntoView({behavior:'smooth',block:'center'});toast('יש עוד שדות חובה למלא');return}
     const btn=fm.querySelector('.cta'),lbl=btn.querySelector('span');btn.disabled=true;lbl.textContent='מכינים את המסמך…';

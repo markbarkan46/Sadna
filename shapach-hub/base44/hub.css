@@ -268,17 +268,15 @@ svg{display:block;flex:none}
 .q[hidden]{display:none}
 /* choice: a soft box under the chosen answer to say more */
 .pxs{display:flex;flex-direction:column;gap:8px}
-.pxs:has(.pxb:not([hidden])){margin-top:12px}
-.q .pxb{display:block;margin:0;padding:10px 14px 2px;border-radius:16px;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--s1) 30%,transparent);font-weight:400;cursor:text;transition:box-shadow .2s}
-.q .pxb[hidden]{display:none}
-.q .pxb:focus-within{box-shadow:inset 0 0 0 2px var(--s1)}
-.pxl{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.3;color:var(--muted)}
-.pxl svg{width:13px;height:13px;flex:none;color:var(--s2)}
-.pxl b{font-weight:600;color:var(--ink)}
-.pxl i{font-style:normal}
-.q .px{display:block;width:100%;height:42px;min-height:42px;margin:0;padding:8px 0;border:0;border-radius:0;background:transparent;font-size:16px;line-height:1.45;resize:none;overflow:hidden}
-.q .px:focus{outline:none;background:transparent}
-.q .px::placeholder{color:#A3ABB6}
+.picks.col{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px;max-width:640px}
+.pr{display:flex;flex-direction:column;align-items:flex-start;border-radius:22px;transition:background .2s,box-shadow .2s}
+.pr .pick{flex:none;max-width:100%}
+.pr.on{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--s1)}
+.pr.on .pick{border-color:transparent;background:transparent;min-height:36px;padding-bottom:0}
+.q .pr .px{display:block;align-self:stretch;width:auto;height:38px;min-height:38px;margin:0 16px 12px;padding:6px 2px;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--s1) 55%,transparent);border-radius:0;background:transparent;font-size:16px;line-height:1.45;resize:none;overflow:hidden;transition:border-color .2s}
+.q .pr .px[hidden]{display:none}
+.q .pr .px:focus{outline:none;background:transparent;border-bottom-color:var(--s2)}
+.q .pr .px::placeholder{color:#8DA3BA}
 .px-in{animation:pxIn .28s var(--ease)}
 @keyframes pxIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 /* table: add while filling */
