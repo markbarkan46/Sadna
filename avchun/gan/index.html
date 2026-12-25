@@ -14,7 +14,7 @@
    diverging warm→cool rating scale. */
 :root{
   --ink:#132842; --ink-2:#2C4763; --muted:#4D6076;
-  --bg:#E5EDF3; --paper:#FFFFFF; --line:#C2D0DC; --line-soft:#E3EAF1;
+  --bg:#E5EDF3; --paper:#FFFFFF; --line:#9FB3C6; --line-soft:#D5DFE8;
   --warm:#E5955D; --warm-tint:#FFEEDE;
   --cta:#00778D; --cta-deep:#005D75;
   --r1:#D36757; --r2:#E5AB66; --r3:#4BAAA5; --r4:#337AB0;
@@ -23,18 +23,18 @@
   --marker:'Playpen Sans Hebrew', 'IBM Plex Sans Hebrew', sans-serif;
   --ui:'IBM Plex Sans Hebrew', 'Arial', sans-serif;
   --rail-h:60px;
-  --shadow:0 0 0 1.5px #D0DCE6, 0 1px 0 rgba(24,46,75,.04), 0 12px 26px -20px rgba(24,46,75,.32);
+  --shadow:0 0 0 1.5px #A9BCCD, 0 2px 6px -2px rgba(24,46,75,.14);
   --ease:cubic-bezier(.34,1.56,.64,1);
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--rail-h) + 14px)}
 body{margin:0;color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden;
-  background:#fff}
+  background:#E8EEF4}
 button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2.5px solid var(--warm);outline-offset:2px;border-radius:8px}
 
 /* ---------- chapter rail ---------- */
-.rail{position:sticky;top:0;z-index:30;height:var(--rail-h);background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;gap:10px;padding:0 10px;border-bottom:1px solid var(--line)}
+.rail{position:sticky;top:0;z-index:30;height:var(--rail-h);background:rgba(255,255,255,.96);box-shadow:0 1px 0 #B9C8D6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;gap:10px;padding:0 10px;border-bottom:1px solid var(--line)}
 .rail-list{flex:1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:6px 0;margin:0;list-style:none}
 .rail-list::-webkit-scrollbar{display:none}
 .rail a{display:flex;flex-direction:column;gap:5px;min-width:60px;padding:6px 9px 5px;color:var(--muted);text-decoration:none;font-family:var(--hand);font-size:14px;white-space:nowrap;border-radius:10px;transition:background .25s,color .25s}
@@ -260,11 +260,11 @@ main{max-width:760px;margin:0 auto;padding:0 14px 40px}
   .grid{grid-template-columns:1fr}
   .rate small{font-size:10.5px}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .ch-num{transform:none;opacity:1}
-  .scribble path{stroke-dashoffset:0!important;opacity:1!important}
-}
+/* no motion at all: everything appears in its final state */
+*,*::before,*::after{animation:none!important;transition:none!important}
+.ch-num{transform:none!important;opacity:1!important}
+.scribble path{stroke-dashoffset:0!important;opacity:1!important}
+.rate button[aria-pressed=true] b svg path{stroke-dashoffset:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -1194,7 +1194,7 @@ function download(blob){
 }
 
 const statusEl = document.getElementById('status');
-function burst(el){
+function burst(el){ return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const r = el.getBoundingClientRect(); const cols = ['#14938D','#238EA9','#4188B6','#E5955D','#4BAAA5','#E5AB66'];
   for (let i=0;i<22;i++){
