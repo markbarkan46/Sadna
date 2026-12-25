@@ -866,7 +866,29 @@ svg{display:block;flex:none}
 .pk-qrs .qr-card{width:min(240px,70vw);margin:0 auto}
 .pk-qrs figcaption{margin-top:6px;font-weight:600}
 @media(min-width:700px){.pk-bar{margin:0 -32px calc(-20px - env(safe-area-inset-bottom));padding-inline:32px}.pkscr .pk{overflow:visible;flex:none}}
-@media(min-width:1024px){.pkscr .pk-h{font-size:38px}.pk-bar{margin:18px 0 24px;border:1px solid var(--hair);border-radius:22px;padding:14px 18px;box-shadow:var(--pop)}.pk-qrs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(min-width:1024px){
+  .shell.pkscr .main>.top{display:flex;margin:-6px 0 4px}
+  .pkscr .main>.top .back{font-size:16px;color:var(--s2);font-weight:600}
+  .pkscr .pk,.pkscr .pk-bar{max-width:920px;width:100%}
+  .pkscr .pk-h{font-size:42px;margin-top:4px}
+  .pkscr .pk-sub{font-size:17.5px;margin-top:8px}
+  .pkscr .pk-l{font-size:19px;margin:34px 2px 12px}
+  .pkscr .pk-fmt{gap:14px}
+  .pkscr .pk-fmt button{flex-direction:row;justify-content:center;gap:12px;min-height:72px;font-size:19px;border-radius:18px}
+  .pkscr .pk-fmt svg{width:28px;height:28px}
+  .pkscr .pk-kits{gap:14px}
+  .pkscr .pk-kits button{padding:18px 22px;padding-inline-end:58px;border-radius:18px}
+  .pkscr .pk-kits b{font-size:20px}
+  .pkscr .pk-kits span{font-size:15px;margin-top:5px}
+  .pkscr .pk-kits .ck{top:50%;margin-top:-14px;inset-inline-end:20px;width:28px;height:28px}
+  .pkscr .pk-kits .ck svg{width:17px;height:17px}
+  .pkscr .pk-pick{min-height:76px;padding:12px 22px;gap:16px}
+  .pkscr .pk-pick b{font-size:18px}
+  .pkscr .pk-pick small{font-size:14.5px}
+  .pkscr .pk-pick .box{width:28px;height:28px}
+  .pkscr .pk-eye{width:48px;height:48px;margin-inline-end:12px}
+  .pkscr .pk-count{font-size:16.5px}
+  .pkscr .pk-bar .btn{height:56px;font-size:17.5px}.pk-bar{margin:18px 0 24px;border:1px solid var(--hair);border-radius:22px;padding:14px 18px;box-shadow:var(--pop)}.pk-qrs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 </style>
 </head>
 <body>
@@ -1948,7 +1970,7 @@ const PKIC={
   tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>'};
 const pk={sel:new Set(),fmt:(()=>{try{const v=localStorage.getItem('pk-fmt');return FMTS.some(x=>x[0]===v)?v:'web'}catch(e){return 'web'}})()};
-const pkUrl=(k,fmt=pk.fmt)=>fmt==='web'?`${location.origin}/forms/${k}/`:`${location.origin}/forms/${fmt==='docx'?'word':'pdf'}/${k}.${fmt}`;
+const pkUrl=(k,fmt=pk.fmt)=>fmt==='web'?`${location.origin}/forms/${k}/index.html`:`${location.origin}/forms/${fmt==='docx'?'word':'pdf'}/${k}.${fmt}`;
 const pkPicked=()=>PACK.filter(p=>pk.sel.has(p[0]));
 const pkText=ks=>'שאלוני הפנייה לאבחון – שפ״ח שדרות\n\n'+ks.map(([k,t])=>`${t}:\n${pkUrl(k)}`).join('\n\n');
 const PKC={};

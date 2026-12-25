@@ -1134,7 +1134,7 @@ const PKIC={
   tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>'};
 const pk={sel:new Set(),fmt:(()=>{try{const v=localStorage.getItem('pk-fmt');return FMTS.some(x=>x[0]===v)?v:'web'}catch(e){return 'web'}})()};
-const pkUrl=(k,fmt=pk.fmt)=>fmt==='web'?`${location.origin}/forms/${k}/`:`${location.origin}/forms/${fmt==='docx'?'word':'pdf'}/${k}.${fmt}`;
+const pkUrl=(k,fmt=pk.fmt)=>fmt==='web'?`${location.origin}/forms/${k}/index.html`:`${location.origin}/forms/${fmt==='docx'?'word':'pdf'}/${k}.${fmt}`;
 const pkPicked=()=>PACK.filter(p=>pk.sel.has(p[0]));
 const pkText=ks=>'שאלוני הפנייה לאבחון – שפ״ח שדרות\n\n'+ks.map(([k,t])=>`${t}:\n${pkUrl(k)}`).join('\n\n');
 const PKC={};
