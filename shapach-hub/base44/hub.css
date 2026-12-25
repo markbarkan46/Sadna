@@ -855,6 +855,24 @@ svg{display:block;flex:none}
 .pk-qrs .qr-card{width:min(240px,70vw);margin:0 auto}
 .pk-qrs figcaption{margin-top:6px;font-weight:600}
 @media(min-width:700px){.pk-bar{margin:0 -32px calc(-20px - env(safe-area-inset-bottom));padding-inline:32px}.pkscr .pk{overflow:visible;flex:none}}
+@media(max-width:1023px){
+  .pk-sub,.pk-kits span{display:none}
+  .pk-h{font-size:24px;margin-top:0}
+  .pk-l{margin:14px 2px 7px;font-size:15px}
+  .pk-fmt button{flex-direction:row;justify-content:center;min-height:48px;padding:6px 4px;gap:6px;font-size:14px}
+  .pk-fmt svg{display:none}
+  .pk-fmt button{white-space:nowrap;font-size:14.5px;min-height:46px}
+  .pk-kits button{display:flex;align-items:center;min-height:46px;padding:8px 14px;padding-inline-end:42px}
+  .pk-kits .ck{top:50%;margin-top:-11.5px}
+  .pk-pick{min-height:52px;padding:6px 10px 6px 4px;gap:10px}
+  .pk-pick>span{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .pk-pick b{min-width:0;font-size:15.5px}
+  .pk-pick small{flex:none;margin:0;font-size:12px}
+  .pk-eye{width:38px;height:40px;margin-inline-end:2px}
+  .pk-bar{padding-top:10px}
+  .pk-bar .btn{height:48px;margin-top:8px}
+  .pk-mini button{width:38px;height:38px}
+}
 .pk-bar.off .btn,.pk-bar.off .pk-mini button{opacity:.45;pointer-events:none}
 @media(min-width:1024px){
   .shell.pkscr .main>.top{display:flex;height:auto;margin:-4px 0 2px}
