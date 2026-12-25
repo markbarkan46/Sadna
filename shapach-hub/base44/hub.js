@@ -1154,7 +1154,7 @@ function packView(){
       <h2 class="pk-l">הטפסים</h2>
       <div class="pk-list">${PACK.map(([k,t,w])=>{const on=pk.sel.has(k);return `<div class="pk-row${on?' on':''}"><button class="pk-pick" role="checkbox" aria-checked="${on}" data-pkr="${k}"><i class="box">${on?PKIC.tick:''}</i><span><b>${t}</b><small>ממלא: ${w}</small></span></button><a class="pk-eye" href="${esc(pkUrl(k,'web'))}" target="_blank" rel="noopener" aria-label="תצוגה מקדימה: ${t}" title="תצוגה מקדימה">${IC.eye}</a></div>`}).join('')}</div>
     </div>
-    <div class="pk-bar"${n?'':' hidden'}><div class="pk-count"><span><b>נבחרו ${n}</b> · ${FMTS.find(x=>x[0]===pk.fmt)[1]}</span><span class="pk-mini"><button data-pkqr aria-label="קודי QR לסריקה" title="קודי QR לסריקה">${IC.qr}</button><button data-pkcopy aria-label="העתקת הקישורים" title="העתקת הקישורים">${IC.copy}</button></span></div>
+    <div class="pk-bar"${n?'':' hidden'}><div class="pk-count"><span><b>נבחרו ${n}</b> · ${FMTS.find(x=>x[0]===pk.fmt)[1]}</span><span class="pk-mini"><button data-pkcopy aria-label="העתקת הקישורים" title="העתקת הקישורים">${IC.copy}</button></span></div>
       <button class="btn wa" data-pksend>${IC.wa}שליחה בוואטסאפ</button></div>
   </div></div>`;
 }
