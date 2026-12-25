@@ -809,3 +809,50 @@ svg{display:block;flex:none}
 .cm-add input:focus{outline:none;border-color:var(--s1)}
 .cm-addb{display:flex;align-items:center;gap:6px;height:50px;padding:0 18px;border-radius:16px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;flex:none}
 .cm-addb svg{width:18px;height:18px}
+
+/* referral pack screen */
+.pk{flex:1;min-height:0;overflow-y:auto;padding:2px 0 18px;overscroll-behavior:contain}
+.pk-h{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(25px,7vw,32px);line-height:1.1}
+.pk-sub{margin:5px 0 0;color:var(--ink-2);font-size:14.5px}
+.pk-l{margin:22px 2px 9px;font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--s2)}
+.pk-fmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pk-fmt button,.pk-kits button{border:1.5px solid #C3CAD4;background:#fff;box-shadow:0 1px 2px rgba(31,42,60,.1);color:var(--ink)}
+.pk-fmt button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:74px;padding:11px 4px;border-radius:16px;font-weight:600;font-size:14.5px;line-height:1.2;text-align:center}
+.pk-fmt svg{width:23px;height:23px;color:var(--ink-2)}
+.pk-fmt button[aria-checked=true],.pk-kits button[aria-pressed=true]{background:var(--s2);border-color:var(--s2);color:#fff;box-shadow:none}
+.pk-fmt button[aria-checked=true] svg{color:#fff}
+.pk-kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pk-kits button{position:relative;padding:12px 14px;padding-inline-end:44px;border-radius:16px;text-align:start}
+.pk-kits b{display:block;font-family:var(--display);font-weight:600;font-size:16.5px;line-height:1.2}
+.pk-kits span{display:block;margin-top:3px;font-size:12.5px;color:var(--ink-2)}
+.pk-kits button[aria-pressed=true] span{color:rgba(255,255,255,.88)}
+.pk-kits .ck{position:absolute;top:12px;inset-inline-end:12px;width:23px;height:23px;border-radius:50%;border:1.5px solid #A9B3C1;display:grid;place-items:center}
+.pk-kits button[aria-pressed=true] .ck{background:#fff;border-color:#fff;color:var(--s2)}
+.pk-kits .ck svg,.pk-pick .box svg{width:14px;height:14px}
+.pk-list{background:#fff;border-radius:var(--r-l);box-shadow:var(--soft);border:1px solid var(--hair);overflow:hidden}
+.pk-row{display:flex;align-items:center;border-top:1px solid var(--hair)}
+.pk-row:first-child{border-top:0}
+.pk-row.on{background:color-mix(in srgb,var(--bg) 40%,#fff)}
+.pk-pick{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 14px;text-align:start}
+.pk-pick .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #A2ADBC;background:#fff;display:grid;place-items:center;color:#fff}
+.pk-pick[aria-checked=true] .box{background:var(--s2);border-color:var(--s2)}
+.pk-pick b{display:block;font-weight:500;font-size:16px;line-height:1.3}
+.pk-pick small{display:block;margin-top:1px;font-size:13px;color:var(--muted)}
+.pk-eye{flex:none;width:44px;height:44px;margin-inline-end:6px;border-radius:12px;display:grid;place-items:center;color:var(--ink-2)}
+.pk-eye svg{width:20px;height:20px}
+.pk-bar{position:sticky;bottom:0;z-index:5;flex:none;margin:0 -18px calc(-20px - env(safe-area-inset-bottom));padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--hair)}
+.pk-bar[hidden]{display:none}
+.pk-count{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.pk-count b{color:var(--ink)}
+.pk-mini{display:flex;gap:6px}
+.pk-mini button{width:42px;height:42px;border-radius:12px;border:1.5px solid #C3CAD4;background:#fff;display:grid;place-items:center;color:var(--ink-2)}
+.pk-mini svg{width:19px;height:19px}
+.pk-bar .btn{margin-top:10px}
+.pk-go{flex:none;width:40px;height:44px;display:grid;place-items:center;color:var(--muted)}
+.pk-go svg{width:20px;height:20px}
+.pk-qrs{display:grid;gap:14px;max-height:60vh;overflow-y:auto}
+.pk-qrs figure{margin:0;text-align:center}
+.pk-qrs .qr-card{width:min(240px,70vw);margin:0 auto}
+.pk-qrs figcaption{margin-top:6px;font-weight:600}
+@media(min-width:700px){.pk-bar{margin:0 -32px calc(-20px - env(safe-area-inset-bottom));padding-inline:32px}.pkscr .pk{overflow:visible;flex:none}}
+@media(min-width:1024px){.pkscr .pk-h{font-size:38px}.pk-bar{margin:18px 0 24px;border:1px solid var(--hair);border-radius:22px;padding:14px 18px;box-shadow:var(--pop)}.pk-qrs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}

@@ -176,7 +176,7 @@ const SEED={
     {t:'טופס סיכום הדרכה',u:'https://docs.google.com/document/d/1rJmv3xO0a2LIjEZ-_V01-lvdtai7_jpW/edit?usp=drivesdk&ouid=103634539892016356506&rtpof=true&sd=true'}
   ],
   diag:[
-    {t:'טפסי הפניה לאבחון',u:'https://drive.google.com/drive/folders/1XbW8yOwM2SRNIPCO6-PLV1rEojVDTFOP?usp=share_link'},
+    {t:'טפסי הפניה לאבחון',u:'pack:referral'},
     {t:'מעקב אבחונים',u:'https://docs.google.com/spreadsheets/d/1IxVLIiNvwD1drGHLGiuL83AU6DCD1v3E8PETfAL4BI4/edit?gid=0#gid=0'},
     {d:'וודקוק'},
     {t:'כלי לחישוב ציונים',u:'https://apps4.education.gov.il/johnson'},
@@ -322,7 +322,8 @@ const real=id=>FORMS[id].filter(f=>f.d==null);
 const count=n=>n===0?'עדיין ריק':n===1?'פריט אחד':`${n} פריטים`;
 const profP=p=>(PROFS.find(x=>x[0]===p)||[0,'sky'])[1];
 function locate(id){if(SHARED&&id===SHARED.id)return{cat:CATS[0].id,i:-1,f:SHARED};for(const c of CATS){const i=FORMS[c.id].findIndex(f=>f.id===id);if(i>-1)return{cat:c.id,i,f:FORMS[c.id][i]}}return null}
-const kindOf=f=>f.d!=null?'div':f.qs?'form':'link';
+const isPack=f=>/^pack:/.test(f.u||'');
+const kindOf=f=>f.d!=null?'div':f.qs?'form':isPack(f)?'pack':'link';
 const base=()=>{const h=location.hostname;return /^preview|^localhost|^127\.|sandbox|base44\.com$/.test(h)?'https://shapach.base44.app/':location.origin+location.pathname};
 const shareUrl=f=>f.qs?(f.short||`${base()}#f=${f.rid||f.id}`):f.u;
 const waHref=f=>'https://wa.me/?text='+encodeURIComponent(`${f.t}\n${shareUrl(f)}`);
@@ -333,7 +334,7 @@ function hostLabel(u){
     if(h==='forms.gle')return 'Google Forms';if(h==='drive.google.com')return 'Google Drive';
     if(h.includes('forms.cloud.microsoft'))return 'Microsoft Forms';return h}catch(e){return 'קישור'}
 }
-const sub=f=>f.qs?`טופס דיגיטלי · ${qCount(f)} שאלות`:`קישור · ${hostLabel(f.u)}`;
+const sub=f=>f.qs?`טופס דיגיטלי · ${qCount(f)} שאלות`:isPack(f)?`${PACK.length} טפסים · דיגיטלי, וורד או PDF`:`קישור · ${hostLabel(f.u)}`;
 const fmtDate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?`${m[3]}.${m[2]}.${m[1]}`:(v||'')};
 
 let toastT;
@@ -351,7 +352,7 @@ function item(f,cid,showCat,i=0){
   if(st.reorder&&!showCat)return `<div class="item" style="${vars(c.p)}"><span class="txt"><h3>${esc(f.t)}</h3><small>${esc(sub(f))}</small></span>${GRIP}</div>`;
   return `<div class="item" style="${vars(c.p)};--i:${i}">
     <button class="txt" data-open="${f.id}"><h3>${esc(f.t)}</h3><small>${showCat?esc(c.name)+' · ':''}${esc(sub(f))}</small></button>
-    ${k==='form'?`<button class="qr-row" data-qr="${f.id}" aria-label="קוד QR לסריקה: ${esc(f.t)}" title="קוד QR לסריקה">${IC.qr}</button>`:''}<a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ">${IC.wa}</a>
+    ${k==='pack'?`<span class="pk-go" aria-hidden="true">${PKIC.chev}</span>`:`${k==='form'?`<button class="qr-row" data-qr="${f.id}" aria-label="קוד QR לסריקה: ${esc(f.t)}" title="קוד QR לסריקה">${IC.qr}</button>`:''}<a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ">${IC.wa}</a>`}
     <button class="kebab" data-menu="${f.id}" aria-label="אפשרויות" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button>
   </div>`;
 }
@@ -879,6 +880,7 @@ function openMenu(btn,id){
   const A=(act,label,ic,cls='',dis=false)=>`<button role="menuitem" data-act="${act}" class="${cls}" ${dis?'disabled':''}>${IC[ic]}${label}</button>`;
   const mv='<div class="sep"></div>'+A('sort','סידור בגרירה','grip','',n<2);
   const html=k==='form'?A('fill','מילוי כאן','pen')+A('blank','טופס ריק להדפסה','print')+A('copy','העתקת קישור','copy')+A('qr','קוד QR לסריקה','qr')+mv+'<div class="sep"></div>'+A('edit','עריכת הטופס','edit')+A('del','מחיקה','trash','danger')
+    :k==='pack'?A('open','פתיחה','open')+mv+'<div class="sep"></div>'+A('del','מחיקה','trash','danger')
     :k==='link'?A('open','פתיחה','open')+A('copy','העתקת קישור','copy')+A('qr','קוד QR לסריקה','qr')+mv+'<div class="sep"></div>'+A('edit','עריכה','edit')+A('del','מחיקה','trash','danger')
     :A('edit','שינוי שם','edit')+mv+'<div class="sep"></div>'+A('del','מחיקת הכותרת','trash','danger');
   popMenu(btn,html,a=>act(a,id));
@@ -887,7 +889,7 @@ async function act(a,id){
   const L=locate(id);if(!L)return;const f=L.f;
   if(a==='sort'){st.reorder=true;render()}
   else if(a==='fill')go('fill',{id});
-  else if(a==='open')openUrl(f.u);
+  else if(a==='open'){if(isPack(f))go('pack',{id});else openUrl(f.u)}
   else if(a==='copy'){try{await navigator.clipboard.writeText(shareUrl(f));toast('הקישור הועתק')}catch(e){toast('לא הצלחנו להעתיק')}}
   else if(a==='qr')qrSheet(f);
   else if(a==='blank'){toast('מכינים מסמך…');try{sendSheet(await makePdf(f,null,{blank:true}),f,true)}catch(e){console.error(e);toast('לא הצלחנו להכין את המסמך')}}
@@ -1119,11 +1121,81 @@ async function makePdf(f,ans,{blank=false}={}){
 }
 
 /* =====================================================================
+   referral pack: tick forms, pick one format for all of them, send together
+   ===================================================================== */
+const PACK=[['school','שאלון ביה״ס','צוות ביה״ס','ביה״ס'],['gan','שאלון גננת','צוות הגן','גננת'],['parents','שאלון הורים','הורה','הורים'],
+  ['int-school','מעקב התערבויות ביה״ס','צוות ביה״ס','התערבויות'],['int-gan','מעקב התערבויות גן','צוות הגן','התערבויות']];
+const KITS=[['הפנייה מביה״ס',['school','parents','int-school']],['הפנייה מהגן',['gan','parents','int-gan']]];
+const FMTS=[['web','דיגיטלי'],['docx','וורד'],['pdf','PDF להדפסה']];
+const PKIC={
+  web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg>',
+  docx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 12l1.5 5 2-4 2 4 1.5-5"/></svg>',
+  pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>'};
+const pk={sel:new Set(),fmt:(()=>{try{const v=localStorage.getItem('pk-fmt');return FMTS.some(x=>x[0]===v)?v:'web'}catch(e){return 'web'}})()};
+const pkUrl=(k,fmt=pk.fmt)=>fmt==='web'?`${location.origin}/forms/${k}/`:`${location.origin}/forms/${fmt==='docx'?'word':'pdf'}/${k}.${fmt}`;
+const pkPicked=()=>PACK.filter(p=>pk.sel.has(p[0]));
+const pkText=ks=>'שאלוני הפנייה לאבחון – שפ״ח שדרות\n\n'+ks.map(([k,t])=>`${t}:\n${pkUrl(k)}`).join('\n\n');
+const PKC={};
+const pkBlob=(k,fmt=pk.fmt)=>PKC[fmt+k]||(PKC[fmt+k]=fetch(pkUrl(k,fmt)).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.blob()}).catch(e=>{delete PKC[fmt+k];throw e}));
+const pkFile=async([k,t])=>new File([await pkBlob(k)],`${t}.${pk.fmt}`,{type:pk.fmt==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+function packView(){
+  const L=locate(st.id);if(!L)return home();const f=L.f,c=catOf(L.cat),n=pk.sel.size;
+  const kitOn=ks=>ks.length===n&&ks.every(k=>pk.sel.has(k));
+  return `<div class="screen fit shell pkscr">${side(c.id)}<div class="main" style="${vars(c.p)}">
+    <header class="top"><button class="back" data-cat="${c.id}">${IC.back}${c.name}</button></header>
+    <div class="pk" id="pk">
+      <h1 class="pk-h">${esc(f.t)}</h1><p class="pk-sub">מסמנים טפסים, בוחרים פורמט ושולחים יחד</p>
+      <h2 class="pk-l" id="pkfl">פורמט לכל הטפסים</h2>
+      <div class="pk-fmt" role="radiogroup" aria-labelledby="pkfl">${FMTS.map(([k,l])=>`<button role="radio" aria-checked="${pk.fmt===k}" data-pkf="${k}">${PKIC[k]}<span>${l}</span></button>`).join('')}</div>
+      <h2 class="pk-l">ערכות מוכנות</h2>
+      <div class="pk-kits">${KITS.map(([nm,ks],i)=>{const on=kitOn(ks);return `<button aria-pressed="${on}" data-pkk="${i}"><i class="ck">${on?PKIC.tick:''}</i><b>${nm}</b><span>${ks.map(k=>PACK.find(p=>p[0]===k)[3]).join(' · ')}</span></button>`}).join('')}</div>
+      <h2 class="pk-l">הטפסים</h2>
+      <div class="pk-list">${PACK.map(([k,t,w])=>{const on=pk.sel.has(k);return `<div class="pk-row${on?' on':''}"><button class="pk-pick" role="checkbox" aria-checked="${on}" data-pkr="${k}"><i class="box">${on?PKIC.tick:''}</i><span><b>${t}</b><small>ממלא: ${w}</small></span></button><a class="pk-eye" href="${esc(pkUrl(k,'web'))}" target="_blank" rel="noopener" aria-label="תצוגה מקדימה: ${t}" title="תצוגה מקדימה">${IC.eye}</a></div>`}).join('')}</div>
+    </div>
+    <div class="pk-bar"${n?'':' hidden'}><div class="pk-count"><span><b>נבחרו ${n}</b> · ${FMTS.find(x=>x[0]===pk.fmt)[1]}</span><span class="pk-mini"><button data-pkqr aria-label="קודי QR לסריקה" title="קודי QR לסריקה">${IC.qr}</button><button data-pkcopy aria-label="העתקת הקישורים" title="העתקת הקישורים">${IC.copy}</button></span></div>
+      <button class="btn wa" data-pksend>${IC.wa}שליחה בוואטסאפ</button></div>
+  </div></div>`;
+}
+/* fetch the files ahead of the tap, so sharing on a phone starts at once */
+function bindPack(){if(pk.fmt!=='web')pkPicked().forEach(p=>pkBlob(p[0]).catch(()=>{}))}
+function packClick(d){
+  if(d.pkf){pk.fmt=d.pkf;try{localStorage.setItem('pk-fmt',pk.fmt)}catch(e){}}
+  else if(d.pkk){const ks=KITS[+d.pkk][1],on=ks.length===pk.sel.size&&ks.every(k=>pk.sel.has(k));pk.sel=new Set(on?[]:ks)}
+  else if(d.pkr){pk.sel.has(d.pkr)?pk.sel.delete(d.pkr):pk.sel.add(d.pkr)}
+  else if('pksend' in d)return pkSend();
+  else if('pkqr' in d)return pkQr();
+  else if('pkcopy' in d){navigator.clipboard.writeText(pkText(pkPicked())).then(()=>toast('הקישורים הועתקו'),()=>toast('לא הצלחנו להעתיק'));return}
+  const P=document.getElementById('pk'),y=P?P.scrollTop:0,wy=window.scrollY;render();const P2=document.getElementById('pk');if(P2)P2.scrollTop=y;window.scrollTo(0,wy);
+}
+async function pkSend(){
+  const ks=pkPicked();if(!ks.length)return;
+  if(pk.fmt==='web'){openUrl('https://wa.me/?text='+encodeURIComponent(pkText(ks)));return}
+  let files;try{files=await Promise.all(ks.map(pkFile))}catch(e){console.error(e);toast('לא הצלחנו להכין את הקבצים');return}
+  if(MOBILE&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});return}catch(e){if(e&&e.name==='AbortError')return}}
+  /* computers, and phones that cannot share files: save them and open WhatsApp with the steps */
+  files.forEach((x,i)=>setTimeout(()=>download(x,x.name),i*450));
+  openUrl('https://wa.me/');
+  const c=catOf(locate(st.id)?.cat||st.cat);
+  const sh=sheet(`<div class="sh-head"><h2>שליחת ${files.length} קבצים</h2><button class="x-btn" aria-label="סגירה">${IC.x}</button></div>
+    <ol class="steps"><li>הקבצים ירדו ${MOBILE?'לטלפון':'למחשב'}: ${files.map(x=>`<b>${esc(x.name)}</b>`).join(', ')}</li><li>בוואטסאפ שנפתח בוחרים את איש הקשר</li><li>${MOBILE?'מצרפים את הקבצים בכפתור המהדק (קובץ / מסמך)':'גוררים את הקבצים לשיחה, או מצרפים אותם בכפתור המהדק'}</li></ol>
+    <button class="btn wa big" id="pkwa">${IC.wa}לפתוח שוב את וואטסאפ</button>`,vars(c?c.p:'lilac'),'mid');
+  sh.querySelector('.x-btn').onclick=closeSheet;sh.querySelector('#pkwa').onclick=()=>openUrl('https://wa.me/');
+}
+function pkQr(){
+  const ks=pkPicked();if(!ks.length)return;const c=catOf(locate(st.id)?.cat||st.cat);
+  const sh=sheet(`<div class="sh-head"><h2>קודים לסריקה</h2><button class="x-btn" aria-label="סגירה">${IC.x}</button></div><p class="sub">כל קוד פותח טופס אחד בטלפון של מי שסורק</p>
+    <div class="pk-qrs">${ks.map(([k,t])=>`<figure><div class="qr-card">${qrSVG(pkUrl(k))}</div><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div>`,vars(c?c.p:'lilac'),'mid qr-sh pk-qsh');
+  sh.querySelector('.x-btn').onclick=closeSheet;
+}
+
+/* =====================================================================
    render & events
    ===================================================================== */
 function render(){
   const v=st.view;closeMenu();
-  app.innerHTML=`<div class="view">${v==='home'?home():v==='cat'?catView():v==='people'?peopleView():v==='fill'?fillView():builderView()}</div>`;
+  app.innerHTML=`<div class="view">${v==='home'?home():v==='cat'?catView():v==='people'?peopleView():v==='fill'?fillView():v==='pack'?packView():builderView()}</div>`;
   if(v==='home'){
     const R=document.getElementById('res'),q=document.getElementById('q'),G=document.getElementById('grid'),X=document.getElementById('qclear');
     const upd=()=>{const has=!!st.q.trim();G.hidden=has;R.hidden=!has;X.hidden=!has;if(has)R.innerHTML=results()};
@@ -1132,6 +1204,7 @@ function render(){
   const sq=document.getElementById('sq');if(sq)sq.oninput=()=>{st.q=sq.value;go('home');const q=document.getElementById('q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}};
   if(v==='fill'&&document.getElementById('fill'))bindFill();
   if(v==='builder')bindBuilder();
+  if(v==='pack')bindPack();
   if(v==='cat'&&st.reorder){const L=document.getElementById('catlist');sortable(L,'.item,.group',L.scrollHeight>L.clientHeight+4?L:window,(f,t)=>{const y=L.scrollTop;moveIn(FORMS[st.cat],f,t);save();render();const L2=document.getElementById('catlist');L2.scrollTop=y;L2.children[t]?.classList.add('moved')})}
   document.querySelector('.list')?.addEventListener('scroll',closeMenu,{passive:true});
 }
@@ -1146,7 +1219,8 @@ document.addEventListener('click',e=>{
   else if(d.go)go(d.go);
   else if(d.cat)go('cat',{cat:d.cat});
   else if(d.add)addSheet(d.add);
-  else if(d.open){const L=locate(d.open);if(!L)return;if(L.f.qs)go('fill',{id:d.open});else openUrl(L.f.u)}
+  else if(d.open){const L=locate(d.open);if(!L)return;if(L.f.qs)go('fill',{id:d.open});else if(isPack(L.f))go('pack',{id:d.open});else openUrl(L.f.u)}
+  else if(d.pkf||d.pkk||d.pkr||'pksend' in d||'pkqr' in d||'pkcopy' in d)packClick(d);
   else if(d.filter!==undefined){st.filter=d.filter||null;render()}
   else if(d.vcf)saveContact(PEOPLE[+d.vcf]);
   else if('addperson' in d)peopleAddMenu(t);
