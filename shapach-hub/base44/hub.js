@@ -1147,15 +1147,15 @@ function packView(){
     <header class="top"><button class="back" data-cat="${c.id}">${IC.back}${c.name}</button></header>
     <div class="pk" id="pk">
       <h1 class="pk-h">${esc(f.t)}</h1><p class="pk-sub">מסמנים טפסים, בוחרים פורמט ושולחים יחד</p>
-      <h2 class="pk-l" id="pkfl">פורמט לכל הטפסים</h2>
-      <div class="pk-fmt" role="radiogroup" aria-labelledby="pkfl">${FMTS.map(([k,l])=>`<button role="radio" aria-checked="${pk.fmt===k}" data-pkf="${k}">${PKIC[k]}<span>${l}</span></button>`).join('')}</div>
-      <h2 class="pk-l">ערכות מוכנות</h2>
-      <div class="pk-kits">${KITS.map(([nm,ks],i)=>{const on=kitOn(ks);return `<button aria-pressed="${on}" data-pkk="${i}"><i class="ck">${on?PKIC.tick:''}</i><b>${nm}</b><span>${ks.map(k=>PACK.find(p=>p[0]===k)[3]).join(' · ')}</span></button>`}).join('')}</div>
+      <div class="pk-top"><div><h2 class="pk-l" id="pkfl">פורמט לכל הטפסים</h2>
+      <div class="pk-fmt" role="radiogroup" aria-labelledby="pkfl">${FMTS.map(([k,l])=>`<button role="radio" aria-checked="${pk.fmt===k}" data-pkf="${k}">${PKIC[k]}<span>${l}</span></button>`).join('')}</div></div>
+      <div><h2 class="pk-l">ערכות מוכנות</h2>
+      <div class="pk-kits">${KITS.map(([nm,ks],i)=>{const on=kitOn(ks);return `<button aria-pressed="${on}" data-pkk="${i}"><i class="ck">${on?PKIC.tick:''}</i><b>${nm}</b><span>${ks.map(k=>PACK.find(p=>p[0]===k)[3]).join(' · ')}</span></button>`}).join('')}</div></div></div>
       <h2 class="pk-l">הטפסים</h2>
       <div class="pk-list">${PACK.map(([k,t,w])=>{const on=pk.sel.has(k);return `<div class="pk-row${on?' on':''}"><button class="pk-pick" role="checkbox" aria-checked="${on}" data-pkr="${k}"><i class="box">${on?PKIC.tick:''}</i><span><b>${t}</b><small>ממלא: ${w}</small></span></button><a class="pk-eye" href="${esc(pkUrl(k,'web'))}" target="_blank" rel="noopener" aria-label="תצוגה מקדימה: ${t}" title="תצוגה מקדימה">${IC.eye}</a></div>`}).join('')}</div>
     </div>
-    <div class="pk-bar"${n?'':' hidden'}><div class="pk-count"><span><b>נבחרו ${n}</b> · ${FMTS.find(x=>x[0]===pk.fmt)[1]}</span><span class="pk-mini"><button data-pkcopy aria-label="העתקת הקישורים" title="העתקת הקישורים">${IC.copy}</button></span></div>
-      <button class="btn wa" data-pksend>${IC.wa}שליחה בוואטסאפ</button></div>
+    <div class="pk-bar${n?'':' off'}"><div class="pk-count"><span>${n?`<b>נבחרו ${n}</b> · ${FMTS.find(x=>x[0]===pk.fmt)[1]}`:'מסמנים טפסים כדי לשלוח'}</span><span class="pk-mini"><button data-pkcopy ${n?'':'disabled'} aria-label="העתקת הקישורים" title="העתקת הקישורים">${IC.copy}</button></span></div>
+      <button class="btn wa" data-pksend ${n?'':'disabled'}>${IC.wa}שליחה בוואטסאפ</button></div>
   </div></div>`;
 }
 /* fetch the files ahead of the tap, so sharing on a phone starts at once */
