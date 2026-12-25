@@ -17,6 +17,7 @@ if (!file) { console.log('usage: node check.js form.html outdir'); process.exit(
         (ch.fields || []).forEach(f => S[f.k] = f.type === 'date' ? '2026-01-15' : f.chips ? f.chips[0] : 'טקסט לדוגמה');
         (ch.items || []).filter(i => !i.other).forEach((i, n) => { S[i.k + '_r'] = String(SCALE[n % SCALE.length].v); S[i.k + '_d'] = 'דוגמה מהכיתה'; });
         (ch.choices || []).forEach(c => S[c.k] = c.opts[0]);
+        (ch.tables || []).forEach(t => S[t.k] = [t.cols.map(() => 'דוגמה'), t.cols.map(() => 'עוד שורה לדוגמה')]);
         (ch.sheets || []).forEach(s => S[s.k] = 'תשובה לדוגמה, כמה משפטים שמתארים את המצב בפועל. '.repeat(3));
       });
       localStorage.setItem(FORM.key, JSON.stringify(S));

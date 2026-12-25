@@ -7,29 +7,29 @@
 <title>__TITLE__</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Playpen+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Hebrew:wght@400;500;600;700;800&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Palette: analogous cool family (oklch L.60 C.10, hue 190→250) for chapters,
    one split‑complementary warm accent (hue 55) used sparingly,
    diverging warm→cool rating scale. */
 :root{
-  --ink:#182E4B; --ink-2:#334F6D; --muted:#627486;
-  --bg:#E5EDF3; --paper:#FFFFFF; --line:#DBE4EB; --line-soft:#EBF1F6;
+  --ink:#132842; --ink-2:#2C4763; --muted:#4D6076;
+  --bg:#E5EDF3; --paper:#FFFFFF; --line:#C2D0DC; --line-soft:#E3EAF1;
   --warm:#E5955D; --warm-tint:#FFEEDE;
   --cta:#00778D; --cta-deep:#005D75;
   --r1:#D36757; --r2:#E5AB66; --r3:#4BAAA5; --r4:#337AB0;
   --c:#238EA9; --tint:#DFF5FC;
   --hand:'Playpen Sans Hebrew', 'IBM Plex Sans Hebrew', sans-serif;
-  --marker:'Amatic SC', 'Playpen Sans Hebrew', sans-serif;
+  --marker:'Playpen Sans Hebrew', 'IBM Plex Sans Hebrew', sans-serif;
   --ui:'IBM Plex Sans Hebrew', 'Arial', sans-serif;
   --rail-h:60px;
-  --shadow:0 0 0 1px rgba(24,46,75,.07), 0 1px 0 rgba(24,46,75,.05), 0 12px 28px -18px rgba(24,46,75,.36);
+  --shadow:0 0 0 1.5px #D0DCE6, 0 1px 0 rgba(24,46,75,.04), 0 12px 26px -20px rgba(24,46,75,.32);
   --ease:cubic-bezier(.34,1.56,.64,1);
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--rail-h) + 14px)}
 body{margin:0;color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:hidden;
-  background-color:var(--bg);background-image:radial-gradient(rgba(51,79,109,.15) 1px, transparent 1.2px);background-size:22px 22px}
+  background:#fff}
 button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2.5px solid var(--warm);outline-offset:2px;border-radius:8px}
 
@@ -51,7 +51,7 @@ button,input,textarea{font:inherit;color:inherit;-webkit-tap-highlight-color:tra
 .hero-in{max-width:760px;margin:0 auto;position:relative}
 .org{font-size:14px;color:var(--muted);margin:0 0 4px;display:flex;align-items:center;gap:8px}
 .org svg{width:22px;height:22px;flex:none}
-.hero h1{font-family:var(--marker);font-weight:700;font-size:clamp(96px,28vw,190px);line-height:.85;margin:0;padding-bottom:.17em;color:var(--ink);position:relative;display:inline-block}
+.hero h1{font-family:var(--marker);font-weight:800;font-size:clamp(44px,12.5vw,80px);line-height:1.08;letter-spacing:-.01em;margin:0;padding-bottom:.17em;color:var(--ink);position:relative;display:inline-block}
 .hero h1 .scribble{position:absolute;right:0;bottom:.03em;width:100%;height:.13em;overflow:visible}
 .hero .q{display:block;font-family:var(--hand);font-size:clamp(20px,5.6vw,30px);font-weight:500;color:var(--ink-2);margin:2px 0 0;line-height:1.25}
 .hero p.lead{font-size:17px;max-width:31em;margin:14px 0 0;color:var(--ink-2)}
@@ -73,14 +73,14 @@ main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 .chapter.seen .ch-num{transform:none;opacity:1}
 @keyframes morph{50%{border-radius:42% 58% 45% 55% / 58% 42% 58% 42%}100%{border-radius:52% 48% 38% 62% / 45% 55% 48% 52%}}
 .ch-title{position:relative;display:inline-block;justify-self:start}
-.ch-head h2{font-family:var(--marker);font-weight:700;font-size:54px;line-height:.95;margin:0;padding-bottom:9px;color:var(--ink)}
+.ch-head h2{font-family:var(--marker);font-weight:700;font-size:clamp(25px,7vw,32px);line-height:1.2;margin:0;padding-bottom:9px;color:var(--ink)}
 .ch-title .scribble{position:absolute;right:0;bottom:-1px;width:100%;height:11px;overflow:visible}
 .ch-title .scribble path{stroke-width:5;stroke:color-mix(in srgb, var(--warm) 80%, transparent)}
 .ch-head p{grid-column:1/-1;margin:2px 0 0;color:var(--muted);font-size:15px}
 
 /* ---------- short fields ---------- */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.f{position:relative;padding:11px 14px 9px;background:var(--paper);border-radius:14px;box-shadow:var(--shadow);border:1.5px solid #D2DEE7;display:flex;flex-direction:column;gap:2px;min-width:0;transition:border-color .2s}
+.f{position:relative;padding:11px 14px 9px;background:var(--paper);border-radius:14px;box-shadow:var(--shadow);border:1.5px solid #BFCEDB;display:flex;flex-direction:column;gap:2px;min-width:0;transition:border-color .2s}
 .f.wide{grid-column:1/-1}
 .f label,.f .lbl{font-size:13px;font-weight:600;color:var(--muted);transition:color .2s}
 .f input{border:0;background:transparent;padding:3px 0;font-family:var(--hand);font-size:17px;width:100%;min-width:0;outline:none;color:var(--ink)}
@@ -88,7 +88,7 @@ main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 .sheet,.domain{transition:box-shadow .25s}
 .sheet:focus-within,.domain:focus-within{box-shadow:0 0 0 2px color-mix(in srgb, var(--c) 45%, transparent), 0 12px 28px -18px rgba(24,46,75,.36)}
 .f:focus-within label{color:var(--c)}
-.f input::placeholder{color:#AAB6C2}
+.f input::placeholder{color:#8797A8}
 .f input[type=date]{min-height:32px;font-family:var(--ui);font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding-top:4px}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-family:var(--hand);font-size:15px;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);transition:transform .15s,background .2s,border-color .2s,color .2s}
@@ -106,10 +106,10 @@ main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 .write{display:block;width:100%;border:0;resize:none;outline:none;border-radius:6px;background:
   repeating-linear-gradient(to bottom, transparent 0, transparent 35px, #C6DAE6 35px, #C6DAE6 36px) local;
   font-family:var(--hand);font-size:18px;line-height:36px;padding:0 10px;min-height:180px;color:#1C3A5E;overflow:hidden;transition:background-color .6s;
-  background-color:#F5F9FC;box-shadow:inset 0 0 0 1.5px #D2DEE7;border-radius:12px}
+  background-color:#F5F9FC;box-shadow:inset 0 0 0 1.5px #BFCEDB;border-radius:12px}
 .write:focus{box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, transparent);background-color:#fff}
 .write.short{min-height:108px}
-.write::placeholder{color:#A7B5C2}
+.write::placeholder{color:#8797A8}
 .write.flash{background-color:var(--tint);transition:none}
 .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:10px;border-top:1.5px dashed var(--line-soft)}
 .starter{border:0;background:var(--tint);border-radius:10px;padding:6px 11px;font-family:var(--hand);font-size:13.5px;cursor:pointer;color:var(--ink-2);min-height:34px;transition:transform .15s}
@@ -155,9 +155,37 @@ main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 .choice-row{background:var(--paper);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
 .choice-row .lbl{font-family:var(--hand);font-weight:600;font-size:18px;display:block;margin-bottom:6px}
 
+/* ---------- tables (rows the filler can extend) ---------- */
+.tcard{background:var(--paper);border-radius:18px;padding:18px 16px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.tscroll{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;border-radius:12px;box-shadow:inset 0 0 0 1.5px #BFCEDB;margin-top:4px}
+.ttab{width:100%;border-collapse:separate;border-spacing:0}
+.ttab th{background:var(--tint);color:var(--ink);font-family:var(--hand);font-weight:600;font-size:14.5px;line-height:1.3;padding:9px 10px;text-align:start;vertical-align:bottom;border-bottom:1.5px solid color-mix(in srgb, var(--c) 45%, white)}
+.ttab th+th,.ttab td+td{border-inline-start:1px solid #D3DEE8}
+.ttab td{border-top:1px solid #D3DEE8;padding:0;vertical-align:top;background:#F8FBFD}
+.ttab tr:first-child td{border-top:0}
+.ttab td.rn{background:#fff;font-family:var(--hand);font-weight:600;font-size:15px;color:var(--c);padding:10px 12px;white-space:nowrap;width:1%}
+.tcell{display:block;width:100%;min-width:0;border:0;background:transparent;resize:none;overflow:hidden;font-family:var(--hand);font-size:16px;line-height:1.5;padding:9px 10px;height:44px;min-height:44px;color:#1C3A5E;outline:none;border-radius:0}
+.tcell:focus{background:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--c) 55%, transparent)}
+.tcell::placeholder{color:#8797A8}
+.t-new td{animation:rise .35s ease-out}
+.add-row{margin-top:10px;min-height:42px}
+/* list tables (no row names) on a phone: one card per row, labelled boxes, an add button */
+@media(max-width:699px){
+  .tscroll.list{overflow:visible;box-shadow:none;border-radius:0;margin-top:8px}
+  .ttab.list,.ttab.list tbody{display:block}
+  .ttab.list thead{display:none}
+  .ttab.list tr{display:block;background:#F8FBFD;border:1.5px solid #BFCEDB;border-radius:14px;padding:4px 12px 12px;margin-bottom:10px}
+  .ttab.list tr::before{content:attr(data-n);display:block;padding:6px 0 2px;font-family:var(--hand);font-weight:600;font-size:16px;color:var(--c)}
+  .ttab.list td{display:block;border:0!important;background:transparent;min-width:0!important}
+  .ttab.list td::before{content:attr(data-l);display:block;margin:8px 2px 4px;font-size:13px;font-weight:600;color:var(--muted)}
+  .ttab.list .tcell{background:#fff;border-radius:10px;box-shadow:inset 0 0 0 1.5px #BFCEDB}
+  .ttab.list .tcell:focus{box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--c) 60%, transparent)}
+  .tcard .add-row{width:100%}
+}
+
 /* ---------- send ---------- */
 .send{margin-top:40px;padding:0 4px;position:relative;text-align:center}
-.send h2{font-family:var(--marker);font-size:62px;line-height:.9;margin:0 0 6px;font-weight:700}
+.send h2{font-family:var(--marker);font-size:clamp(30px,8vw,40px);line-height:1.15;margin:0 0 6px;font-weight:700}
 .send p{margin:0 0 16px;color:var(--ink-2);font-size:15px}
 .check{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}
 .check li{display:flex;gap:10px;align-items:center;font-family:var(--hand);font-size:15px}
@@ -168,7 +196,7 @@ main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 .wa-field label{font-size:13px;color:var(--muted);font-weight:600}
 .wa-field input{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:17px;direction:ltr;text-align:right;outline:none;transition:border-color .2s}
 .wa-field input:focus{border-color:var(--cta)}
-.wa-field input::placeholder{color:#AAB6C2}
+.wa-field input::placeholder{color:#8797A8}
 .btn-send{position:relative;overflow:hidden;width:100%;border:0;border-radius:999px;background:var(--cta);color:#fff;font-family:var(--hand);font-weight:600;font-size:20px;padding:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:62px;box-shadow:0 12px 24px -14px var(--cta-deep);transition:transform .15s,background .2s}
 .btn-send:hover{background:var(--cta-deep)}
 .btn-send:active{transform:scale(.97)}
@@ -220,8 +248,8 @@ main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 @media (min-width:720px){
   .grid{grid-template-columns:repeat(3,1fr);gap:10px}
   .f.span2{grid-column:span 2}
-  .ch-num{width:88px;height:88px;font-size:46px}
-  .ch-head h2{font-size:72px}
+  .ch-num{width:76px;height:76px;font-size:40px}
+  .ch-head h2{font-size:38px}
   .sheet{padding:20px 20px 14px}
   .d-top{padding:16px 20px 12px}
   .d-detail{padding:0 20px 14px}
@@ -778,6 +806,41 @@ function writingBlock({k, title, hint, ph, starters, cls='', target=60}){
 const form = document.getElementById('form');
 const railEl = document.getElementById('rail');
 
+/* a table the filler writes in; S[t.k] is an array of rows (arrays of cell text) */
+const tCols = t => t.cols.map(c => typeof c === 'string' ? {l:c} : c);
+function tRows(t){
+  const n = t.rowNames ? t.rowNames.length : (t.rows || 1);
+  const v = Array.isArray(S[t.k]) ? S[t.k] : [];
+  return Array.from({length:Math.max(n, v.length)}, (_, i) => tCols(t).map((_, j) => (v[i] && v[i][j]) || ''));
+}
+const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
+function tableBlock(t){
+  const cols = tCols(t), named = !!t.rowNames;
+  const card = h('div',{class:'tcard', role:'group', 'aria-labelledby':'tq-'+t.k},
+    h('span',{class:'sheet-q', id:'tq-'+t.k}, t.q), t.hint ? h('p',{class:'sheet-hint'}, t.hint) : null);
+  const body = h('tbody',{});
+  const store = () => set(t.k, [...body.rows].map(r => [...r.querySelectorAll('.tcell')].map(x => x.value)));
+  const row = (vals, i, fresh) => {
+    const tr = h('tr',{class:fresh?'t-new':null, 'data-n':named ? null : (t.item||'שורה')+' '+(i+1)});
+    if (named) tr.append(h('td',{class:'rn'}, t.rowNames[i] || ''));
+    cols.forEach((c, j) => tr.append(h('td',{'data-l':c.l, style:{minWidth:(c.w||130)+'px'}},
+      h('textarea',{class:'tcell', rows:'1', 'aria-label':(named ? t.rowNames[i]+', ' : 'שורה '+(i+1)+', ')+c.l, placeholder:c.ph||'',
+        oninput:e => { grow(e.target); store(); }}, vals[j] || ''))));
+    body.append(tr);
+    tr.querySelectorAll('.tcell').forEach(x => requestAnimationFrame(() => x.value && grow(x)));
+    return tr;
+  };
+  tRows(t).forEach((r, i) => row(r, i));
+  const head = h('tr',{}, named ? h('th',{}, t.rowHead || '') : null, cols.map(c => h('th',{scope:'col'}, c.l)));
+  card.append(h('div',{class:'tscroll'+(named?'':' list')}, h('table',{class:'ttab'+(named?'':' list')}, h('thead',{}, head), body)));
+  if (!named || t.add) card.append(h('button',{type:'button', class:'btn-ghost add-row', onclick:() => {
+    const tr = row(cols.map(() => ''), body.rows.length, true); store(); tr.querySelector('.tcell').focus({preventScroll:true});
+    tr.scrollIntoView({block:'nearest', behavior:'smooth'});
+  }}, '+ '+(t.addLabel||'הוספת שורה')));
+  return card;
+}
+addEventListener('resize', () => document.querySelectorAll('.tcell').forEach(x => x.value && grow(x)));
+
 CHAPTERS.forEach((ch, i) => {
   const sec = h('section',{class:'chapter', id:ch.id, 'aria-labelledby':ch.id+'-t', style:{'--c':CH_COLORS[i%CH_COLORS.length].c, '--tint':CH_COLORS[i%CH_COLORS.length].t}});
   sec.append(h('div',{class:'ch-head'},
@@ -824,7 +887,8 @@ CHAPTERS.forEach((ch, i) => {
       }}, o)));
       row.append(chips); sec.append(row);
     });
-    ch.sheets.forEach(s => {
+    (ch.tables||[]).forEach(t => sec.append(tableBlock(t)));
+    (ch.sheets||[]).forEach(s => {
       const {ta, tools, mic} = writingBlock({k:s.k, title:s.q, hint:s.hint, ph:s.ph||'כתבו כאן…', cls:s.short?'short':'', target:s.short?35:70});
       sec.append(h('div',{class:'sheet'+(mic?' has-mic':'')}, mic,
         h('label',{class:'sheet-q', for:'f-'+s.k}, s.q),
@@ -889,12 +953,12 @@ form.append(send);
    ========================================================= */
 function chapterKeys(ch){
   if (ch.type==='fields') return ch.fields.map(f=>f.k);
-  if (ch.type==='sheets' || ch.type==='parents') return [...(ch.choices||[]).map(c=>c.k), ...ch.sheets.map(s=>s.k)];
+  if (ch.type==='sheets' || ch.type==='parents') return [...(ch.choices||[]).map(c=>c.k), ...(ch.tables||[]).map(t=>t.k), ...(ch.sheets||[]).map(s=>s.k)];
   return ch.items.filter(i=>!i.other).map(i=>i.k+'_r');
 }
 function refreshProgress(){
   CHAPTERS.forEach(ch=>{
-    const ks = chapterKeys(ch); const done = ks.filter(k=>String(S[k]||'').trim()).length;
+    const ks = chapterKeys(ch); const done = ks.filter(k=>Array.isArray(S[k]) ? S[k].some(r=>r.some(x=>String(x||'').trim())) : String(S[k]||'').trim()).length;
     const a = railEl.querySelector(`[data-ch="${ch.id}"] i`); if (a) a.style.width = (done/ks.length*100)+'%';
   });
 
@@ -951,7 +1015,8 @@ const PDF_CSS = `
 .tbl th{background:#f4f4f4;font-weight:600;font-size:12px}
 .tbl.row td{border-top:0}
 .c1{width:34%} .c2{width:20%}
-.tbl td.nt{white-space:pre-wrap;word-wrap:break-word}
+.tbl td.nt,.tbl td.tx{white-space:pre-wrap;word-wrap:break-word}
+.tbl td.rn{font-weight:600;background:#fafafa}
 .muted{color:#999}
 `;
 
@@ -995,7 +1060,17 @@ function pdfBlocks(){
     if (ch.type === 'domains') domains(ch);
     if (ch.type === 'sheets' || ch.type === 'parents') {
       if (ch.choices && ch.choices.length) B.push({html:`<div class="kv">${ch.choices.map(c=>`<div><span>${esc(c.l)}</span><b style="font-weight:500">${S[c.k] ? esc(S[c.k]) : dash}</b></div>`).join('')}</div>`, keep:true});
-      ch.sheets.forEach(sh => Q(sh.pdfQ || sh.q, sh.k));
+      (ch.tables||[]).forEach(t => {
+        const cols = tCols(t), named = !!t.rowNames;
+        const cg = `<colgroup>${named?'<col style="width:14%">':''}${cols.map(c=>`<col${c.pw?` style="width:${c.pw}%"`:''}>`).join('')}</colgroup>`;
+        const TH = `<table class="tbl">${cg}<tr>${named?`<th>${esc(t.rowHead||'')}</th>`:''}${cols.map(c=>`<th>${esc(c.l)}</th>`).join('')}</tr></table>`;
+        B.push({html:`<div class="q">${esc(t.pdfQ || t.q)}</div>`, keep:true});
+        const rows = tRows(t).map((r,i)=>({r,i})).filter(x => named || x.r.some(c => c.trim()));
+        if (!rows.length) { B.push({html:`<div class="a muted">לא מולא</div>`}); return; }
+        B.push({html:TH, keep:true});
+        rows.forEach(({r,i}) => B.push({html:`<table class="tbl row">${cg}<tr>${named?`<td class="rn">${esc(t.rowNames[i]||'')}</td>`:''}${r.map(c=>`<td class="tx">${c.trim()?esc(c.trim()):''}</td>`).join('')}</tr></table>`, head:TH}));
+      });
+      (ch.sheets||[]).forEach(sh => Q(sh.pdfQ || sh.q, sh.k));
     }
   });
   return B;

@@ -49,7 +49,11 @@ def validate(c):
             for cc in ch.get('choices', []):
                 key(cc.get('k'), w)
                 if not cc.get('opts'): fail(f'{w}: choice {cc["k"]} has no "opts"')
-            for s in ch['sheets']:
+            for tb in ch.get('tables', []):
+                key(tb.get('k'), w)
+                if 'q' not in tb or not tb.get('cols'): fail(f'{w}: table {tb.get("k")} needs "q" and "cols"')
+            if not ch.get('sheets') and not ch.get('tables') and not ch.get('choices'): fail(f'{w}: a sheets chapter needs sheets, tables or choices')
+            for s in ch.get('sheets', []):
                 key(s.get('k'), w)
                 if 'q' not in s: fail(f'{w}: sheet {s["k"]} has no question "q"')
     nk = c.get('nameKey', 'name')
