@@ -1152,7 +1152,7 @@ function packView(){
       <div><h2 class="pk-l">ערכות מוכנות</h2>
       <div class="pk-kits">${KITS.map(([nm,ks],i)=>{const on=kitOn(ks);return `<button aria-pressed="${on}" data-pkk="${i}"><i class="ck">${on?PKIC.tick:''}</i><b>${nm}</b><span>${ks.map(k=>PACK.find(p=>p[0]===k)[3]).join(' · ')}</span></button>`}).join('')}</div></div></div>
       <h2 class="pk-l">הטפסים</h2>
-      <div class="pk-list">${PACK.map(([k,t,w])=>{const on=pk.sel.has(k);return `<div class="pk-row${on?' on':''}"><button class="pk-pick" role="checkbox" aria-checked="${on}" data-pkr="${k}"><i class="box">${on?PKIC.tick:''}</i><span><b>${t}</b><small>ממלא: ${w}</small></span></button><a class="pk-eye" href="${esc(pkUrl(k,'web'))}" target="_blank" rel="noopener" aria-label="תצוגה מקדימה: ${t}" title="תצוגה מקדימה">${IC.eye}</a></div>`}).join('')}</div>
+      <div class="pk-list"><div class="pk-colh" style="grid-area:hs">בית ספר</div><div class="pk-colh" style="grid-area:hg">גן</div>${PACK.map(([k,t,w])=>{const on=pk.sel.has(k);return `<div class="pk-row${on?' on':''}" style="grid-area:${k.replace('-','')}"><button class="pk-pick" role="checkbox" aria-checked="${on}" data-pkr="${k}"><i class="box">${on?PKIC.tick:''}</i><span><b>${t}</b><small>ממלא: ${w}</small></span></button><a class="pk-eye" href="${esc(pkUrl(k,'web'))}" target="_blank" rel="noopener" aria-label="תצוגה מקדימה: ${t}" title="תצוגה מקדימה">${IC.eye}</a></div>`}).join('')}</div>
     </div>
     <div class="pk-bar${n?'':' off'}"><button class="btn wa" data-pksend ${n?'':'disabled'}>${IC.wa}${n?(n===1?'שליחת טופס אחד בוואטסאפ':`שליחת ${n} טפסים בוואטסאפ`):'מסמנים טפסים כדי לשלוח'}</button></div>
   </div></div>`;

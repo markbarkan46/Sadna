@@ -831,7 +831,8 @@ svg{display:block;flex:none}
 .pk-kits .ck svg,.pk-pick .box svg{width:14px;height:14px}
 .pk-list{background:#fff;border-radius:var(--r-l);box-shadow:var(--soft);border:1px solid var(--hair);overflow:hidden}
 .pk-row{display:flex;align-items:center;border-top:1px solid var(--hair)}
-.pk-row:first-child{border-top:0}
+.pk-row:first-child,.pk-colh+.pk-colh+.pk-row{border-top:0}
+.pk-colh{display:none}
 .pk-row.on{background:color-mix(in srgb,var(--bg) 40%,#fff)}
 .pk-pick{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 14px;text-align:start}
 .pk-pick .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #A2ADBC;background:#fff;display:grid;place-items:center;color:#fff}
@@ -888,10 +889,11 @@ svg{display:block;flex:none}
   .pkscr .pk-kits b{font-size:16px}
   .pkscr .pk-kits span{font-size:13px;margin-top:2px}
   .pkscr .pk-kits .ck{top:50%;margin-top:-11.5px}
-  .pkscr .pk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pkscr .pk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hs hg" "school gan" "intschool intgan" "parents parents"}
+  .pkscr .pk-colh{display:block;padding:10px 16px 8px;font-family:var(--display);font-weight:600;font-size:14.5px;color:var(--s2);background:color-mix(in srgb,var(--bg) 45%,#fff);border-bottom:1px solid var(--hair)}
+  .pkscr .pk-colh+.pk-colh,.pkscr .pk-row[style*=gan]{border-inline-start:1px solid var(--hair)}
   .pkscr .pk-row{border-top:1px solid var(--hair)}
-  .pkscr .pk-row:nth-child(2){border-top:0}
-  .pkscr .pk-row:nth-child(even){border-inline-start:1px solid var(--hair)}
+  .pkscr .pk-row[style*="area:school"],.pkscr .pk-row[style*="area:gan"]{border-top:0}
   .pkscr .pk-pick{min-height:60px;padding:8px 16px}
   .pkscr .pk-pick b{font-size:16px}
   .pkscr .pk-pick small{font-size:13px}
