@@ -820,6 +820,53 @@ svg{display:block;flex:none}
 .cm-add input:focus{outline:none;border-color:var(--s1)}
 .cm-addb{display:flex;align-items:center;gap:6px;height:50px;padding:0 18px;border-radius:16px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;flex:none}
 .cm-addb svg{width:18px;height:18px}
+
+/* referral pack screen */
+.pk{flex:1;min-height:0;overflow-y:auto;padding:2px 0 18px;overscroll-behavior:contain}
+.pk-h{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(25px,7vw,32px);line-height:1.1}
+.pk-sub{margin:5px 0 0;color:var(--ink-2);font-size:14.5px}
+.pk-l{margin:22px 2px 9px;font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--s2)}
+.pk-fmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pk-fmt button,.pk-kits button{border:1.5px solid #C3CAD4;background:#fff;box-shadow:0 1px 2px rgba(31,42,60,.1);color:var(--ink)}
+.pk-fmt button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:74px;padding:11px 4px;border-radius:16px;font-weight:600;font-size:14.5px;line-height:1.2;text-align:center}
+.pk-fmt svg{width:23px;height:23px;color:var(--ink-2)}
+.pk-fmt button[aria-checked=true],.pk-kits button[aria-pressed=true]{background:var(--s2);border-color:var(--s2);color:#fff;box-shadow:none}
+.pk-fmt button[aria-checked=true] svg{color:#fff}
+.pk-kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pk-kits button{position:relative;padding:12px 14px;padding-inline-end:44px;border-radius:16px;text-align:start}
+.pk-kits b{display:block;font-family:var(--display);font-weight:600;font-size:16.5px;line-height:1.2}
+.pk-kits span{display:block;margin-top:3px;font-size:12.5px;color:var(--ink-2)}
+.pk-kits button[aria-pressed=true] span{color:rgba(255,255,255,.88)}
+.pk-kits .ck{position:absolute;top:12px;inset-inline-end:12px;width:23px;height:23px;border-radius:50%;border:1.5px solid #A9B3C1;display:grid;place-items:center}
+.pk-kits button[aria-pressed=true] .ck{background:#fff;border-color:#fff;color:var(--s2)}
+.pk-kits .ck svg,.pk-pick .box svg{width:14px;height:14px}
+.pk-list{background:#fff;border-radius:var(--r-l);box-shadow:var(--soft);border:1px solid var(--hair);overflow:hidden}
+.pk-row{display:flex;align-items:center;border-top:1px solid var(--hair)}
+.pk-row:first-child{border-top:0}
+.pk-row.on{background:color-mix(in srgb,var(--bg) 40%,#fff)}
+.pk-pick{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 14px;text-align:start}
+.pk-pick .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #A2ADBC;background:#fff;display:grid;place-items:center;color:#fff}
+.pk-pick[aria-checked=true] .box{background:var(--s2);border-color:var(--s2)}
+.pk-pick b{display:block;font-weight:500;font-size:16px;line-height:1.3}
+.pk-pick small{display:block;margin-top:1px;font-size:13px;color:var(--muted)}
+.pk-eye{flex:none;width:44px;height:44px;margin-inline-end:6px;border-radius:12px;display:grid;place-items:center;color:var(--ink-2)}
+.pk-eye svg{width:20px;height:20px}
+.pk-bar{position:sticky;bottom:0;z-index:5;flex:none;margin:0 -18px calc(-20px - env(safe-area-inset-bottom));padding:12px 18px calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--hair)}
+.pk-bar[hidden]{display:none}
+.pk-count{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.pk-count b{color:var(--ink)}
+.pk-mini{display:flex;gap:6px}
+.pk-mini button{width:42px;height:42px;border-radius:12px;border:1.5px solid #C3CAD4;background:#fff;display:grid;place-items:center;color:var(--ink-2)}
+.pk-mini svg{width:19px;height:19px}
+.pk-bar .btn{margin-top:10px}
+.pk-go{flex:none;width:40px;height:44px;display:grid;place-items:center;color:var(--muted)}
+.pk-go svg{width:20px;height:20px}
+.pk-qrs{display:grid;gap:14px;max-height:60vh;overflow-y:auto}
+.pk-qrs figure{margin:0;text-align:center}
+.pk-qrs .qr-card{width:min(240px,70vw);margin:0 auto}
+.pk-qrs figcaption{margin-top:6px;font-weight:600}
+@media(min-width:700px){.pk-bar{margin:0 -32px calc(-20px - env(safe-area-inset-bottom));padding-inline:32px}.pkscr .pk{overflow:visible;flex:none}}
+@media(min-width:1024px){.pkscr .pk-h{font-size:38px}.pk-bar{margin:18px 0 24px;border:1px solid var(--hair);border-radius:22px;padding:14px 18px;box-shadow:var(--pop)}.pk-qrs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 </style>
 </head>
 <body>
@@ -1001,7 +1048,7 @@ const SEED={
     {t:'טופס סיכום הדרכה',u:'https://docs.google.com/document/d/1rJmv3xO0a2LIjEZ-_V01-lvdtai7_jpW/edit?usp=drivesdk&ouid=103634539892016356506&rtpof=true&sd=true'}
   ],
   diag:[
-    {t:'טפסי הפניה לאבחון',u:'https://drive.google.com/drive/folders/1XbW8yOwM2SRNIPCO6-PLV1rEojVDTFOP?usp=share_link'},
+    {t:'טפסי הפניה לאבחון',u:'pack:referral'},
     {t:'מעקב אבחונים',u:'https://docs.google.com/spreadsheets/d/1IxVLIiNvwD1drGHLGiuL83AU6DCD1v3E8PETfAL4BI4/edit?gid=0#gid=0'},
     {d:'וודקוק'},
     {t:'כלי לחישוב ציונים',u:'https://apps4.education.gov.il/johnson'},
@@ -1094,7 +1141,8 @@ const real=id=>FORMS[id].filter(f=>f.d==null);
 const count=n=>n===0?'עדיין ריק':n===1?'פריט אחד':`${n} פריטים`;
 const profP=p=>(PROFS.find(x=>x[0]===p)||[0,'sky'])[1];
 function locate(id){for(const c of CATS){const i=FORMS[c.id].findIndex(f=>f.id===id);if(i>-1)return{cat:c.id,i,f:FORMS[c.id][i]}}return null}
-const kindOf=f=>f.d!=null?'div':f.qs?'form':'link';
+const isPack=f=>/^pack:/.test(f.u||'');
+const kindOf=f=>f.d!=null?'div':f.qs?'form':isPack(f)?'pack':'link';
 const base=()=>location.href.split('#')[0];
 const shareUrl=f=>f.qs?(f.short||`${base()}#f=${f.id}`):f.u;
 const waHref=f=>'https://wa.me/?text='+encodeURIComponent(`${f.t}\n${shareUrl(f)}`);
@@ -1105,7 +1153,7 @@ function hostLabel(u){
     if(h==='forms.gle')return 'Google Forms';if(h==='drive.google.com')return 'Google Drive';
     if(h.includes('forms.cloud.microsoft'))return 'Microsoft Forms';return h}catch(e){return 'קישור'}
 }
-const sub=f=>f.qs?`טופס דיגיטלי · ${qCount(f)} שאלות`:`קישור · ${hostLabel(f.u)}`;
+const sub=f=>f.qs?`טופס דיגיטלי · ${qCount(f)} שאלות`:isPack(f)?`${PACK.length} טפסים · דיגיטלי, וורד או PDF`:`קישור · ${hostLabel(f.u)}`;
 const fmtDate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?`${m[3]}.${m[2]}.${m[1]}`:(v||'')};
 
 let toastT;
@@ -1123,7 +1171,7 @@ function item(f,cid,showCat,i=0){
   if(st.reorder&&!showCat)return `<div class="item" style="${vars(c.p)}"><span class="txt"><h3>${esc(f.t)}</h3><small>${esc(sub(f))}</small></span>${GRIP}</div>`;
   return `<div class="item" style="${vars(c.p)};--i:${i}">
     <button class="txt" data-open="${f.id}"><h3>${esc(f.t)}</h3><small>${showCat?esc(c.name)+' · ':''}${esc(sub(f))}</small></button>
-    ${k==='form'?`<button class="qr-row" data-qr="${f.id}" aria-label="קוד QR לסריקה: ${esc(f.t)}" title="קוד QR לסריקה">${IC.qr}</button>`:''}<a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ">${IC.wa}</a>
+    ${k==='pack'?`<span class="pk-go" aria-hidden="true">${PKIC.chev}</span>`:`${k==='form'?`<button class="qr-row" data-qr="${f.id}" aria-label="קוד QR לסריקה: ${esc(f.t)}" title="קוד QR לסריקה">${IC.qr}</button>`:''}<a class="send" href="${esc(waHref(f))}" target="_blank" rel="noopener" aria-label="שליחת קישור בוואטסאפ">${IC.wa}</a>`}
     <button class="kebab" data-menu="${f.id}" aria-label="אפשרויות" aria-haspopup="menu" aria-expanded="false">${IC.dots}</button>
   </div>`;
 }
@@ -1646,6 +1694,7 @@ function openMenu(btn,id){
   const A=(act,label,ic,cls='',dis=false)=>`<button role="menuitem" data-act="${act}" class="${cls}" ${dis?'disabled':''}>${IC[ic]}${label}</button>`;
   const mv='<div class="sep"></div>'+A('sort','סידור בגרירה','grip','',n<2);
   const html=k==='form'?A('fill','מילוי כאן','pen')+A('blank','טופס ריק להדפסה','print')+A('copy','העתקת קישור','copy')+A('qr','קוד QR לסריקה','qr')+mv+'<div class="sep"></div>'+A('edit','עריכת הטופס','edit')+A('del','מחיקה','trash','danger')
+    :k==='pack'?A('open','פתיחה','open')+mv+'<div class="sep"></div>'+A('del','מחיקה','trash','danger')
     :k==='link'?A('open','פתיחה','open')+A('copy','העתקת קישור','copy')+A('qr','קוד QR לסריקה','qr')+mv+'<div class="sep"></div>'+A('edit','עריכה','edit')+A('del','מחיקה','trash','danger')
     :A('edit','שינוי שם','edit')+mv+'<div class="sep"></div>'+A('del','מחיקת הכותרת','trash','danger');
   popMenu(btn,html,a=>act(a,id));
@@ -1654,7 +1703,7 @@ async function act(a,id){
   const L=locate(id);if(!L)return;const f=L.f;
   if(a==='sort'){st.reorder=true;render()}
   else if(a==='fill')go('fill',{id});
-  else if(a==='open')openUrl(f.u);
+  else if(a==='open'){if(isPack(f))go('pack',{id});else openUrl(f.u)}
   else if(a==='copy'){try{await navigator.clipboard.writeText(shareUrl(f));toast('הקישור הועתק')}catch(e){toast('לא הצלחנו להעתיק')}}
   else if(a==='qr')qrSheet(f);
   else if(a==='blank'){toast('מכינים מסמך…');try{sendSheet(await makePdf(f,null,{blank:true}),f,true)}catch(e){console.error(e);toast('לא הצלחנו להכין את המסמך')}}
@@ -1886,11 +1935,81 @@ async function makePdf(f,ans,{blank=false}={}){
 }
 
 /* =====================================================================
+   referral pack: tick forms, pick one format for all of them, send together
+   ===================================================================== */
+const PACK=[['school','שאלון ביה״ס','צוות ביה״ס','ביה״ס'],['gan','שאלון גננת','צוות הגן','גננת'],['parents','שאלון הורים','הורה','הורים'],
+  ['int-school','מעקב התערבויות ביה״ס','צוות ביה״ס','התערבויות'],['int-gan','מעקב התערבויות גן','צוות הגן','התערבויות']];
+const KITS=[['הפנייה מביה״ס',['school','parents','int-school']],['הפנייה מהגן',['gan','parents','int-gan']]];
+const FMTS=[['web','דיגיטלי'],['docx','וורד'],['pdf','PDF להדפסה']];
+const PKIC={
+  web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg>',
+  docx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 12l1.5 5 2-4 2 4 1.5-5"/></svg>',
+  pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>'};
+const pk={sel:new Set(),fmt:(()=>{try{const v=localStorage.getItem('pk-fmt');return FMTS.some(x=>x[0]===v)?v:'web'}catch(e){return 'web'}})()};
+const pkUrl=(k,fmt=pk.fmt)=>fmt==='web'?`${location.origin}/forms/${k}/`:`${location.origin}/forms/${fmt==='docx'?'word':'pdf'}/${k}.${fmt}`;
+const pkPicked=()=>PACK.filter(p=>pk.sel.has(p[0]));
+const pkText=ks=>'שאלוני הפנייה לאבחון – שפ״ח שדרות\n\n'+ks.map(([k,t])=>`${t}:\n${pkUrl(k)}`).join('\n\n');
+const PKC={};
+const pkBlob=(k,fmt=pk.fmt)=>PKC[fmt+k]||(PKC[fmt+k]=fetch(pkUrl(k,fmt)).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.blob()}).catch(e=>{delete PKC[fmt+k];throw e}));
+const pkFile=async([k,t])=>new File([await pkBlob(k)],`${t}.${pk.fmt}`,{type:pk.fmt==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+function packView(){
+  const L=locate(st.id);if(!L)return home();const f=L.f,c=catOf(L.cat),n=pk.sel.size;
+  const kitOn=ks=>ks.length===n&&ks.every(k=>pk.sel.has(k));
+  return `<div class="screen fit shell pkscr">${side(c.id)}<div class="main" style="${vars(c.p)}">
+    <header class="top"><button class="back" data-cat="${c.id}">${IC.back}${c.name}</button></header>
+    <div class="pk" id="pk">
+      <h1 class="pk-h">${esc(f.t)}</h1><p class="pk-sub">מסמנים טפסים, בוחרים פורמט ושולחים יחד</p>
+      <h2 class="pk-l" id="pkfl">פורמט לכל הטפסים</h2>
+      <div class="pk-fmt" role="radiogroup" aria-labelledby="pkfl">${FMTS.map(([k,l])=>`<button role="radio" aria-checked="${pk.fmt===k}" data-pkf="${k}">${PKIC[k]}<span>${l}</span></button>`).join('')}</div>
+      <h2 class="pk-l">ערכות מוכנות</h2>
+      <div class="pk-kits">${KITS.map(([nm,ks],i)=>{const on=kitOn(ks);return `<button aria-pressed="${on}" data-pkk="${i}"><i class="ck">${on?PKIC.tick:''}</i><b>${nm}</b><span>${ks.map(k=>PACK.find(p=>p[0]===k)[3]).join(' · ')}</span></button>`}).join('')}</div>
+      <h2 class="pk-l">הטפסים</h2>
+      <div class="pk-list">${PACK.map(([k,t,w])=>{const on=pk.sel.has(k);return `<div class="pk-row${on?' on':''}"><button class="pk-pick" role="checkbox" aria-checked="${on}" data-pkr="${k}"><i class="box">${on?PKIC.tick:''}</i><span><b>${t}</b><small>ממלא: ${w}</small></span></button><a class="pk-eye" href="${esc(pkUrl(k,'web'))}" target="_blank" rel="noopener" aria-label="תצוגה מקדימה: ${t}" title="תצוגה מקדימה">${IC.eye}</a></div>`}).join('')}</div>
+    </div>
+    <div class="pk-bar"${n?'':' hidden'}><div class="pk-count"><span><b>נבחרו ${n}</b> · ${FMTS.find(x=>x[0]===pk.fmt)[1]}</span><span class="pk-mini"><button data-pkqr aria-label="קודי QR לסריקה" title="קודי QR לסריקה">${IC.qr}</button><button data-pkcopy aria-label="העתקת הקישורים" title="העתקת הקישורים">${IC.copy}</button></span></div>
+      <button class="btn wa" data-pksend>${IC.wa}שליחה בוואטסאפ</button></div>
+  </div></div>`;
+}
+/* fetch the files ahead of the tap, so sharing on a phone starts at once */
+function bindPack(){if(pk.fmt!=='web')pkPicked().forEach(p=>pkBlob(p[0]).catch(()=>{}))}
+function packClick(d){
+  if(d.pkf){pk.fmt=d.pkf;try{localStorage.setItem('pk-fmt',pk.fmt)}catch(e){}}
+  else if(d.pkk){const ks=KITS[+d.pkk][1],on=ks.length===pk.sel.size&&ks.every(k=>pk.sel.has(k));pk.sel=new Set(on?[]:ks)}
+  else if(d.pkr){pk.sel.has(d.pkr)?pk.sel.delete(d.pkr):pk.sel.add(d.pkr)}
+  else if('pksend' in d)return pkSend();
+  else if('pkqr' in d)return pkQr();
+  else if('pkcopy' in d){navigator.clipboard.writeText(pkText(pkPicked())).then(()=>toast('הקישורים הועתקו'),()=>toast('לא הצלחנו להעתיק'));return}
+  const P=document.getElementById('pk'),y=P?P.scrollTop:0,wy=window.scrollY;render();const P2=document.getElementById('pk');if(P2)P2.scrollTop=y;window.scrollTo(0,wy);
+}
+async function pkSend(){
+  const ks=pkPicked();if(!ks.length)return;
+  if(pk.fmt==='web'){openUrl('https://wa.me/?text='+encodeURIComponent(pkText(ks)));return}
+  let files;try{files=await Promise.all(ks.map(pkFile))}catch(e){console.error(e);toast('לא הצלחנו להכין את הקבצים');return}
+  if(MOBILE&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});return}catch(e){if(e&&e.name==='AbortError')return}}
+  /* computers, and phones that cannot share files: save them and open WhatsApp with the steps */
+  files.forEach((x,i)=>setTimeout(()=>download(x,x.name),i*450));
+  openUrl('https://wa.me/');
+  const c=catOf(locate(st.id)?.cat||st.cat);
+  const sh=sheet(`<div class="sh-head"><h2>שליחת ${files.length} קבצים</h2><button class="x-btn" aria-label="סגירה">${IC.x}</button></div>
+    <ol class="steps"><li>הקבצים ירדו ${MOBILE?'לטלפון':'למחשב'}: ${files.map(x=>`<b>${esc(x.name)}</b>`).join(', ')}</li><li>בוואטסאפ שנפתח בוחרים את איש הקשר</li><li>${MOBILE?'מצרפים את הקבצים בכפתור המהדק (קובץ / מסמך)':'גוררים את הקבצים לשיחה, או מצרפים אותם בכפתור המהדק'}</li></ol>
+    <button class="btn wa big" id="pkwa">${IC.wa}לפתוח שוב את וואטסאפ</button>`,vars(c?c.p:'lilac'),'mid');
+  sh.querySelector('.x-btn').onclick=closeSheet;sh.querySelector('#pkwa').onclick=()=>openUrl('https://wa.me/');
+}
+function pkQr(){
+  const ks=pkPicked();if(!ks.length)return;const c=catOf(locate(st.id)?.cat||st.cat);
+  const sh=sheet(`<div class="sh-head"><h2>קודים לסריקה</h2><button class="x-btn" aria-label="סגירה">${IC.x}</button></div><p class="sub">כל קוד פותח טופס אחד בטלפון של מי שסורק</p>
+    <div class="pk-qrs">${ks.map(([k,t])=>`<figure><div class="qr-card">${qrSVG(pkUrl(k))}</div><figcaption>${esc(t)}</figcaption></figure>`).join('')}</div>`,vars(c?c.p:'lilac'),'mid qr-sh pk-qsh');
+  sh.querySelector('.x-btn').onclick=closeSheet;
+}
+
+/* =====================================================================
    render & events
    ===================================================================== */
 function render(){
   const v=st.view;closeMenu();
-  app.innerHTML=`<div class="view">${v==='home'?home():v==='cat'?catView():v==='people'?peopleView():v==='fill'?fillView():builderView()}</div>`;
+  app.innerHTML=`<div class="view">${v==='home'?home():v==='cat'?catView():v==='people'?peopleView():v==='fill'?fillView():v==='pack'?packView():builderView()}</div>`;
   if(v==='home'){
     const R=document.getElementById('res'),q=document.getElementById('q'),G=document.getElementById('grid'),X=document.getElementById('qclear');
     const upd=()=>{const has=!!st.q.trim();G.hidden=has;R.hidden=!has;X.hidden=!has;if(has)R.innerHTML=results()};
@@ -1899,6 +2018,7 @@ function render(){
   const sq=document.getElementById('sq');if(sq)sq.oninput=()=>{st.q=sq.value;go('home');const q=document.getElementById('q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}};
   if(v==='fill'&&document.getElementById('fill'))bindFill();
   if(v==='builder')bindBuilder();
+  if(v==='pack')bindPack();
   if(v==='cat'&&st.reorder){const L=document.getElementById('catlist');sortable(L,'.item,.group',L.scrollHeight>L.clientHeight+4?L:window,(f,t)=>{const y=L.scrollTop;moveIn(FORMS[st.cat],f,t);save();render();const L2=document.getElementById('catlist');L2.scrollTop=y;L2.children[t]?.classList.add('moved')})}
   document.querySelector('.list')?.addEventListener('scroll',closeMenu,{passive:true});
 }
@@ -1913,7 +2033,8 @@ document.addEventListener('click',e=>{
   else if(d.go)go(d.go);
   else if(d.cat)go('cat',{cat:d.cat});
   else if(d.add)addSheet(d.add);
-  else if(d.open){const L=locate(d.open);if(!L)return;if(L.f.qs)go('fill',{id:d.open});else openUrl(L.f.u)}
+  else if(d.open){const L=locate(d.open);if(!L)return;if(L.f.qs)go('fill',{id:d.open});else if(isPack(L.f))go('pack',{id:d.open});else openUrl(L.f.u)}
+  else if(d.pkf||d.pkk||d.pkr||'pksend' in d||'pkqr' in d||'pkcopy' in d)packClick(d);
   else if(d.filter!==undefined){st.filter=d.filter||null;render()}
   else if(d.vcf)saveContact(PEOPLE[+d.vcf]);
   else if('addperson' in d)peopleAddMenu(t);
