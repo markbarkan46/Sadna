@@ -1154,8 +1154,7 @@ function packView(){
       <h2 class="pk-l">הטפסים</h2>
       <div class="pk-list">${PACK.map(([k,t,w])=>{const on=pk.sel.has(k);return `<div class="pk-row${on?' on':''}"><button class="pk-pick" role="checkbox" aria-checked="${on}" data-pkr="${k}"><i class="box">${on?PKIC.tick:''}</i><span><b>${t}</b><small>ממלא: ${w}</small></span></button><a class="pk-eye" href="${esc(pkUrl(k,'web'))}" target="_blank" rel="noopener" aria-label="תצוגה מקדימה: ${t}" title="תצוגה מקדימה">${IC.eye}</a></div>`}).join('')}</div>
     </div>
-    <div class="pk-bar${n?'':' off'}"><div class="pk-count"><span>${n?`<b>נבחרו ${n}</b> · ${FMTS.find(x=>x[0]===pk.fmt)[1]}`:'מסמנים טפסים כדי לשלוח'}</span><span class="pk-mini"><button data-pkcopy ${n?'':'disabled'} aria-label="העתקת הקישורים" title="העתקת הקישורים">${IC.copy}</button></span></div>
-      <button class="btn wa" data-pksend ${n?'':'disabled'}>${IC.wa}שליחה בוואטסאפ</button></div>
+    <div class="pk-bar${n?'':' off'}"><button class="btn wa" data-pksend ${n?'':'disabled'}>${IC.wa}${n?(n===1?'שליחת טופס אחד בוואטסאפ':`שליחת ${n} טפסים בוואטסאפ`):'מסמנים טפסים כדי לשלוח'}</button></div>
   </div></div>`;
 }
 /* fetch the files ahead of the tap, so sharing on a phone starts at once */
